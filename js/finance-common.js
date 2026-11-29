@@ -315,7 +315,7 @@ function buildDetailHtml(d, acts, extraHtml, bannerActs, staffView) {
   var facts = [['ผู้ส่ง', d.name], ['ประเภทเงิน', d.fundType], ['วันที่ส่งข้อมูล', fmtD(d.createdAt || new Date())]];
   if (loan) {
     facts.push(['เลขที่สัญญา', d.contractNo || 'ยังไม่ออกเลข (ออกเมื่ออนุมัติ)'],
-      ['วันที่ยืม', fmtD(d.loanDate)], ['ครบกำหนดส่งใช้', fmtD(d.dueDate) + (isOverdue(d) ? ' (เกินกำหนด)' : '')]);
+      ['วันที่ยืม', fmtD(d.loanDate)], ['ครบกำหนดส่งใช้', d.dueDate ? fmtD(d.dueDate) + (isOverdue(d) ? ' (เกินกำหนด)' : '') : 'รอเจ้าหน้าที่ระบุ (เมื่ออนุมัติเบิกเงิน/ออกเช็ค)']);
   }
   if (d.refContractNo) facts.push(['ล้างหนี้สัญญาเลขที่', d.refContractNo]);
   if (d.note) facts.push(['หมายเหตุ', d.note]);

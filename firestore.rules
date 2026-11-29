@@ -512,7 +512,7 @@ service cloud.firestore {
          (resource.data.s1 != 'approved' || resource.data.s2 == 'revision' || resource.data.s3 == 'revision' || resource.data.s4 == 'revision') &&
          request.resource.data.diff(resource.data).affectedKeys()
            .hasOnly(['name', 'title', 'amount', 'fundType', 'note', 'refContractNo',
-                     'loanDate', 'dueDate', 'updatedAt', 'history', 's1', 's2', 's3', 's4']) &&
+                     'loanDate', 'updatedAt', 'history', 's1', 's2', 's3', 's4']) &&   /* dueDate: เจ้าหน้าที่ผู้ออกเช็คเป็นผู้ระบุ ครูแก้ไม่ได้ */
          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s1']) ||
           (resource.data.s1 == 'revision' && request.resource.data.s1 == 'processing')) &&
          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s2']) ||
@@ -524,10 +524,10 @@ service cloud.firestore {
         /* เจ้าหน้าที่ — แก้ฟิลด์สถานะของ "ขั้นที่ตัวเองรับผิดชอบ" เท่านั้น */
         (finAny() &&
          request.resource.data.diff(resource.data).affectedKeys()
-           .hasOnly(['s1', 's2', 's3', 's4', 'settle', 'contractNo', 'history', 'updatedAt']) &&
+           .hasOnly(['s1', 's2', 's3', 's4', 'settle', 'contractNo', 'dueDate', 'history', 'updatedAt']) &&
          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s1', 'contractNo']) || finStep('s1')) &&
          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s2']) || finStep('s2')) &&
-         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s3', 's4', 'settle']) || finStep('s3'))) ||
+         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s3', 's4', 'settle', 'dueDate']) || finStep('s3'))) ||
         /* ผู้ตรวจเอกสาร (ขั้น 1) — ปิด/ย้อนสถานะสัญญายืมเงินอัตโนมัติ ได้เฉพาะเมื่อเอกสารล้างหนี้ที่อ้างสัญญานี้
            (ของเจ้าของคนเดียวกัน) ถูกเขียนใน batch/transaction เดียวกันและอนุมัติขั้น 1 แล้ว (ย้อน = ไม่อนุมัติแล้ว) */
         (finStep('s1') &&

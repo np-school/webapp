@@ -3,7 +3,6 @@
    (ต้องโหลด finance-common.js ก่อน)
    ══════════════════════════════════════════════════════════════ */
 var editingId = null;
-var fDueTouched = false;
 var statusFilter = 'all';
 
 function renderPage() {
@@ -107,9 +106,6 @@ function openForm(id) {
   document.getElementById('fNote').value = d ? (d.note || '') : '';
   var today = new Date();
   document.getElementById('fLoanDate').value = d && d.loanDate ? dateInputVal(d.loanDate) : dateInputVal(today);
-  fDueTouched = !!(d && d.dueDate);
-  document.getElementById('fDueDate').value = d && d.dueDate ? dateInputVal(d.dueDate) :
-    dateInputVal(new Date(today.getTime() + DEFAULT_DUE_DAYS * 86400000));
   fillRefOptions(d ? d.refContractNo : '');
   onTypeChange();
   closeModal('detailModal');
@@ -150,7 +146,7 @@ function onRefChange(keepFields) {
   if (!info) return;
   if (!d) { info.textContent = 'แสดงเฉพาะสัญญาของคุณที่ได้รับอนุมัติเบิกเงินแล้วและยังค้างชำระ'; return; }
   info.innerHTML = 'สัญญา ' + esc2(d.contractNo) + ' · ยอดยืม <b>฿' + fmtMoney(d.amount) + '</b> · ยืมวันที่ ' + fmtD(d.loanDate) +
-    ' · ครบกำหนด ' + fmtD(d.dueDate) + '<br>' + esc2(d.title);
+    ' · ครบกำหนด ' + (d.dueDate ? fmtD(d.dueDate) : 'รอเจ้าหน้าที่ระบุ') + '<br>' + esc2(d.title);
   if (keepFields === true) return;
   var tEl = document.getElementById('fTitle'), aEl = document.getElementById('fAmount');
   if (!tEl.value.trim()) tEl.value = 'ล้างหนี้สัญญายืมเงิน ' + d.contractNo + ' — ' + d.title;
@@ -174,11 +170,6 @@ function openClearFor(id) {
   document.getElementById('fRef').value = d.contractNo;
   onRefChange();
 }
-function onLoanDateChange() {
-  if (fDueTouched) return;
-  var d = parseDateInput(document.getElementById('fLoanDate').value);
-  if (d) document.getElementById('fDueDate').value = dateInputVal(new Date(d.getTime() + DEFAULT_DUE_DAYS * 86400000));
-}
 function saveForm() {
   var key = document.getElementById('fType').value, t = typeOf(key);
   var name = document.getElementById('fName').value.trim();
@@ -188,12 +179,10 @@ function saveForm() {
   var note = document.getElementById('fNote').value.trim();
   if (!name || !title) { showToast('กรอกชื่อและกิจกรรม/โครงการให้ครบ', 'warn'); return; }
   if (!(amount > 0)) { showToast('จำนวนเงินต้องมากกว่า 0', 'warn'); return; }
-  var loanDate = null, dueDate = null;
+  var loanDate = null;
   if (t.loan) {
     loanDate = parseDateInput(document.getElementById('fLoanDate').value);
-    dueDate  = parseDateInput(document.getElementById('fDueDate').value);
-    if (!loanDate || !dueDate) { showToast('กรอกวันที่ยืมและวันครบกำหนด', 'warn'); return; }
-    if (dueDate < loanDate) { showToast('วันครบกำหนดต้องไม่ก่อนวันที่ยืม', 'warn'); return; }
+    if (!loanDate) { showToast('กรอกวันที่ยืม', 'warn'); return; }
   }
   var ref = t.clear ? document.getElementById('fRef').value : '';
   if (t.clear && !ref) { showToast('เลือกสัญญายืมเงินที่ต้องการล้างหนี้', 'warn'); return; }
@@ -204,7 +193,7 @@ function saveForm() {
   if (editingId) {
     var upd = { name: name, title: title, amount: amount, fundType: fund, note: note, refContractNo: ref,
       updatedAt: FV.serverTimestamp(), history: FV.arrayUnion(hist) };
-    if (t.loan) { upd.loanDate = TS.fromDate(loanDate); upd.dueDate = TS.fromDate(dueDate); }
+    if (t.loan) { upd.loanDate = TS.fromDate(loanDate); }   /* dueDate เจ้าหน้าที่ผู้ออกเช็คเป็นผู้ระบุ — ครูไม่แตะ */
     p = db.collection('financeDocs').doc(editingId).update(upd);
   } else {
     var doc = { uid: currentUser.uid, email: (currentUser.email || '').toLowerCase(), name: name, type: key, title: title,
@@ -212,7 +201,7 @@ function saveForm() {
       fiscalYear: fiscalYearOf(loanDate || new Date()),
       s1: 'processing', s2: 'waiting', s3: 'waiting', s4: 'unpaid', history: [hist],
       createdAt: FV.serverTimestamp(), updatedAt: FV.serverTimestamp() };
-    if (t.loan) { doc.loanDate = TS.fromDate(loanDate); doc.dueDate = TS.fromDate(dueDate); }
+    if (t.loan) { doc.loanDate = TS.fromDate(loanDate); }
     p = db.collection('financeDocs').add(doc);
   }
   p.then(function() {

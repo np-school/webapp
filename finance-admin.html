@@ -112,7 +112,7 @@
       <div class="form-group">
         <label class="form-label" for="fDueDate">วันที่ครบกำหนดส่งใช้</label>
         <input type="date" id="fDueDate">
-        <div class="fd-hint"></div>
+        <div class="fd-hint">เว้นว่างได้ถ้ายังไม่อนุมัติเบิกเงิน (ผู้ออกเช็คระบุตอนอนุมัติขั้นที่ 3)</div>
       </div>
     </div>
 
@@ -140,6 +140,14 @@
     <div class="modal-header">
       <div class="modal-title-group"><div><h3 id="confirmTitle">ยืนยัน</h3><p id="confirmSub"></p></div></div>
       <button class="modal-close" onclick="closeModal('confirmModal')" aria-label="ปิด"><i data-lucide="x"></i></button>
+    </div>
+
+    <div id="dueBox" style="display:none;">
+      <div class="form-group">
+        <label class="form-label" for="cDueDate">วันที่ครบกำหนดส่งใช้ (จำเป็น)</label>
+        <input type="date" id="cDueDate">
+        <div class="fd-hint">ผู้ออกเช็คเป็นผู้ระบุ — ระบบเสนอให้ 15 วันนับจากวันนี้ แก้ไขได้</div>
+      </div>
     </div>
 
     <div id="settleBox" style="display:none;">

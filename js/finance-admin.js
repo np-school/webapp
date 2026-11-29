@@ -462,7 +462,7 @@ function openEditForm(id) {
   document.getElementById('fLoanBox').style.display = t.loan ? 'grid' : 'none';
   if (t.loan) {
     document.getElementById('fLoanDate').value = dateInputVal(d.loanDate);
-    document.getElementById('fDueDate').value = dateInputVal(d.dueDate);
+    document.getElementById('fDueDate').value = d.dueDate ? dateInputVal(d.dueDate) : '';
   }
   document.getElementById('fClearBox').style.display = t.clear ? 'block' : 'none';
   if (t.clear) {
@@ -495,9 +495,10 @@ function saveStaffEdit() {
   if (t.loan) {
     var loanDate = parseDateInput(document.getElementById('fLoanDate').value);
     var dueDate  = parseDateInput(document.getElementById('fDueDate').value);
-    if (!loanDate || !dueDate) { showToast('กรอกวันที่ยืมและวันครบกำหนด', 'warn'); return; }
-    if (dueDate < loanDate) { showToast('วันครบกำหนดต้องไม่ก่อนวันที่ยืม', 'warn'); return; }
-    upd.loanDate = TS.fromDate(loanDate); upd.dueDate = TS.fromDate(dueDate);
+    if (!loanDate) { showToast('กรอกวันที่ยืม', 'warn'); return; }
+    if (dueDate && dueDate < loanDate) { showToast('วันครบกำหนดต้องไม่ก่อนวันที่ยืม', 'warn'); return; }
+    upd.loanDate = TS.fromDate(loanDate);
+    if (dueDate) upd.dueDate = TS.fromDate(dueDate);
   }
   var btn = document.getElementById('formSaveBtn'); btn.disabled = true;
   db.collection('financeDocs').doc(staffEditId).update(upd).then(function() {
@@ -527,6 +528,14 @@ function openConfirm(id, sk, act) {
   document.getElementById('confirmNote').value = '';
   document.getElementById('confirmNoteLabel').textContent = meta.noteRequired ? 'ระบุสิ่งที่ต้องแก้ไข (จำเป็น)' : 'หมายเหตุ (ถ้ามี)';
   document.getElementById('settleBox').style.display = meta.settle ? 'block' : 'none';
+  /* ขั้น 3 อนุมัติเบิกเงิน (ผู้ออกเช็ค) ของเอกสารยืมเงิน → ต้องระบุวันครบกำหนดส่งใช้ */
+  var needDue = sk === 's3' && act === 'approve' && typeOf(d.type).loan;
+  confirmCtx.needDue = needDue;
+  document.getElementById('dueBox').style.display = needDue ? 'block' : 'none';
+  if (needDue) {
+    document.getElementById('cDueDate').value = d.dueDate ? dateInputVal(d.dueDate) :
+      dateInputVal(new Date(Date.now() + DEFAULT_DUE_DAYS * 86400000));
+  }
   if (meta.settle) {
     document.getElementById('sDate').value = dateInputVal(new Date());
     document.getElementById('sVoucherNo').value = '';
@@ -551,6 +560,13 @@ function submitConfirm() {
       cash: isNaN(ca) ? null : ca
     };
   }
+  if (c.needDue) {
+    var dd = parseDateInput(document.getElementById('cDueDate').value);
+    var cd = findDoc(c.id), ld = cd && toDate(cd.loanDate);
+    if (!dd) { showToast('กรุณาระบุวันที่ครบกำหนดส่งใช้', 'warn'); return; }
+    if (ld && dd < ld) { showToast('วันครบกำหนดต้องไม่ก่อนวันที่ยืม', 'warn'); return; }
+    extra = { dueDate: firebase.firestore.Timestamp.fromDate(dd) };
+  }
   var btn = document.getElementById('confirmBtn'); btn.disabled = true;
   applyStep(c.id, c.sk, c.act, note, extra).then(function(res) {
     closeModal('confirmModal');
@@ -571,6 +587,7 @@ function computeUpdate(d, sk, act, extra) {
   if (act === 'approve' && isOpen(d, sk)) {
     u[sk] = STEP_DONE[sk];
     if (sk === 's4') u.settle = extra || {};
+    if (sk === 's3' && typeOf(d.type).loan && extra && extra.dueDate) u.dueDate = extra.dueDate;   /* ผู้ออกเช็คระบุวันครบกำหนด */
   } else if (act === 'revision' && isOpen(d, sk)) {
     u[sk] = 'revision';
   } else if (act === 'resume' && cur === 'revision') {
