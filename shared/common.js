@@ -431,7 +431,7 @@ function renderPeriodPopoverBody(key) {
       '<div style="display:flex;flex-direction:column;gap:6px;">' +
       years.map(function(y) {
         var active = y === st.year;
-        return '<button type="button" onclick="setPeriodYear(\'' + key + '\',' + y + ')" style="text-align:left;padding:9px 12px;border-radius:10px;border:1px solid ' + (active ? 'var(--purple)' : 'var(--border)') + ';background:' + (active ? 'var(--purple)' : 'var(--white)') + ';color:' + (active ? 'var(--gray-light)' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;transition:.15s;">พ.ศ. ' + (y + 543) + '</button>';
+        return '<button type="button" onclick="setPeriodYear(\'' + key + '\',' + y + ')" style="text-align:left;padding:9px 12px;border-radius:10px;border:1px solid ' + (active ? 'var(--purple)' : 'var(--border)') + ';background:' + (active ? 'var(--purple)' : 'var(--white)') + ';color:' + (active ? 'var(--white)' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;transition:.15s;">พ.ศ. ' + (y + 543) + '</button>';
       }).join('') +
       '</div>'
     );
@@ -446,7 +446,7 @@ function renderPeriodPopoverBody(key) {
     var future = (st.year === curYear && idx > curMonth);
     var active = idx === st.month;
     return '<button type="button" ' + (future ? 'disabled' : ('onclick="setPeriodMonth(\'' + key + '\',' + idx + ')"')) +
-      ' style="padding:8px 0;border-radius:9px;border:1px solid ' + (active ? 'var(--purple)' : 'var(--border)') + ';background:' + (active ? 'var(--purple)' : 'var(--white)') + ';color:' + (future ? 'var(--text3)' : (active ? 'var(--gray-light)' : 'var(--text)')) + ';font-size:12.5px;font-weight:700;cursor:' + (future ? 'not-allowed' : 'pointer') + ';opacity:' + (future ? '.4' : '1') + ';">' + m + '</button>';
+      ' style="padding:8px 0;border-radius:9px;border:1px solid ' + (active ? 'var(--purple)' : 'var(--border)') + ';background:' + (active ? 'var(--purple)' : 'var(--white)') + ';color:' + (future ? 'var(--text3)' : (active ? 'var(--white)' : 'var(--text)')) + ';font-size:12.5px;font-weight:700;cursor:' + (future ? 'not-allowed' : 'pointer') + ';opacity:' + (future ? '.4' : '1') + ';">' + m + '</button>';
   }).join('');
 
   return (

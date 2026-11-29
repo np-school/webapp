@@ -1300,7 +1300,7 @@ function saveDailyEntry(){
 function openQuickLog(recId){
   _quickLogRec=recurringItems.find(r=>r.id===recId);if(!_quickLogRec) return;
   document.getElementById('quickLogTitle').textContent='📝 '+_quickLogRec.name;
-  document.getElementById('quickLogTypeBadge').innerHTML=`<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:${_quickLogRec.type==='income'?'var(--green-lt)':'var(--red-lt)'};color:${_quickLogRec.type==='income'?'var(--green)':'var(--red)'}">${_quickLogRec.type==='income'?'รายรับ':'รายจ่าย'}</span>`;
+  document.getElementById('quickLogTypeBadge').innerHTML=`<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:${_quickLogRec.type==='income'?'var(--green-light)':'var(--red-light)'};color:${_quickLogRec.type==='income'?'var(--green)':'var(--red)'}">${_quickLogRec.type==='income'?'รายรับ':'รายจ่าย'}</span>`;
   document.getElementById('quickLogDate').value=today();
   document.getElementById('quickLogAmount').value=_quickLogRec.amount||'';
   document.getElementById('quickLogNote').value='';

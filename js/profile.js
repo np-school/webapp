@@ -838,7 +838,7 @@ function renderSarSchoolHistory(){
         if(yy>0||mm>0) durStr = yy+' ปี '+mm+' เดือน';
       }
       var labelBadge = '';
-      if(isFirst)   labelBadge += '<span style="font-size:10px;font-weight:800;color:var(--green-deep);background:var(--role-academic-bg);border:1px solid var(--green-mid);padding:2px 8px;border-radius:20px;margin-right:4px;">🟢 แรกบรรจุ</span>';
+      if(isFirst)   labelBadge += '<span style="font-size:10px;font-weight:800;color:var(--c-green-deep);background:var(--role-academic-bg);border:1px solid var(--green-mid);padding:2px 8px;border-radius:20px;margin-right:4px;">🟢 แรกบรรจุ</span>';
       if(isCurrent) labelBadge += '<span style="font-size:10px;font-weight:800;color:var(--role-hr-color);background:var(--sky-light);padding:2px 8px;border-radius:20px;">ปัจจุบัน</span>';
       return '<div class="ct-node">' +
         '<div class="ct-dot" style="color:'+col+';background:'+bdr+';">' +
@@ -1174,7 +1174,7 @@ function renderCareerHistory(){
 
       /* label badges */
       var labelBadge = '';
-      if(isFirst)   labelBadge += '<span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--green-deep);background:var(--role-academic-bg);border:1px solid var(--green-mid);padding:2px 8px;border-radius:20px;margin-right:4px;">🟢 แรกบรรจุ</span>';
+      if(isFirst)   labelBadge += '<span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--c-green-deep);background:var(--role-academic-bg);border:1px solid var(--green-mid);padding:2px 8px;border-radius:20px;margin-right:4px;">🟢 แรกบรรจุ</span>';
       if(isCurrent) labelBadge += '<span class="ct-now-badge"><i data-lucide="radio" class="u-w9px-h9px"></i> ปัจจุบัน</span>';
 
       return '<div class="ct-node">' +
@@ -1321,8 +1321,8 @@ function renderPortfolioSummary(subs, portYear, portSem) {
       var allFinal    = courses.every(function(k){ return subs[k].status === 'final_approved'; });
       var obg, ocol, olbl;
       if (anyRevision)  { obg = 'var(--yellow-light)'; ocol = 'var(--amber-dark)'; olbl = 'มีรายวิชาแก้ไข'; }
-      else if (allFinal){ obg = 'var(--role-budget-bg)'; ocol = 'var(--teal-dark)'; olbl = 'ผอ.อนุมัติครบ'; }
-      else              { obg = 'var(--role-academic-bg)'; ocol = 'var(--green-deep)'; olbl = 'ส่งแล้ว ' + courses.length + ' วิชา'; }
+      else if (allFinal){ obg = 'var(--role-budget-bg)'; ocol = 'var(--c-green-deep)'; olbl = 'ผอ.อนุมัติครบ'; }
+      else              { obg = 'var(--role-academic-bg)'; ocol = 'var(--c-green-deep)'; olbl = 'ส่งแล้ว ' + courses.length + ' วิชา'; }
       overallBadge = '<span style="font-size:10px;font-weight:700;color:'+ocol+';background:'+obg+';padding:1px 8px;border-radius:20px;">'+olbl+'</span>';
     }
 
@@ -1336,7 +1336,7 @@ function renderPortfolioSummary(subs, portYear, portSem) {
         var files  = sub.files  || [];
         var chipClass = 'port-course-chip' + (status === 'revision' ? ' revision' : (files.length ? ' has-files' : ''));
         var stBg  = STATUS_BG[status]    || 'var(--role-academic-bg)';
-        var stCol = STATUS_COLOR[status] || 'var(--green-deep)';
+        var stCol = STATUS_COLOR[status] || 'var(--c-green-deep)';
         var stLbl = STATUS_LABEL[status] || 'ส่งแล้ว';
 
         chipsHtml +=

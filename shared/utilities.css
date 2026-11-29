@@ -15,10 +15,10 @@
 .u-bgaccent-tint-caccent { background:var(--accent-tint) !important; color:var(--accent) !important; }
 .u-bgamber-light-crole-director-color { background:var(--amber-light) !important; color:var(--role-director-color) !important; }
 .u-bgbg-ctext-mid { background:var(--bg) !important; color:var(--text-mid) !important; }
-.u-bggreen-lt-cgreen { background:var(--green-lt) !important; color:var(--green) !important; }
+.u-bggreen-lt-cgreen { background:var(--green-light) !important; color:var(--green) !important; }
 .u-bglinear-gradient-135deg-purple-purple-mid { background:linear-gradient(135deg,var(--purple),var(--purple-mid)) !important; }
-.u-bgred-lt-cred { background:var(--red-lt) !important; color:var(--red) !important; }
-.u-bgslate-lt-ctext2 { background:var(--slate-lt) !important; color:var(--text2) !important; }
+.u-bgred-lt-cred { background:var(--red-light) !important; color:var(--red) !important; }
+.u-bgslate-lt-ctext2 { background:var(--bg-alt) !important; color:var(--text2) !important; }
 .u-bgviolet-light { background:var(--violet-light) !important; }
 .u-bgviolet-light-cviolet { background:var(--violet-light) !important; color:var(--violet) !important; }
 .u-bordercoloraccent-light { border-color:var(--accent-light) !important; }

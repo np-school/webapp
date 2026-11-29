@@ -458,11 +458,11 @@ function renderDocList() {
         if (anyRevision) {
           statusLabel = 'มีรายวิชาแก้ไข'; statusBg = 'var(--yellow-light)'; statusColor = 'var(--amber-dark)';
         } else if (allFinal) {
-          statusLabel = 'ผอ.อนุมัติครบทุกวิชา'; statusBg = 'var(--role-budget-bg)'; statusColor = 'var(--teal-dark)';
+          statusLabel = 'ผอ.อนุมัติครบทุกวิชา'; statusBg = 'var(--role-budget-bg)'; statusColor = 'var(--c-green-deep)';
         } else if (allReviewed) {
           statusLabel = 'อยู่ระหว่างตรวจสอบ'; statusBg = 'var(--role-general-bg)'; statusColor = 'var(--accent-dark)';
         } else {
-          statusLabel = 'ส่งแล้ว ' + courses.length + ' วิชา'; statusBg = 'var(--role-academic-bg)'; statusColor = 'var(--green-deep)';
+          statusLabel = 'ส่งแล้ว ' + courses.length + ' วิชา'; statusBg = 'var(--role-academic-bg)'; statusColor = 'var(--c-green-deep)';
         }
       }
 
@@ -488,7 +488,7 @@ function renderDocList() {
                       var status  = sub.status || 'submitted';
                       var slabel  = { submitted:'ส่งแล้ว', reviewed:'หัวหน้าฯ ตรวจ', head_reviewed:'หัวหน้าฯ ตรวจ', assistant_reviewed:'ผช.ผอ. ตรวจ', deputy_reviewed:'รอง ผอ. ตรวจ', final_approved:'ผอ.อนุมัติ', revision:'แก้ไข' }[status] || 'ส่งแล้ว';
                       var sbg     = { submitted:'var(--c-green-pale)', reviewed:'var(--sky-light)', head_reviewed:'var(--sky-light)', assistant_reviewed:'var(--c-amber-pale)', deputy_reviewed:'var(--c-violet-pale)', final_approved:'var(--c-green-tint)', revision:'var(--c-red-pale)' }[status] || 'var(--role-academic-bg)';
-                      var scol    = { submitted:'var(--c-green-deep)', reviewed:'var(--c-sky-deep)', head_reviewed:'var(--c-sky-deep)', assistant_reviewed:'var(--c-amber-deep)', deputy_reviewed:'var(--c-violet-deep)', final_approved:'var(--c-green-deep)', revision:'var(--c-amber-deep)' }[status] || 'var(--green-deep)';
+                      var scol    = { submitted:'var(--c-green-deep)', reviewed:'var(--c-sky-deep)', head_reviewed:'var(--c-sky-deep)', assistant_reviewed:'var(--c-amber-deep)', deputy_reviewed:'var(--c-violet-deep)', final_approved:'var(--c-green-deep)', revision:'var(--c-amber-deep)' }[status] || 'var(--c-green-deep)';
                       var files   = sub.files || [];
                       return '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">' +
                         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -508,7 +508,7 @@ function renderDocList() {
                           '<button onclick="openMemoModal(\'' + esc(subKey) + '\')" style="padding:5px 12px;background:var(--accent-tint);color:var(--accent);border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--accent-light);cursor:pointer;display:flex;align-items:center;gap:4px;">' +
                             '<i data-lucide="file-text" style="width:11px;height:11px;"></i> บันทึกข้อความ' +
                           '</button>' +
-                          '<button onclick="promptDeleteSubmission(\'' + esc(subKey) + '\')" style="padding:5px 12px;background:var(--rose-light-3);color:var(--red);border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--red-mid);cursor:pointer;display:flex;align-items:center;gap:4px;" title="ลบงานที่ส่งนี้ทั้งหมด">' +
+                          '<button onclick="promptDeleteSubmission(\'' + esc(subKey) + '\')" style="padding:5px 12px;background:var(--red-light);color:var(--red);border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--red-mid);cursor:pointer;display:flex;align-items:center;gap:4px;" title="ลบงานที่ส่งนี้ทั้งหมด">' +
                             '<i data-lucide="trash-2" style="width:11px;height:11px;"></i> ลบงาน' +
                           '</button>' +
                         '</div>' +
@@ -556,7 +556,7 @@ function renderCourseRows() {
           '<input type="text" placeholder="ชื่อวิชา เช่น ฟิสิกส์ 1" value="' + esc2(row.name) + '" onchange="courseRows[' + idx + '].name=this.value.trim()" style="font-size:13px;">' +
         '</div>' +
         /* upload zone สำหรับวิชานี้ */
-        '<div style="border:2px dashed var(--accent-light);border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:var(--blue-light-2);transition:all .2s;" onclick="triggerFileInput(' + idx + ')" id="zone_' + idx + '">' +
+        '<div style="border:2px dashed var(--accent-light);border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:var(--accent-tint);transition:all .2s;" onclick="triggerFileInput(' + idx + ')" id="zone_' + idx + '">' +
           '<i data-lucide="file-up" style="width:22px;height:22px;color:var(--accent-light);margin-bottom:4px;"></i>' +
           '<p style="font-size:12px;font-weight:700;color:var(--accent);">คลิกเพื่อเพิ่ม PDF</p>' +
           '<p style="font-size:10px;color:var(--text3);margin-top:2px;">สูงสุด ' + MAX_FILES_PER_TOPIC + ' ไฟล์, PDF, 20MB</p>' +
@@ -607,7 +607,7 @@ function renderCourseFilePanels() {
           }).join('') +
         '</div>' +
         (canAdd
-          ? '<div style="border:2px dashed var(--accent-light);border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:var(--blue-light-2);margin-top:8px;" onclick="triggerFileInput(' + idx + ')">' +
+          ? '<div style="border:2px dashed var(--accent-light);border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:var(--accent-tint);margin-top:8px;" onclick="triggerFileInput(' + idx + ')">' +
               '<p style="font-size:12px;font-weight:700;color:var(--accent);">+ เพิ่มไฟล์ PDF</p>' +
             '</div>' +
             '<div id="queued_' + idx + '" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;"></div>'

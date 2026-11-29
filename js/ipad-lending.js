@@ -1854,7 +1854,7 @@ function handleCsvFile(evt) {
     var newCount = parsedCsvRows.filter(function(x) { return x.isNew; }).length;
     document.getElementById('importPreview').innerHTML =
       'พบเครื่องทั้งหมด <b>' + parsedCsvRows.length + '</b> รายการในไฟล์ — ' +
-      '<span style="color:var(--green-deep);font-weight:700;">' + newCount + ' รายการใหม่</span> จะถูกเพิ่มเข้าระบบ ' +
+      '<span style="color:var(--c-green-deep);font-weight:700;">' + newCount + ' รายการใหม่</span> จะถูกเพิ่มเข้าระบบ ' +
       '(รายการที่มี Serial Number ซ้ำกับที่มีอยู่แล้วจะถูกข้าม)';
     document.getElementById('importConfirmBtn').disabled = (newCount === 0);
   };
@@ -1954,7 +1954,7 @@ function handleStudentCsvFile(evt) {
     var newCount = parsedStudentCsvRows.filter(function(x) { return x.isNew; }).length;
     document.getElementById('importStudentPreview').innerHTML =
       'พบนักเรียนทั้งหมด <b>' + parsedStudentCsvRows.length + '</b> รายการในไฟล์ — ' +
-      '<span style="color:var(--green-deep);font-weight:700;">' + newCount + ' รายการใหม่</span> จะถูกเพิ่มเข้าระบบ ' +
+      '<span style="color:var(--c-green-deep);font-weight:700;">' + newCount + ' รายการใหม่</span> จะถูกเพิ่มเข้าระบบ ' +
       '(รายการที่มีเลขประจำตัวซ้ำกับที่มีอยู่แล้วจะถูกข้าม' +
       (skippedInvalidGrade ? ', ' + skippedInvalidGrade + ' แถวถูกข้ามเพราะชั้นไม่ถูกต้อง' : '') + ')';
     document.getElementById('importStudentConfirmBtn').disabled = (newCount === 0);

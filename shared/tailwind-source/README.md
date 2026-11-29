@@ -1,3 +1,7 @@
+> ⚠️ **อัปเดตล่าสุด:** ส่วนใหญ่ของ `tailwind-built.css` คือ **CSS reset (preflight)** ที่ทั้งเว็บพึ่งอยู่ ไม่ใช่แค่ utility class
+> สำเนาของ reset นี้อยู่ใน `shared/styles-new.css` หัวข้อ "2a. Reset" แล้ว — ถ้าจะถอด `<link href="shared/tailwind-built.css">`
+> ออกจากหน้า ให้ถอดทีละหน้าแล้วเทียบ screenshot ก่อน-หลัง (คลาส Tailwind ที่โค้ดใช้จริงมีตัวเดียวคือ `.flex`)
+
 # Tailwind CSS — Self-hosted Build
 
 `shared/tailwind-built.css` คือไฟล์ Tailwind v2.2.19 ที่ purge แล้ว (เหลือเฉพาะ base reset

@@ -88,6 +88,7 @@
 - Render HTML ด้วยการต่อ string (`'<div>' + ... + '</div>'`) ไม่ใช้ template engine — ใช้ `esc()` เมื่อแทรกค่าใน inline `onclick="fn('...')"` และ `esc2()` เมื่อแทรกเป็น HTML text เพื่อกัน XSS
 - Date/เวลา: ใช้ `formatDate()` หรือ `fmtDate()` จาก `common.js` (มีอยู่ 2 ชื่อเพราะเดิมซ้ำกันหลายไฟล์ รวมมาไว้ที่เดียวแล้ว) — อย่าสร้างฟังก์ชัน format วันที่ใหม่ซ้ำ
 - ปีการศึกษาไทยใช้ `getAcademicYear()` (พ.ค.–ต.ค. = เทอม 1, พ.ย.–เม.ย. = เทอม 2)
+- **CSS variable**: ทุก `var(--x)` ต้องมีนิยาม `--x` จริง (ตัวแปรที่ไม่มีนิยามจะไม่มีผลแบบเงียบๆ ไม่มี error) — รัน `node tools/check-css-vars.js` ก่อน commit ทุกครั้งที่แตะสี/สไตล์
 - สีธีม: ห้าม hardcode hex ใหม่ในหน้าเว็บ ให้ใช้ CSS variable (`var(--accent)` ฯลฯ) จาก `styles-new.css` — ผู้ดูแลระบบ (SuperAdmin) สามารถเปลี่ยนสีธีมได้จริงผ่าน `settings.html` ซึ่งจะ query `site_config/theme` แล้วเขียนทับ CSS variable ที่ `document.body` (**ไม่ใช่** `document.documentElement`) เพราะ `body.theme-staff`/`body.theme-blue` ใน CSS ชนะการ inherit จาก parent เสมอ — ดูคอมเมนต์ยาวใน `_setAccentVars()` ก่อนแก้จุดนี้
 - Firestore บังคับ `experimentalForceLongPolling: true` เพราะเน็ตโรงเรียนบล็อก HTTP/2 streaming — **ห้ามลบ/ปิดค่านี้** แม้จะดูเหมือนไม่จำเป็นในเครื่อง dev
 - มี in-app browser detection (LINE/FB/IG WebView) ที่ redirect/บล็อกออกไปเปิด browser จริง เพราะ Google Sign-In ใช้ใน WebView ไม่ได้ — logic นี้อยู่ซ้ำ 2 ที่ (`index.html` inline script และ `common.js` → `isInAppBrowser()`) ถ้าจะแก้ regex ต้องแก้ทั้งสองจุด
@@ -136,6 +137,7 @@
 
 > สรุปสั้นๆ เรียงใหม่สุดก่อน — รายละเอียดเชิงลึก/ขั้นตอนแก้แบบเต็มดูได้จาก commit message หรือถามได้ถ้าต้องการบริบทเพิ่ม
 
+- ✅ **[2026-11] จัดระเบียบ CSS เฟส 1**: (1) แก้ `var(--x)` ที่ไม่มีนิยาม **25 ตัว / 91 จุด** ใน 16 ไฟล์ (เช่น `--green-deep`, `--indigo-light`, `--teal-dark`, `--rose-light-3`) — เดิมค่าไม่มีผลเงียบๆ ตอนนี้ชี้ไป token จริงตามบริบทที่ใช้ (2) `finance.css` ไม่มี hex ตรงๆ แล้ว (`#fff` → `var(--white)`, teal → `--fd-teal*` ที่ประกาศไว้ในไฟล์เดียวกัน) (3) ค้นพบว่า `tailwind-built.css` คือ **CSS reset ของทั้งเว็บ** ไม่ใช่ utility ที่ไม่ได้ใช้ → ย้ายสำเนา reset เข้า `styles-new.css` หัวข้อ 2a (ยังไม่ถอด `<link>` Tailwind ออกจากหน้าไหน) (4) เพิ่ม `tools/check-css-vars.js` ตรวจตัวแปรที่ไม่มีนิยาม
 - ✅ **`styles-new.css` — รวม token สี (ต่อยอดจากงาน "สีทั้งเว็บ" ด้านล่าง)**: alias `--blue`/`--blue-dark`/`--blue-light` ให้ชี้ไปที่ `--accent`* ใน default `:root` (แก้บั๊กจุดที่อ้าง `var(--blue)` ไม่ตามสีธีมที่แอดมินตั้ง), แทนที่ hex ซ้ำกับ token เดิม 55 จุดในไฟล์นี้, เพิ่ม `--line-green`/`--line-green-dark`, และรวม `--matrix-*` (18 ตัว) ให้ชี้ไปที่ `var(--role-*-color)` แทนการ hardcode ซ้ำ (ดูรายละเอียด/ของค้างในหัวข้อ "ต้องทำต่อ" ข้อ 4)
 - ✅ **`index.html`, `profile.html`, `portfolio-admin.html`, `guide.html`, `settings.html`, `portfolio-teacher.html`, `ipad-lending.html`, `staff.html`**: แทนที่ hex inline ที่ตรงกับ token เดิม 307 จุด (ไม่แตะ hex ที่ตรงกับ `--accent`/`--blue`/`--purple`/`--navbar-*` เพื่อไม่ให้เผลอผูกกับธีมไดนามิกโดยไม่ตั้งใจ)
 - ✅ **`firestore.rules` + `firebase.json`**: เพิ่มไฟล์ `firestore.rules` เข้า repo เป็นครั้งแรก (เดิมไม่มีไฟล์นี้อยู่เลย จัดการแยกนอก repo) พร้อมเพิ่ม block `firestore` ใน `firebase.json` ให้ `firebase deploy --only firestore:rules` ใช้ได้ — **ยังไม่ยืนยันว่า deploy จริงแล้วหรือยัง** ต้องเทียบกับกฎที่ใช้งานอยู่บน Console ก่อน deploy เสมอ
@@ -164,6 +166,9 @@ firebase deploy --only functions:onBookingStatusChanged
 
 # ติดตั้ง dependencies ของ functions
 cd functions && npm install
+
+# ตรวจว่าไม่มี CSS variable ที่ใช้แต่ไม่มีนิยาม (exit code 1 ถ้าเจอ)
+node tools/check-css-vars.js
 ```
 
 > **CI (`.github/workflows/deploy-functions.yml`) ทำงานอัตโนมัติแค่บางส่วน**: push เข้า main ที่แตะ `functions/**`/`firebase.json`/`.firebaserc` จะ trigger deploy อัตโนมัติ แต่ deploy แค่ 2 function เท่านั้น (`onBookingStatusChanged`, `onNewBookingCreated`) — function อื่นทั้งหมด (repair notifications, portfolio notifications, drive-upload) **ต้อง deploy มือด้วยคำสั่งด้านบนเสมอ** ไม่งั้นโค้ดที่แก้ใน `functions/notifications.js`/`functions/portfolio-notifications.js`/`functions/drive-upload.js` จะไม่ถูก deploy จริงทั้งที่ push ขึ้น main แล้ว

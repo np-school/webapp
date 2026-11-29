@@ -425,7 +425,7 @@
       var isDone=ok&&!isNaN(eDate)&&now>eDate;
       var p=getRoomPastel(b.room||'');var color=p.accent;
       var statusTxt=isDone?'✅ เสร็จสิ้น':ok?'✅ อนุมัติ':rej?'❌ ปฏิเสธ':'⏳ รอตรวจ';
-      var statusBg=isDone?'var(--bg-alt);color:var(--text2)':ok?'var(--role-budget-bg);color:var(--teal-dark)':rej?'var(--red-light);color:var(--rose-deep)':'var(--yellow-light);color:var(--amber-dark)';
+      var statusBg=isDone?'var(--bg-alt);color:var(--text2)':ok?'var(--role-budget-bg);color:var(--c-green-deep)':rej?'var(--red-light);color:var(--c-red-deep)':'var(--yellow-light);color:var(--amber-dark)';
       var dateStr='';
       try{dateStr=new Date(b.date+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});}catch(e){dateStr=b.date||'';}
       return '<div style="display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--bg);">'+
@@ -663,7 +663,7 @@
         var label  = STATUS_LABEL[status] || status;
         var bg     = STATUS_BG[status]    || 'var(--bg-alt)';
         var color  = STATUS_COLOR[status] || 'var(--text3)';
-        var dot    = STATUS_DOT[status]   || 'var(--blue-pale)';
+        var dot    = STATUS_DOT[status]   || 'var(--blue-mid)';
         var updatedAt = '';
         if (sub && sub.updatedAt) {
           try {

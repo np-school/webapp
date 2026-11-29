@@ -4,8 +4,18 @@
    .status-badge (สถานะ), .btn-* (ปุ่ม), .data-table/.tbl-wrap (ตาราง), .empty-state, .search-box
    ไฟล์นี้เก็บเฉพาะส่วนที่ไม่มีของกลางให้ใช้ (layout แถวรายการ, ไทม์ไลน์ขั้นตอน, รายละเอียดใน modal) */
 
+/* ── สี teal ใช้เฉพาะ "รออนุมัติเบิก" ของระบบเอกสารการเงิน (STAGE_META.approve) ──
+   อยู่นอก Core Palette 6 สีของ styles-new.css (เป็นข้อยกเว้นที่ตั้งใจ ค่าเดิมทุกประการ)
+   ถ้าต้องการรวมเข้า 6 สี ให้แก้ 4 ค่านี้ที่เดียว (เช่น ชี้ไป --c-sky-*) */
+:root {
+  --fd-teal:      #0d9488;
+  --fd-teal-pale: #ccfbf1;
+  --fd-teal-tint: #99f6e4;
+  --fd-teal-deep: #115e59;
+}
+
 /* จำนวนรายการรอดำเนินการ บนแท็บ */
-.sub-tab .fd-count { margin-left:6px; background:var(--c-red); color:#fff; border-radius:10px; padding:0 7px; font-size:11px; font-weight:800; }
+.sub-tab .fd-count { margin-left:6px; background:var(--c-red); color:var(--white); border-radius:10px; padding:0 7px; font-size:11px; font-weight:800; }
 
 .fd-toolbar { display:flex; gap:var(--gap-card); flex-wrap:wrap; align-items:center; margin-bottom:var(--gap-section); }
 .fd-toolbar .search-box { max-width:280px; }
@@ -39,10 +49,10 @@
 .fd-step  { display:grid; grid-template-columns:28px 1fr; gap:12px; padding-bottom:16px; position:relative; }
 .fd-step:not(:last-child)::before { content:''; position:absolute; left:13px; top:28px; bottom:0; width:2px; background:var(--border); }
 .fd-dot   { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--border); color:var(--text2); font-size:12px; font-weight:800; }
-.fd-step.done   .fd-dot { background:var(--c-green); color:#fff; }
-.fd-step.active .fd-dot { background:var(--c-sky);   color:#fff; }
-.fd-step.warn   .fd-dot { background:var(--c-amber); color:#fff; }
-.fd-step.late   .fd-dot { background:var(--c-red);   color:#fff; }
+.fd-step.done   .fd-dot { background:var(--c-green); color:var(--white); }
+.fd-step.active .fd-dot { background:var(--c-sky);   color:var(--white); }
+.fd-step.warn   .fd-dot { background:var(--c-amber); color:var(--white); }
+.fd-step.late   .fd-dot { background:var(--c-red);   color:var(--white); }
 .fd-step-name  { font-size:14px; font-weight:700; color:var(--text); }
 .fd-step-state { font-size:12px; color:var(--text2); margin-top:1px; }
 .fd-step-by    { font-size:11px; color:var(--text3); }
@@ -81,7 +91,7 @@
 .fd-cat-green  { --cat:var(--c-green);  --cat-pale:var(--c-green-pale);  --cat-tint:var(--c-green-tint);  --cat-deep:var(--c-green-deep); }
 .fd-cat-violet { --cat:var(--c-violet); --cat-pale:var(--c-violet-pale); --cat-tint:var(--c-violet-tint); --cat-deep:var(--c-violet-deep); }
 .fd-cat-amber  { --cat:var(--c-amber);  --cat-pale:var(--c-amber-pale);  --cat-tint:var(--c-amber-tint);  --cat-deep:var(--c-amber-deep); }
-.fd-cat-teal   { --cat:#0d9488; --cat-pale:#ccfbf1; --cat-tint:#99f6e4; --cat-deep:#115e59; }
+.fd-cat-teal   { --cat:var(--fd-teal); --cat-pale:var(--fd-teal-pale); --cat-tint:var(--fd-teal-tint); --cat-deep:var(--fd-teal-deep); }
 .fd-cat-red    { --cat:var(--c-red);    --cat-pale:var(--c-red-pale);    --cat-tint:var(--c-red-tint);    --cat-deep:var(--c-red-deep); }
 .fd-cat-ink    { --cat:var(--c-ink-mid); --cat-pale:var(--c-ink-pale);   --cat-tint:var(--c-ink-tint);    --cat-deep:var(--c-ink); }
 .fd-cat-all    { --cat:var(--accent);   --cat-pale:var(--white);         --cat-tint:var(--border);        --cat-deep:var(--text2); }
@@ -216,7 +226,7 @@
 .fd-dept-ico svg { width:20px; height:20px; }
 .fd-dept-t { display:block; font-size:16px; font-weight:800; }
 .fd-dept-s { display:block; font-size:12px; font-weight:600; color:var(--text2); margin-top:2px; }
-.fd-dept-n { margin-left:auto; min-width:24px; padding:0 8px; border-radius:12px; text-align:center; font-size:12px; font-weight:800; line-height:22px; background:var(--c-red); color:#fff; }
+.fd-dept-n { margin-left:auto; min-width:24px; padding:0 8px; border-radius:12px; text-align:center; font-size:12px; font-weight:800; line-height:22px; background:var(--c-red); color:var(--white); }
 .fd-dept.active { border-color:var(--cat); background:var(--cat-pale); }
 .fd-dept.active .fd-dept-ico { background:var(--cat); color:var(--white); }
 @media (max-width:520px) { .fd-dept { padding:12px; gap:10px; } .fd-dept-s { display:none; } }

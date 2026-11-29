@@ -707,7 +707,7 @@ function renderHistoryCategoryFilterBar() {
     var isActive = currentCategoryFilter === c.id;
     html += '<button class="filter-pill' + (isActive ? ' active' : '') + '" data-cf="' + c.id + '" ' +
       'onclick="setHistoryCategoryFilter(\'' + c.id + '\')" ' +
-      'style="' + (isActive ? ('background:' + col.text + ';border-color:' + col.text + ';color:var(--gray-light);') : ('color:' + col.text + ';border-color:' + col.border + ';')) + '">' +
+      'style="' + (isActive ? ('background:' + col.text + ';border-color:' + col.text + ';color:var(--white);') : ('color:' + col.text + ';border-color:' + col.border + ';')) + '">' +
       '<i data-lucide="' + (c.icon || 'wrench') + '" style="width:11px;height:11px;vertical-align:-1px;margin-right:3px;"></i>' + esc2(c.label) +
     '</button>';
   });

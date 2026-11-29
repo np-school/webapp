@@ -73,7 +73,7 @@
 .rec-entry-headrow { align-items:end; padding:0 13px; margin-bottom:6px; }
 .rec-entry-headname { min-width:0; }
 .rec-entry-headcol { text-align:center; font-size:10px; font-weight:800; letter-spacing:.3px; line-height:1.2; }
-.rec-entry-row { padding:8px 12px; background:var(--slate-lt); border:1px solid var(--border); border-radius:12px; }
+.rec-entry-row { padding:8px 12px; background:var(--bg-alt); border:1px solid var(--border); border-radius:12px; }
 .rec-entry-name { min-width:0; font-weight:700; font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
 /* ต้องระบุ input.… เพื่อชนะกฎกลาง input[type=number]{width:100%} ใน styles-new.css (เดิมช่องเลยยืดล้นกรอบ) */
 .rec-entry-row input.rec-entry-input, .rec-def-grid input.rec-entry-input { width:100%; min-width:0; padding:8px 10px; text-align:right; }
@@ -104,7 +104,7 @@
 .modal-type-card.active.school .type-lbl { color: var(--amber); }
 /* ── ช่องที่ยังไม่เปิดใช้ (ยังไม่เลือกประเภทนั้น) → ทำสีเทา กดกรอกไม่ได้ ── */
 .rec-entry-row input.rec-entry-input:disabled, .rec-def-grid input.rec-entry-input:disabled {
-  background:var(--slate-lt); color:var(--text2); border-color:var(--border) !important;
+  background:var(--bg-alt); color:var(--text2); border-color:var(--border) !important;
   opacity:.55; cursor:not-allowed;
 }
 /* ── ช่องที่ติ๊ก "บังคับกรอก" → ขอบแดงเตือน กันลืม ── */
@@ -177,7 +177,7 @@
   <div class="modal-box" style="max-width:600px;max-height:92vh;overflow-y:auto">
     <div class="modal-header" style="position:sticky;top:0;background:white;z-index:10;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:var(--gap-section)">
       <div class="modal-title-group">
-        <div class="modal-title-icon" style="width:34px;height:34px;border-radius:10px;background:var(--green-lt);">
+        <div class="modal-title-icon" style="width:34px;height:34px;border-radius:10px;background:var(--green-light);">
           <i data-lucide="plus-circle" style="width:18px;height:18px;color:var(--green);"></i>
         </div>
         <div class="modal-title">เพิ่มรายการ</div>
@@ -232,7 +232,7 @@
   <div class="u-maxw420px modal-box">
     <div class="modal-header">
       <div class="modal-title-group">
-        <div class="modal-title-icon" style="width:34px;height:34px;border-radius:10px;background:var(--blue-lt);">
+        <div class="modal-title-icon" style="width:34px;height:34px;border-radius:10px;background:var(--accent-tint);">
           <i data-lucide="store" style="width:18px;height:18px;color:var(--blue);"></i>
         </div>
         <div class="modal-title">นำเข้ารายได้โรงเรียน</div>
@@ -407,14 +407,14 @@
           <div class="rec-section-grid">
             <div>
               <div class="rec-col-label" style="color:var(--green);margin-bottom:10px">
-                <div class="rec-col-ico" style="background:var(--green-lt);font-size:13px">+</div>
+                <div class="rec-col-ico" style="background:var(--green-light);font-size:13px">+</div>
                 รายรับประจำ
               </div>
               <div id="dashRecIncome"></div>
             </div>
             <div>
               <div class="rec-col-label" style="color:var(--red);margin-bottom:10px">
-                <div class="rec-col-ico" style="background:var(--red-lt);font-size:13px">−</div>
+                <div class="rec-col-ico" style="background:var(--red-light);font-size:13px">−</div>
                 รายจ่ายประจำ
               </div>
               <div id="dashRecExpense"></div>

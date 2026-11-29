@@ -633,13 +633,13 @@ function renderListView() {
 
   var summaryHtml = '';
   if (waitCount || headWaitCount || assistWaitCount || deputyWaitCount) {
-    summaryHtml = '<div style="display:flex;gap:var(--gap-item);flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;background:var(--yellow-light-2);border:1.5px solid var(--amber-mid);border-radius:12px;align-items:center;">' +
+    summaryHtml = '<div style="display:flex;gap:var(--gap-item);flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;background:var(--yellow-light);border:1.5px solid var(--amber-mid);border-radius:12px;align-items:center;">' +
       '<i data-lucide="bell-ring" style="width:16px;height:16px;color:var(--role-director-color);flex-shrink:0;"></i>' +
       '<span style="font-size:13px;font-weight:700;color:var(--amber-dark);">มีงานรอตรวจ:</span>' +
       (waitCount       ? '<span class="review-badge waiting">📤 รอหัวหน้าฯ ' + waitCount + ' คน</span>' : '') +
       (headWaitCount   ? '<span class="review-badge head-wait">👤 รอ ผช.ผอ. ' + headWaitCount + ' คน</span>' : '') +
       (assistWaitCount ? '<span style="background:var(--role-hog-bg);color:var(--amber-dark);padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;border:1px solid var(--amber-mid);">🏅 รอรอง ผอ. ' + assistWaitCount + ' คน</span>' : '') +
-      (deputyWaitCount ? '<span style="background:var(--purple-light);color:var(--indigo);padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;border:1px solid var(--purple-mid);">👑 รอ ผอ. ' + deputyWaitCount + ' คน</span>' : '') +
+      (deputyWaitCount ? '<span style="background:var(--purple-light);color:var(--c-ink);padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;border:1px solid var(--purple-mid);">👑 รอ ผอ. ' + deputyWaitCount + ' คน</span>' : '') +
     '</div>';
   }
 
@@ -699,12 +699,12 @@ function renderListView() {
               (pendingCount   ? '<span class="review-badge waiting">📤 รอตรวจ ' + pendingCount + ' รายการ</span>' : '') +
               (headRevCount   ? '<span class="review-badge head-wait">👤 รอ ผช.ผอ. ' + headRevCount + ' รายการ</span>' : '') +
               (assistRevCount ? '<span style="background:var(--role-hog-bg);color:var(--amber-dark);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">🏅 รอรอง ผอ. ' + assistRevCount + '</span>' : '') +
-              (deputyRevCount ? '<span style="background:var(--purple-light);color:var(--indigo);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">👑 รอ ผอ. ' + deputyRevCount + '</span>' : '') +
-              (revisionCount  ? '<span style="background:var(--amber-light);color:var(--orange-deep-3);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">ให้แก้ไข ' + revisionCount + '</span>' : '') +
-              (finalCount     ? '<span style="background:var(--role-budget-bg);color:var(--teal-dark);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">ผอ.อนุมัติ ✓ ' + finalCount + '</span>' : '') +
+              (deputyRevCount ? '<span style="background:var(--purple-light);color:var(--c-ink);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">👑 รอ ผอ. ' + deputyRevCount + '</span>' : '') +
+              (revisionCount  ? '<span style="background:var(--amber-light);color:var(--amber-dark);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">ให้แก้ไข ' + revisionCount + '</span>' : '') +
+              (finalCount     ? '<span style="background:var(--role-budget-bg);color:var(--c-green-deep);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">ผอ.อนุมัติ ✓ ' + finalCount + '</span>' : '') +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap;">' +
-              (t.staffGroup ? '<span style="font-size:9px;font-weight:800;padding:2px 8px;background:var(--purple-light);color:var(--indigo-4);border-radius:8px;">' + esc2(t.staffGroup) + '</span>' : '') +
+              (t.staffGroup ? '<span style="font-size:9px;font-weight:800;padding:2px 8px;background:var(--purple-light);color:var(--c-ink);border-radius:8px;">' + esc2(t.staffGroup) + '</span>' : '') +
               '<p style="font-size:11px;color:var(--text3);">' + esc2(t.email) + '</p>' +
               latestLabel +
             '</div>' +
@@ -792,7 +792,7 @@ function renderListView() {
                 wfHtml = buildWorkflowBar(status, false);
               }
 
-              var courseCountBadge = isMulti ? '<span style="background:var(--purple-light);color:var(--indigo);border-radius:6px;padding:1px 5px;font-size:9px;font-weight:800;margin-left:2px;">' + courseKeys.length + ' วิชา</span>' : '';
+              var courseCountBadge = isMulti ? '<span style="background:var(--purple-light);color:var(--c-ink);border-radius:6px;padding:1px 5px;font-size:9px;font-weight:800;margin-left:2px;">' + courseKeys.length + ' วิชา</span>' : '';
               /* sub เป็น container ไม่มี .id → ส่ง _courses[0].id หรือ '__container__' */
               var subDocId = sub ? (sub._courses && sub._courses[0] ? sub._courses[0].id : (sub.id || '')) : '';
 
@@ -815,7 +815,7 @@ function renderListView() {
               }
 
               return '<div style="display:flex;flex-direction:column;gap:4px;">' +
-                '<button class="' + chipCls + '" onclick="openReview(\'' + subDocId + '\',\'' + t.uid + '\',\'' + dt.id + '\')" ' + (!sub?'disabled style="cursor:default;opacity:.6;"':'') + (chipNeedsReview?' style="box-shadow:0 0 0 2px var(--amber-2);"':'') + '>' +
+                '<button class="' + chipCls + '" onclick="openReview(\'' + subDocId + '\',\'' + t.uid + '\',\'' + dt.id + '\')" ' + (!sub?'disabled style="cursor:default;opacity:.6;"':'') + (chipNeedsReview?' style="box-shadow:0 0 0 2px var(--amber);"':'') + '>' +
                   '<i data-lucide="' + icon + '" style="width:12px;height:12px;flex-shrink:0;"></i>' +
                   '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">' + dt.label + '</span>' +
                   courseCountBadge +
@@ -924,7 +924,7 @@ function renderMatrixView() {
     var count = Object.keys(t.subs).length;
     var reviewPriority = getNeedsReviewPriority(t);
     var isMyTurn = hasItemForMeToReview(t);
-    var rowStyle = isMyTurn ? 'background:var(--violet-light);box-shadow:inset 3px 0 0 var(--violet);' : reviewPriority === 2 ? 'background:var(--sky-light);' : reviewPriority === 1 ? 'background:var(--yellow-light-3);' : '';
+    var rowStyle = isMyTurn ? 'background:var(--violet-light);box-shadow:inset 3px 0 0 var(--violet);' : reviewPriority === 2 ? 'background:var(--sky-light);' : reviewPriority === 1 ? 'background:var(--yellow-light);' : '';
     html += '<tr style="' + rowStyle + '"><td style="padding:8px 8px;"><div style="display:flex;align-items:center;gap:var(--gap-tight);">' +
       '<img src="https://ui-avatars.com/api/?name=' + encodeURIComponent(t.staffName||t.displayName) + '&background=7c3aed&color=fff&size=28" alt="' + esc2(t.staffName||t.displayName) + '" style="width:28px;height:28px;border-radius:50%;flex-shrink:0;">' +
       '<div style="overflow:hidden;">' +
@@ -938,7 +938,7 @@ function renderMatrixView() {
       var status = fakeStatus(sub ? (sub.status||'submitted') : 'none');
       var cellCls = 'matrix-cell cell-' + status;
       var icon = { none:'minus', submitted:'check', head_reviewed:'user-check', reviewed:'user-check', assistant_reviewed:'medal', deputy_reviewed:'crown', final_approved:'gem', revision:'alert-triangle' }[status] || 'minus';
-      var iconColor = { none:'#d1d5db', submitted:'var(--c-green)', head_reviewed:'var(--c-sky)', reviewed:'var(--c-sky)', assistant_reviewed:'var(--c-amber-deep)', deputy_reviewed:'var(--c-violet)', final_approved:'var(--c-green)', revision:'var(--c-amber)' }[status] || 'var(--blue-pale)';
+      var iconColor = { none:'#d1d5db', submitted:'var(--c-green)', head_reviewed:'var(--c-sky)', reviewed:'var(--c-sky)', assistant_reviewed:'var(--c-amber-deep)', deputy_reviewed:'var(--c-violet)', final_approved:'var(--c-green)', revision:'var(--c-amber)' }[status] || 'var(--blue-mid)';
       html += '<td><div class="' + cellCls + '" onclick="' + (sub?'openReview(\''+sub.id+'\',\''+t.uid+'\',\''+dt.id+'\')':'') + '" title="' + dt.label + (sub?'\nส่งเมื่อ: '+formatDate(sub.submittedAt):'') + '">' +
         '<i data-lucide="' + icon + '" style="width:12px;height:12px;color:' + iconColor + ';"></i>' +
       '</div></td>';
@@ -1108,12 +1108,12 @@ function renderMultiFileList(sub, files, idx) {
 
 function getStatusChipStyle(status) {
   var map = {
-    submitted:          'background:var(--green-light);color:var(--green-deep);',
+    submitted:          'background:var(--green-light);color:var(--c-green-deep);',
     head_reviewed:      'background:var(--sky-light);color:var(--role-hr-color);',
     reviewed:           'background:var(--sky-light);color:var(--role-hr-color);',
     assistant_reviewed: 'background:var(--role-hog-bg);color:var(--amber-dark);',
-    deputy_reviewed:    'background:var(--purple-light);color:var(--indigo);',
-    final_approved:     'background:var(--role-budget-bg);color:var(--teal-dark);',
+    deputy_reviewed:    'background:var(--purple-light);color:var(--c-ink);',
+    final_approved:     'background:var(--role-budget-bg);color:var(--c-green-deep);',
     revision:           'background:var(--amber-light);color:var(--amber-dark);',
     none:               'background:var(--bg);color:var(--text3);',
   };
@@ -1286,7 +1286,7 @@ function fillSingleFileInfo(sub) {
   if (isSuperAdmin) {
     if (curStatus === 'final_approved') {
       btnBox.innerHTML =
-        '<p style="font-size:12px;color:var(--teal-dark);padding:10px;background:var(--role-budget-bg);border-radius:10px;flex:1;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>' +
+        '<p style="font-size:12px;color:var(--c-green-deep);padding:10px;background:var(--role-budget-bg);border-radius:10px;flex:1;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>' +
         '<button onclick="setReviewStatus(\'revision\')" style="padding:11px 16px;background:var(--amber-light);color:var(--amber-dark);border:1.5px solid var(--amber-mid);font-weight:700;border-radius:12px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px;">' +
           '<i data-lucide="pencil" style="width:13px;height:13px;"></i> ยกเลิก / ให้แก้ไข' +
         '</button>';
@@ -1327,9 +1327,9 @@ function fillSingleFileInfo(sub) {
     } else if (curStatus === 'assistant_reviewed') {
       btnBox.innerHTML = '<p style="font-size:12px;color:var(--amber-dark);padding:10px;background:var(--role-hog-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ผ่าน ผช.ผอ.วิชาการแล้ว — รอรอง ผอ.วิชาการตรวจ</p>';
     } else if (curStatus === 'deputy_reviewed') {
-      btnBox.innerHTML = '<p style="font-size:12px;color:var(--indigo);padding:10px;background:var(--purple-light);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ผ่านรอง ผอ.แล้ว — รอผู้อำนวยการอนุมัติ</p>';
+      btnBox.innerHTML = '<p style="font-size:12px;color:var(--c-ink);padding:10px;background:var(--purple-light);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ผ่านรอง ผอ.แล้ว — รอผู้อำนวยการอนุมัติ</p>';
     } else if (curStatus === 'final_approved') {
-      btnBox.innerHTML = '<p style="font-size:12px;color:var(--teal-dark);padding:10px;background:var(--role-budget-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>';
+      btnBox.innerHTML = '<p style="font-size:12px;color:var(--c-green-deep);padding:10px;background:var(--role-budget-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>';
     } else {
       btnBox.innerHTML =
         revisionBtn +
@@ -1351,9 +1351,9 @@ function fillSingleFileInfo(sub) {
     } else if (curStatus === 'submitted' || curStatus === 'revision') {
       btnBox.innerHTML = '<p style="font-size:12px;color:var(--text2);padding:10px;background:var(--bg-alt);border-radius:10px;width:100%;text-align:center;font-weight:700;">⏳ รอหัวหน้ากลุ่มสาระตรวจก่อน</p>';
     } else if (curStatus === 'deputy_reviewed') {
-      btnBox.innerHTML = '<p style="font-size:12px;color:var(--indigo);padding:10px;background:var(--purple-light);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ผ่านรอง ผอ.แล้ว — รอผู้อำนวยการอนุมัติ</p>';
+      btnBox.innerHTML = '<p style="font-size:12px;color:var(--c-ink);padding:10px;background:var(--purple-light);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ผ่านรอง ผอ.แล้ว — รอผู้อำนวยการอนุมัติ</p>';
     } else if (curStatus === 'final_approved') {
-      btnBox.innerHTML = '<p style="font-size:12px;color:var(--teal-dark);padding:10px;background:var(--role-budget-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>';
+      btnBox.innerHTML = '<p style="font-size:12px;color:var(--c-green-deep);padding:10px;background:var(--role-budget-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>';
     } else {
       btnBox.innerHTML = '<p style="font-size:12px;color:var(--text2);padding:10px;background:var(--bg-alt);border-radius:10px;width:100%;text-align:center;font-weight:700;">⏳ รอหัวหน้ากลุ่มสาระตรวจก่อน</p>';
     }
@@ -1367,9 +1367,9 @@ function fillSingleFileInfo(sub) {
           '<i data-lucide="crown" style="width:14px;height:14px;"></i> ผ่านการตรวจ (รอง ผอ.วิชาการ)' +
         '</button>';
     } else if (curStatus === 'deputy_reviewed') {
-      btnBox.innerHTML = '<p style="font-size:12px;color:var(--indigo);padding:10px;background:var(--purple-light);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ตรวจแล้ว — รอผู้อำนวยการอนุมัติ</p>';
+      btnBox.innerHTML = '<p style="font-size:12px;color:var(--c-ink);padding:10px;background:var(--purple-light);border-radius:10px;width:100%;text-align:center;font-weight:700;">✓ ตรวจแล้ว — รอผู้อำนวยการอนุมัติ</p>';
     } else if (curStatus === 'final_approved') {
-      btnBox.innerHTML = '<p style="font-size:12px;color:var(--teal-dark);padding:10px;background:var(--role-budget-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>';
+      btnBox.innerHTML = '<p style="font-size:12px;color:var(--c-green-deep);padding:10px;background:var(--role-budget-bg);border-radius:10px;width:100%;text-align:center;font-weight:700;">✅ ผู้อำนวยการอนุมัติแล้ว</p>';
     } else {
       btnBox.innerHTML = '<p style="font-size:12px;color:var(--text2);padding:10px;background:var(--bg-alt);border-radius:10px;width:100%;text-align:center;font-weight:700;">⏳ รอ ผช.ผอ.วิชาการตรวจก่อน</p>';
     }
@@ -1384,7 +1384,7 @@ function fillSingleFileInfo(sub) {
         '</button>';
     } else if (curStatus === 'final_approved') {
       btnBox.innerHTML =
-        '<p style="font-size:12px;color:var(--teal-dark);padding:10px;background:var(--role-budget-bg);border-radius:10px;flex:1;text-align:center;font-weight:700;">✅ อนุมัติแล้ว</p>' +
+        '<p style="font-size:12px;color:var(--c-green-deep);padding:10px;background:var(--role-budget-bg);border-radius:10px;flex:1;text-align:center;font-weight:700;">✅ อนุมัติแล้ว</p>' +
         '<button onclick="setReviewStatus(\'revision\')" style="padding:11px 16px;background:var(--amber-light);color:var(--amber-dark);border:1.5px solid var(--amber-mid);font-weight:700;border-radius:12px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px;">' +
           '<i data-lucide="pencil" style="width:13px;height:13px;"></i> ยกเลิก / ให้แก้ไข' +
         '</button>';
@@ -2402,8 +2402,8 @@ function renderTeacherSubTable(t) {
         /* teacher note */
         if (doc.note) {
           html += '<div class="note-bubble teacher" style="margin-top:6px;">' +
-            '<p style="font-size:11px;font-weight:700;color:var(--green-deep);margin-bottom:3px;">📝 บันทึกจากครู</p>' +
-            '<p style="font-size:12px;color:var(--green-dark-2);line-height:1.6;">' + esc2(doc.note) + '</p>' +
+            '<p style="font-size:11px;font-weight:700;color:var(--c-green-deep);margin-bottom:3px;">📝 บันทึกจากครู</p>' +
+            '<p style="font-size:12px;color:var(--green-dark);line-height:1.6;">' + esc2(doc.note) + '</p>' +
           '</div>';
         }
 
@@ -2412,7 +2412,7 @@ function renderTeacherSubTable(t) {
           var noteCls = dSt === 'revision' ? 'revision' : 'admin';
           html += '<div class="note-bubble ' + noteCls + '" style="margin-top:6px;">' +
             '<p style="font-size:11px;font-weight:700;color:' + (dSt==='revision'?'var(--red)':'var(--c-amber-deep)') + ';margin-bottom:3px;">' + (dSt==='revision'?'⚠ หมายเหตุการแก้ไข':'💬 ความเห็นผู้ตรวจ') + '</p>' +
-            '<p style="font-size:12px;color:' + (dSt==='revision'?'var(--rose-deep)':'var(--yellow-dark)') + ';line-height:1.6;">' + esc2(doc.adminNote) + '</p>' +
+            '<p style="font-size:12px;color:' + (dSt==='revision'?'var(--c-red-deep)':'var(--yellow-dark)') + ';line-height:1.6;">' + esc2(doc.adminNote) + '</p>' +
           '</div>';
         }
 
@@ -2442,7 +2442,7 @@ function renderDocTypeRows(docs) {
     var deptBadge = '<span style="background:' + (DEPT_BG[deptKey]||'var(--bg-alt)') + ';color:' + (DEPT_COLORS[deptKey]||'var(--text2)') + ';font-size:10px;font-weight:700;padding:1px 8px;border-radius:8px;">' + (DEPT_LABELS[deptKey]||deptKey) + '</span>';
     var activeLabel = dt.active === false
       ? '<span style="background:var(--bg-alt);color:var(--text3);font-size:10px;font-weight:700;padding:1px 8px;border-radius:8px;">ซ่อน</span>'
-      : '<span style="background:var(--role-academic-bg);color:var(--green-deep);font-size:10px;font-weight:700;padding:1px 8px;border-radius:8px;">ใช้งาน</span>';
+      : '<span style="background:var(--role-academic-bg);color:var(--c-green-deep);font-size:10px;font-weight:700;padding:1px 8px;border-radius:8px;">ใช้งาน</span>';
     return '<div class="dt-row" draggable="true" data-index="' + i + '" data-docid="' + esc2(dt._id) + '" ' +
         'ondragstart="dtDragStart(event,' + i + ')" ondragover="dtDragOver(event)" ondrop="dtDrop(event,' + i + ',\'' + esc(dt._id) + '\')" ondragleave="dtDragLeave(event)" ondragend="dtDragEnd()">' +
       '<div class="dt-drag-handle" title="ลากเพื่อเรียงลำดับ">' +
@@ -2464,7 +2464,7 @@ function renderDocTypeRows(docs) {
         '<button onclick="openDocTypeModal(\'' + esc(dt._id) + '\')" style="padding:7px 14px;border:1.5px solid var(--border);background:white;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;color:var(--purple);display:flex;align-items:center;gap:5px;">' +
           '<i data-lucide="pencil" style="width:13px;height:13px;"></i> แก้ไข' +
         '</button>' +
-        '<button onclick="deleteDocType(\'' + esc(dt._id) + '\',\'' + esc(dt.label) + '\')" style="padding:7px;border:1.5px solid var(--red-light);background:var(--rose-light-2);border-radius:10px;cursor:pointer;color:var(--red);display:flex;align-items:center;">' +
+        '<button onclick="deleteDocType(\'' + esc(dt._id) + '\',\'' + esc(dt.label) + '\')" style="padding:7px;border:1.5px solid var(--red-light);background:var(--red-light);border-radius:10px;cursor:pointer;color:var(--red);display:flex;align-items:center;">' +
           '<i data-lucide="trash-2" style="width:14px;height:14px;"></i>' +
         '</button>' +
       '</div>' +

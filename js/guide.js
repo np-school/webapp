@@ -168,11 +168,11 @@ function renderRoomUser() {
         '<div class="g-step-title">แนบไฟล์ผังที่นั่ง (ถ้ามี)</div>' +
         '<div class="g-step-desc">หากมีการจัดผังที่นั่งหรือแผนผังการใช้งาน สามารถแนบไฟล์ภาพได้ เพื่อให้เจ้าหน้าที่พิจารณาได้สะดวกขึ้น</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--green-deep);">6</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--c-green-deep);">6</div><div>' +
         '<div class="g-step-title">รอการพิจารณาและรับแจ้งผล</div>' +
         '<div class="g-step-desc">เจ้าหน้าที่จะพิจารณาภายใน 1–2 วันทำการ ผลจะแสดงในหน้า "การจองของฉัน" และแจ้งผ่าน LINE หากเชื่อมต่อไว้</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--green-deep);">✓</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--c-green-deep);">✓</div><div>' +
         '<div class="g-step-title">นำหลักฐานติดต่อห้องบริหารทั่วไป</div>' +
         '<div class="g-step-desc">เมื่อได้รับการอนุมัติ ให้แคปหน้าจอสถานะ "อนุมัติ" หรือพิมพ์ใบยืนยัน ไปแสดงที่ห้องบริหารทั่วไปก่อนใช้งานสถานที่</div>' +
       '</div></div>' +
@@ -247,26 +247,26 @@ function renderRoomAdmin() {
   return (
     '<div class="card">' +
       '<div class="page-title-row" style="margin-bottom:12px;">' +
-        '<div class="page-icon" style="background:var(--indigo-light);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
+        '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คู่มือสำหรับ Admin ห้อง</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
         'Admin มีหน้าจัดการพิเศษ (<strong>admin-room.html</strong>) ที่ครูทั่วไปไม่สามารถเข้าถึงได้ ระบบตรวจสอบสิทธิ์ผ่าน email list ที่กำหนดไว้ใน Firestore' +
       '</p>' +
       '<div class="sdiv">การพิจารณาคำขอ</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">1</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">1</div><div>' +
         '<div class="g-step-title">เข้าหน้า Admin Dashboard</div>' +
         '<div class="g-step-desc">เข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์ Admin ระบบจะแสดง Dashboard พร้อมสรุปคำขอแยกตามสถานะ และสถิติห้องที่ถูกจองบ่อย</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">2</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">2</div><div>' +
         '<div class="g-step-title">กรองและค้นหาคำขอ</div>' +
         '<div class="g-step-desc">ใช้ filter pill (รอตรวจ/อนุมัติ/ไม่อนุมัติ) หรือช่องค้นหาเพื่อหาคำขอที่ต้องการ คำขอ "รอตรวจ" จะแสดงขอบซ้ายสีส้ม</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">3</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">3</div><div>' +
         '<div class="g-step-title">อนุมัติหรือปฏิเสธคำขอ</div>' +
         '<div class="g-step-desc">คลิกปุ่ม <strong style="color:var(--green);">✓ อนุมัติ</strong> หรือ <strong style="color:var(--red);">✗ ปฏิเสธ</strong> (พร้อมใส่หมายเหตุ) ระบบจะส่ง LINE แจ้งผู้ขอทันทีผ่าน Cloud Function</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">4</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">4</div><div>' +
         '<div class="g-step-title">ดูไฟล์แนบผังที่นั่ง</div>' +
         '<div class="g-step-desc">กดปุ่ม "ดูไฟล์" บนการ์ดคำขอ ระบบจะแสดงรูปภาพผังที่นั่งที่ผู้ขอแนบมา</div>' +
       '</div></div>' +
@@ -318,7 +318,7 @@ function renderRepairUser() {
         '<div class="g-step-title">ตรวจสอบชื่อ-เบอร์โทรผู้แจ้ง แล้วกดส่ง</div>' +
         '<div class="g-step-desc">ระบบจะดึงชื่อ ตำแหน่ง และเบอร์โทรจากทะเบียนบุคลากรมาเติมให้อัตโนมัติถ้ามีข้อมูลอยู่แล้ว ตรวจสอบความถูกต้องก่อนกดส่งคำขอ</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--green-deep);">✓</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--c-green-deep);">✓</div><div>' +
         '<div class="g-step-title">รอเจ้าหน้าที่พิจารณาและติดตามสถานะ</div>' +
         '<div class="g-step-desc">ติดตามความคืบหน้าได้จากหน้ารายการของฉัน เมื่อช่างซ่อมเสร็จแล้ว ระบบจะแจ้งให้เข้ามา<strong>ตรวจสอบและยืนยันผล</strong> ก่อนปิดงาน</div>' +
       '</div></div>' +
@@ -396,18 +396,18 @@ function renderRepairAdmin() {
   return (
     '<div class="card" style="margin-bottom:16px;">' +
       '<div class="page-title-row" style="margin-bottom:12px;">' +
-        '<div class="page-icon" style="background:var(--indigo-light);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
+        '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คู่มือสำหรับ Admin แจ้งซ่อม</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
         'ผู้ที่มีสิทธิ์ "แจ้งซ่อม" จะเห็นหน้าจัดการพิเศษ (<strong>repair-admin.html</strong>) สำหรับตรวจอนุมัติ มอบหมายช่าง และติดตามงานซ่อมทั้งหมด' +
       '</p>' +
       '<div class="sdiv">ขั้นตอนที่ 1 — พิจารณาคำขอใหม่ (สถานะ "รอตรวจสอบ/อนุมัติ")</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">1</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">1</div><div>' +
         '<div class="g-step-title">เลือกช่างผู้รับผิดชอบ</div>' +
         '<div class="g-step-desc">พิมพ์หรือเลือกชื่อจากรายชื่อลัด (ตั้งค่าไว้ล่วงหน้าในแท็บ "ตั้งค่า") หรือพิมพ์ชื่อช่างภายนอกเองได้</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">2</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">2</div><div>' +
         '<div class="g-step-title">ระบุสถานะการซ่อมและหมายเหตุแผนซ่อม</div>' +
         '<div class="g-step-desc">เลือก "ซ่อมได้ทันที" หรือ "รอซ่อม/รออะไหล่" พร้อมหมายเหตุแผนงานคร่าวๆ แล้วกด <strong>"อนุมัติ"</strong></div>' +
       '</div></div>' +
@@ -416,11 +416,11 @@ function renderRepairAdmin() {
         '<div class="g-step-desc">ระบุเหตุผลที่ไม่อนุมัติ ผู้แจ้งจะเห็นเหตุผลนี้ในรายละเอียดคำขอของตัวเอง</div>' +
       '</div></div>' +
       '<div class="sdiv" style="margin-top:18px;">ขั้นตอนที่ 2 — มอบหมาย/อัปเดต (สถานะ "รอซ่อม/กำลังซ่อม")</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">3</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">3</div><div>' +
         '<div class="g-step-title">เปลี่ยนช่างหรืออัปเดตสถานะได้ตลอด</div>' +
         '<div class="g-step-desc">กรณีย้ายงานให้ช่างคนอื่น หรือเปลี่ยนจาก "รอซ่อม" เป็น "กำลังซ่อม" กดบันทึกการมอบหมายใหม่ได้ทุกเมื่อ</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--green-deep);">4</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--c-green-deep);">4</div><div>' +
         '<div class="g-step-title">บันทึกว่าซ่อมเสร็จแล้ว</div>' +
         '<div class="g-step-desc">สรุปสิ่งที่ดำเนินการซ่อม แล้วกด "ซ่อมเสร็จแล้ว ส่งให้ผู้แจ้งตรวจสอบ" สถานะจะเปลี่ยนเป็น "รอผู้แจ้งตรวจสอบ"</div>' +
       '</div></div>' +
@@ -458,29 +458,29 @@ function renderPortfolioTeacher() {
   return (
     '<div class="card" style="margin-bottom:16px;">' +
       '<div class="page-title-row" style="margin-bottom:12px;">' +
-        '<div class="page-icon" style="background:var(--indigo-light);"><i data-lucide="send" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
+        '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="send" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ขั้นตอนการส่งงานประจำภาคเรียน</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
         'ระบบนี้สำหรับ<strong>ครูผู้สอน</strong>ส่งเอกสารภาระงานประจำภาคเรียน เช่น แผนการจัดการเรียนรู้ บันทึกหลังสอน และเอกสารประกอบอื่นๆ ผ่านกระบวนการตรวจสอบหลายขั้นตอน' +
       '</p>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">1</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">1</div><div>' +
         '<div class="g-step-title">เข้าสู่ระบบและเลือกเมนู "ส่งงานประจำภาคเรียน"</div>' +
         '<div class="g-step-desc">ล็อกอินด้วย <strong>@nongki.ac.th</strong> แล้วเลือกเมนู <strong>ส่งงานประจำภาคเรียน</strong> จาก Sidebar</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">2</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">2</div><div>' +
         '<div class="g-step-title">เลือกภาคเรียนที่ต้องการส่ง</div>' +
         '<div class="g-step-desc">กดปุ่มภาคเรียน (เช่น 1/2567 หรือ 2/2567) ที่ด้านบน ระบบจะแสดงรายการเอกสารที่ต้องส่ง</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">3</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">3</div><div>' +
         '<div class="g-step-title">ดูรายการเอกสารที่ต้องส่ง</div>' +
         '<div class="g-step-desc">ระบบแสดงรายการเอกสารทั้งหมด พร้อมสถานะปัจจุบัน มีแถบ Progress Ring แสดงเปอร์เซ็นต์ความสำเร็จโดยรวม</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--indigo-light);color:var(--violet);">4</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">4</div><div>' +
         '<div class="g-step-title">คลิกที่รายการเอกสารเพื่ออัปโหลด</div>' +
         '<div class="g-step-desc">คลิกการ์ดเอกสาร กดพื้นที่อัปโหลดหรือลากไฟล์มาวาง รองรับ PDF, Word (.docx, .doc), ภาพ (.jpg, .png) ขนาดไม่เกิน <strong>10 MB</strong></div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--green-deep);">✓</div><div>' +
+      '<div class="g-step"><div class="g-num" style="background:var(--role-academic-bg);color:var(--c-green-deep);">✓</div><div>' +
         '<div class="g-step-title">รอการอนุมัติขั้นสุดท้าย</div>' +
         '<div class="g-step-desc">เมื่อผ่านครบทุกขั้นตอนจนสถานะเป็น <span class="sbadge sb-final_approved" style="font-size:10px;">● อนุมัติแล้ว</span> ถือว่าการส่งงานเสร็จสมบูรณ์</div>' +
       '</div></div>' +
@@ -510,7 +510,7 @@ function renderPortfolioWorkflow() {
   return (
     '<div class="card">' +
       '<div class="page-title-row" style="margin-bottom:12px;">' +
-        '<div class="page-icon" style="background:var(--indigo-light);"><i data-lucide="git-branch" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
+        '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="git-branch" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">Workflow สถานะเอกสารส่งงาน (5 ขั้นตอน)</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
@@ -548,7 +548,7 @@ function renderPortfolioAdmin() {
   return (
     '<div class="card">' +
       '<div class="page-title-row" style="margin-bottom:12px;">' +
-        '<div class="page-icon" style="background:var(--indigo-light);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
+        '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คู่มือสำหรับ Admin งาน</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
@@ -619,7 +619,7 @@ function renderFaq() {
     '</div>' +
     '<div class="card" style="margin-bottom:16px;">' +
       '<div class="page-title-row" style="margin-bottom:16px;">' +
-        '<div class="page-icon" style="background:var(--indigo-light);"><i data-lucide="send" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
+        '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="send" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คำถามเกี่ยวกับระบบส่งงาน</span>' +
       '</div>' +
       makeFaqs(faqsPortfolio, 'portfolio') +

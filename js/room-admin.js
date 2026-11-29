@@ -90,8 +90,8 @@
               '<span><b style="color:var(--text);">วัตถุประสงค์:</b> '+b.purpose+'</span>' +
             '</div>' +
             (equip?'<div style="font-size:11px;color:var(--text-mid);background:var(--bg);padding:5px 10px;border-radius:8px;margin-bottom:5px;">🔧 '+equip+'</div>':'')+
-            (b.approveNote&&b.status==='approved'?'<div style="font-size:12px;background:var(--role-academic-bg);color:var(--green-deep);padding:6px 12px;border-radius:8px;font-weight:600;margin-top:4px;">💬 '+b.approveNote+'</div>':'')+
-            (b.approvedBy&&b.status==='approved'?'<div style="font-size:11px;color:var(--green-deep);margin-top:3px;opacity:.8;">✅ อนุมัติโดย: '+b.approvedBy+'</div>':'')+
+            (b.approveNote&&b.status==='approved'?'<div style="font-size:12px;background:var(--role-academic-bg);color:var(--c-green-deep);padding:6px 12px;border-radius:8px;font-weight:600;margin-top:4px;">💬 '+b.approveNote+'</div>':'')+
+            (b.approvedBy&&b.status==='approved'?'<div style="font-size:11px;color:var(--c-green-deep);margin-top:3px;opacity:.8;">✅ อนุมัติโดย: '+b.approvedBy+'</div>':'')+
             (b.rejectReason?'<div style="font-size:12px;background:var(--red-light);color:var(--red-dark);padding:6px 12px;border-radius:8px;font-weight:600;margin-top:4px;">❌ เหตุผล: '+b.rejectReason+'</div>':'')+
             (b.rejectedBy&&b.status==='rejected'?'<div style="font-size:11px;color:var(--red-dark);margin-top:3px;opacity:.8;">❌ ไม่อนุมัติโดย: '+b.rejectedBy+'</div>':'')+
           '</div>' +
