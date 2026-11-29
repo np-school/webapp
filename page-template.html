@@ -36,22 +36,23 @@
 <div id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 <!-- Access Denied (ใช้เมื่อ requireAdmin ไม่ผ่าน) -->
-<div id="accessDenied" style="display:none;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
-  <div style="width:72px;height:72px;background:var(--red-light);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-    <i data-lucide="shield-off" style="width:36px;height:36px;color:var(--red);"></i>
+<div class="access-denied" id="accessDenied">
+  <div class="access-denied-badge">
+    <i class="access-denied-ico" data-lucide="shield-off"></i>
   </div>
   <div class="ta-center">
     <h2 class="t-h1">ไม่มีสิทธิ์เข้าถึง</h2>
     <p class="t-note">คุณไม่มีสิทธิ์เข้าหน้านี้</p>
   </div>
-  <a href="index.html" style="padding:10px 24px;background:var(--accent);color:white;border-radius:12px;font-weight:700;text-decoration:none;">← กลับหน้าแรก</a>
+  <a class="btn-link-accent" href="index.html">← กลับหน้าแรก</a>
 </div>
 
 <!--
   App wrapper — buildPage() จะ inject .app-shell ให้อัตโนมัติ
   ไม่ต้องเขียน navbar / main-grid / sidebar เอง
 -->
-<div id="myApp" style="display:none;"></div>
+<!-- inline นี้ตั้งใจ: buildPage() เรียก style.removeProperty('display') เพื่อเปิด — ถ้าย้ายเป็นคลาสจะเปิดไม่ขึ้น (จึงมี data-inline-ok) -->
+<div id="myApp" style="display:none;" data-inline-ok></div>
 
 <!-- ปุ่มย้อนกลับไปด้านบน (✏️ คงไว้ทุกหน้า ไม่ต้องแก้) -->
 <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTopContent()" title="ย้อนกลับด้านบน">

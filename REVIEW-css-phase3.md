@@ -1,29 +1,30 @@
-# เฟส 3 (รอบแรก) — สิ่งที่ทำและสิ่งที่ต้องดูด้วยตา
+# เฟส 2–3 + ระบบกัน CSS รก — สิ่งที่ต้องตรวจด้วยตา
 
-## ⚠️ บั๊กเดิมที่เจอระหว่างทาง (เปลี่ยนหน้าตาโดยตั้งใจ — ต้องดู)
-ใน `styles-new.css` คอมเมนต์ "Core Content Palette" มีข้อความ `--navbar-*/--blue` — ตัว `*/` ปิดคอมเมนต์ก่อนเวลา
-ข้อความที่เหลือจึงถูกเบราว์เซอร์มองเป็นบรรทัดเสีย แล้ว **กลืน `--c-green-pale: #f0fdf4;` ไปด้วย** (ตัวแปรนี้ไม่เคยมีผล)
-- แก้โดยเปลี่ยนเป็น `--navbar-xxx/--blue`
-- ผลที่ตามมา: `--green-light` (ใช้ 57 จุด), `--status-success-bg` (3), `--role-academic-bg` (37), `--role-budget-bg` (14) **จะเปลี่ยนจากสีที่ตกไปใช้ค่าสืบทอด เป็นเขียวอ่อน `#f0fdf4`** ตามที่ออกแบบไว้
-- ตัวแปร `--green-lt → --green-light` ที่เฟส 1 แก้ ก็ได้ผลจริงตอนนี้เป็นครั้งแรก
-- ดูให้ทั่ว: ป้ายสถานะ "สำเร็จ", แถวบทบาทใน admin-role, พื้นหลังเขียวอ่อนใน foodcourt/profile
-- สคริปต์ตรวจเดิมจับไม่ได้ เพราะมองแค่ว่ามีชื่อประกาศ ไม่ได้ parse CSS จริง
+## ⚠️ เปลี่ยนหน้าตาโดยตั้งใจ (บั๊กเดิม)
+คอมเมนต์ใน `styles-new.css` มี `--navbar-*` ตามด้วยสแลช ปิดคอมเมนต์ก่อนเวลา แล้วเบราว์เซอร์กลืน `--c-green-pale: #f0fdf4;` ทิ้งเงียบๆ
+แก้แล้ว ผลคือ `--green-light` (57 จุด), `--role-academic-bg` (37), `--role-budget-bg` (14), `--status-success-bg` (3) จะกลายเป็นเขียวอ่อนตามที่ออกแบบ
+ดู: ป้ายสถานะ "สำเร็จ", แถวบทบาทใน admin-role, พื้นหลังเขียวอ่อนใน foodcourt/profile
 
 ## ทำแล้ว
-- แปลง inline → คลาส **317 จุดใน 16 หน้า** (หน้า `profile.html` ไม่มีจุดที่ตรงรูปแบบ)
-- เพิ่ม 22 คลาส ท้าย `styles-new.css`: `ico-xs/sm/md/lg`, `flex-1`, `flex-fill`, `t-label`, `t-hint`, `t-title`, `t-sub`, `t-note`, `t-meta`, `t-caption`, `t-heading-sm`, `t-field-label`, `t-field-label-md`, `t-h1`, `c-danger`, `ta-center`, `mb-section`, `row-gap-item`, `row-end`
-  (ใช้ token จากเฟส 2 ไม่ใช้ `!important`)
-- แปลงเฉพาะ element ที่ `style` ตรงรูปแบบเป๊ะๆ ทั้งก้อน (ไม่แปลงบางส่วน)
+- เฟส 2: token scale (`--r-*`, `--fs-*`, `--ico-*`), `--ink*` + alias `--purple*` (นิยามทั้ง `:root` และ `body.theme-staff`), `--r-md2/--r-lg2` สำหรับ 10px/14px (รวมค่าได้ด้วยการแก้บรรทัดเดียว)
+- เฟส 3: inline → คลาสใน HTML ลดลง 368 จุด ใน 16 หน้า (profile.html ไม่มีจุดที่ตรงรูปแบบ), เพิ่ม 26 คลาสท้าย `styles-new.css`
+  รวม block "Access Denied" ที่ซ้ำ 13 หน้าเป็น `.access-denied`, `.access-denied-badge`, `.access-denied-ico`, `.btn-link-accent` (ข้ามหน้า portfolio-admin 1 จุดที่ถูกกฎ `body > * {display:none!important}` ชน)
+- `page-template.html` สะอาด: เหลือ inline เดียวคือ `#myApp` ที่ต้องคงไว้ (`buildPage()` เปิดด้วย `removeProperty('display')`) กำกับ `data-inline-ok`
+- ระบบกัน: `tools/check-css-guard.js`, `tools/style-baseline.json`, `.github/workflows/css-guard.yml`, `tools/install-hooks.sh`, หัวข้อ "วิธีเขียน CSS" ใน `CLAUDE.md`
 
-## ระบบกันพลาดที่ใช้ (tools/inline2cls.js) — และข้อจำกัด
-- ข้าม element ถ้ามีกฎ CSS ที่จับมันได้ + ตั้ง property เดียวกัน + specificity ≥ 1 คลาส หรือเป็น `!important`
-  (เพราะ inline ชนะกฎพวกนั้นอยู่ แต่คลาสจะแพ้) → ข้าม 7 จุด: `.modal-title-group h3` ×3, `.modal-header` ×2, `.modal-close i`, `.sub-tab-bar`
-- ข้าม element ที่ JS แตะ `.style` ของ id นั้น: 1 จุด (`emailWrap`)
-- **ยังไม่ครอบคลุม:** JS ที่เลือก element ด้วย class/selector แล้วเขียน `.style` ทับ, และคลาสที่ JS สลับภายหลัง — สคริปต์เช็กไม่ได้
-- **ไม่ได้ทดสอบในเบราว์เซอร์** (ผมเปิดไม่ได้) เทียบ screenshot ก่อน-หลังด้วย
+## ตัวตรวจทำอะไร / ไม่ทำอะไร
+ตรวจ: (1) inline style แบบ static ใน HTML + JS ห้ามเพิ่มจาก baseline (3,070 จุด = HTML 1,590 + JS 1,480) (2) คลาส utility ของเราที่ใช้แต่ไม่มีนิยาม (3) คอมเมนต์ CSS ที่ถูกปิดก่อนเวลา (ทดสอบแล้วว่าจับบั๊กเดิมของ styles-new.css ได้ที่บรรทัด 95)
+ไม่ตรวจ: hex ตรงๆ ใน CSS/HTML, ค่า px ดิบนอก token, `style.xxx = ...` ที่ JS ตั้งตรงๆ, JS ที่ต่อ string แล้ว style เกิดตอนรัน
+ข้อจำกัด: pre-commit hook ข้ามได้ด้วย `--no-verify` และไม่ติดไปกับ clone ใหม่ — ตัวที่เชื่อถือได้คือ GitHub Actions (css-guard.yml)
+ข้อควรระวัง: ถ้า baseline ลดลง ตัวตรวจจะแจ้งแต่ไม่ fail ต้องรัน `--update` เองถึงจะล็อกค่าใหม่ ถ้าลืม ช่วงนั้นจะเพิ่มกลับได้ถึงค่าเดิม
 
 ## ยังไม่ได้ทำโดยตั้งใจ
-- `display:none` (48 จุด): ถ้า JS สลับด้วย `style.display=''` การย้ายเป็นคลาสจะทำให้เปิดไม่ขึ้น ต้องไล่ทีละจุด
-- ไอคอน 11/13/15px (รวม ~34 จุด): ไม่ตรง scale 12/14/16/20 ต้องเลือกว่าปัดเป็นค่าไหน
-- ที่เหลือ ~1,640 จุดเป็นรูปแบบที่ไม่ซ้ำพอจะตั้งคลาสได้
-- ตัวเลขในแผน (3,638) รวมที่ JS สร้างด้วย ใน HTML จริงมี 1,959 จุด (ตอนนี้ 1,642)
+- `display:none` inline (~48 จุด) — JS บางจุดสลับด้วย `removeProperty`/`''` ต้องไล่ทีละจุด
+- ไอคอน 11/13/15px (~34 จุด) — ไม่ตรง scale เลือกว่าปัดเป็นค่าไหน
+- JS ที่สร้าง HTML (1,480 จุด) — ยังไม่แปลง ตัวตรวจแค่กันไม่ให้เพิ่ม
+- `tools/inline2cls.js` (ตัวแปลง) ไม่ได้อยู่ใน bundle เพราะต้องติดตั้ง npm package (htmlparser2, css-select, postcss) ซึ่งโปรเจกต์ไม่มี ถ้าต้องการให้บอก
+
+## ต้องเทียบ screenshot (ผมเปิดเบราว์เซอร์ไม่ได้)
+- ทุกหน้าที่ถูกแก้ HTML (16 หน้า) — เทียบก่อน-หลัง ที่ 375px และ 1280px
+- ธีมเจ้าหน้าที่ (`body.theme-staff`) เพราะแก้ token ใน block นี้
+- หน้าจอ "ไม่มีสิทธิ์" ของ requireAdmin (บัญชีที่ไม่ใช่ admin เปิดหน้า admin) — เปลี่ยนจาก inline เป็นคลาส และ JS สั่ง `display:flex` ทับ

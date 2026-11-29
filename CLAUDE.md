@@ -61,7 +61,7 @@
 
 ## รูปแบบมาตรฐานของการสร้างหน้าใหม่
 
-1. Copy `page-template.html` → `<ชื่อหน้า>.html`
+1. Copy `page-template.html` → `<ชื่อหน้า>.html` (template สะอาดแล้ว — ไม่มี inline ยกเว้น `#myApp` ที่ตั้งใจ; เขียนหน้าตาด้วยคลาสตามหัวข้อ "วิธีเขียน CSS" ด้านบน)
 2. Copy `js/page-name.js` → `js/<ชื่อหน้า>.js` แล้วแก้ `<script src="js/page-name.js">` ใน HTML ที่ copy มาให้ตรงกัน
 3. แก้ config ใน `buildPage({...})`: `appId`, `navSubtitle`, `navTheme` (`'blue'` ผู้ใช้ทั่วไป / `'dark'` เจ้าหน้าที่), `activePage`, `requireAdmin`
 4. เขียน `renderPage()` (คืนค่าเป็น HTML string) และ `loadData()` ใน `onAuth` callback
@@ -81,6 +81,62 @@
 - SuperAdmin ถูก hardcode ไว้เป็นอีเมลเดียวใน **2 ที่แยกกัน** ต้องแก้พร้อมกันเสมอ:
   - `shared/common.js` → `var SUPERADMIN_EMAIL`
   - `functions/notifications.js` (คอมเมนต์ระบุไว้ว่าต้องตรงกัน)
+
+## วิธีเขียน CSS ของหน้า/ระบบใหม่ (อ่านก่อนเขียน `style="..."`)
+
+**ลำดับตัดสินใจ — ไล่ตามนี้ทุกครั้ง ห้ามข้ามไปข้อ 4**
+1. มีคลาส component ใน `shared/styles-new.css` อยู่แล้วไหม (ปุ่ม, การ์ด, modal, ตาราง, badge ฯลฯ) → ใช้เลย ค้นด้วยชื่อ/หน้าตาก่อนสร้างใหม่
+2. มีคลาส utility ในตารางด้านล่างไหม → ใช้เลย
+3. ไม่มี → **เพิ่มคลาสใหม่ชื่ออ่านออก** (ตามบทบาท เช่น `t-*`, `ico-*`, หรือ prefix ของระบบ เช่น `fd-`) เขียนปกติ ไม่ใช้ `!important` ค่า px ใช้ token (`var(--r-lg)`, `var(--fs-sm)`) ไม่ใช้เลขดิบ แล้วเพิ่มลงตารางนี้
+4. `style="..."` ได้เฉพาะ **ค่าที่ JS คำนวณตอนรัน** (เช่น `width:' + pct + '%`) หรือส่ง custom property (`style="--x:..."`)
+
+กฎใช้กับ **HTML ที่ JS สร้างด้วยการต่อ string ด้วย** ไม่ใช่แค่ไฟล์ `.html` (ส่วนใหญ่ของ inline เดิมอยู่ใน `js/*.js`)
+
+**คลาส utility ที่มีอยู่** (อยู่ท้าย `styles-new.css`)
+
+| คลาส | ใช้ทำอะไร |
+|---|---|
+| `.ico-xs` | ไอคอน 12px |
+| `.ico-sm` | ไอคอน 14px |
+| `.ico-md` | ไอคอน 16px |
+| `.ico-lg` | ไอคอน 20px |
+| `.flex-1` | flex:1 |
+| `.flex-fill` | flex:1 + min-width:0 (กันล้นใน flex) |
+| `.t-label` | ป้ายหัวข้อเล็ก 12px หนา |
+| `.t-hint` | ข้อความช่วย 10px เทา |
+| `.t-title` | หัวข้อ 16px หนาพิเศษ |
+| `.t-sub` | หัวข้อรอง 14px หนา เทา |
+| `.t-note` | หมายเหตุ 14px เทา |
+| `.t-meta` | ข้อมูลรอง 11px |
+| `.t-caption` | คำบรรยาย 12px เทา |
+| `.t-heading-sm` | หัวข้อเล็ก 12px หนาพิเศษ |
+| `.t-field-label` | label ฟอร์ม 12px |
+| `.t-field-label-md` | label ฟอร์ม 13px |
+| `.t-h1` | หัวข้อหน้า 22px |
+| `.access-denied` | กล่อง "ไม่มีสิทธิ์" (ซ่อนไว้ JS สั่ง display:flex) |
+| `.access-denied-badge` | วงกลมไอคอนแดงใน access-denied |
+| `.access-denied-ico` | ไอคอน 36px สีแดง |
+| `.btn-link-accent` | ลิงก์หน้าตาปุ่มสี accent |
+| `.c-danger` | ตัวหนังสือสีแดง |
+| `.ta-center` | จัดกึ่งกลาง |
+| `.mb-section` | ระยะล่างระหว่างส่วน |
+| `.row-gap-item` | แถว flex ระยะห่างรายการ |
+| `.row-end` | แถวปุ่มชิดขวา |
+
+**ข้อยกเว้น: element ที่ JS สลับ `display` เอง** — เช่น `#myApp` ที่ `buildPage()` เรียก `style.removeProperty('display')` ต้องคง `style="display:none;"` ไว้ inline (ถ้าย้ายเป็นคลาส จะเปิดไม่ขึ้น) ให้ใส่ `data-inline-ok` กำกับ ตัวตรวจจะไม่นับ ส่วน element ที่ JS แค่ตั้ง `style.display='flex'` (เช่น `.access-denied`) ใช้คลาสได้
+
+**ไอคอน Lucide:** `<i data-lucide>` ถูกแทนด้วย `<svg>` ตอนรัน กฎ CSS แบบ `.ชื่อ svg {width:..}` จะชนะคลาส `ico-*` ได้ (inline ชนะกฎพวกนั้น แต่คลาสไม่ชนะ) ถ้าไอคอนอยู่ใต้ parent ที่มีกฎ `svg` ของตัวเอง (เช่น `.fd-stat-ico svg`) ให้ปล่อยให้กฎนั้นกำหนดขนาด อย่าใส่ `ico-*` ซ้ำ
+
+**ตัวตรวจ (รันก่อน commit — และรันใน GitHub Actions ทุก push อยู่แล้ว):**
+```bash
+node tools/check-css-vars.js     # var(--x) ที่ไม่มีนิยาม
+node tools/check-css-guard.js    # inline เพิ่มจาก baseline / คลาส utility ไม่มีนิยาม / คอมเมนต์ CSS ปิดผิด
+node tools/check-css-guard.js --update   # หลังลด inline ได้ ให้ล็อก baseline ใหม่ (ปฏิเสธถ้ามีไฟล์ที่ inline เพิ่ม)
+sh tools/install-hooks.sh        # (ทางเลือก) ติดตั้ง pre-commit hook ในเครื่องนี้
+```
+- baseline อยู่ที่ `tools/style-baseline.json` (ตอนนี้ 3,070 จุด) — ของเก่ายังอยู่ได้ แต่ห้ามเพิ่ม ลดลงเมื่อไหร่ให้ `--update`
+- เจอ `✗` ให้แก้ที่ต้นเหตุ **ห้ามแก้ baseline ด้วยมือเพื่อให้ผ่าน**
+- ในคอมเมนต์ CSS ห้ามมีเครื่องหมายดาวตามด้วยสแลชแฝงในข้อความ (เช่น ชื่อ token ที่ลงท้ายด้วย `-*`) มันปิดคอมเมนต์ก่อนเวลา แล้วเบราว์เซอร์จะกลืนตัวแปรบรรทัดถัดไปทิ้งเงียบๆ (เคยทำให้ `--c-green-pale` ไม่มีผล)
 
 ## Conventions ที่ต้องรู้ก่อนแก้โค้ด
 
@@ -137,6 +193,7 @@
 
 > สรุปสั้นๆ เรียงใหม่สุดก่อน — รายละเอียดเชิงลึก/ขั้นตอนแก้แบบเต็มดูได้จาก commit message หรือถามได้ถ้าต้องการบริบทเพิ่ม
 
+- ✅ **[2026-11] จัดระเบียบ CSS เฟส 2–3 + ระบบกัน CSS รก**: (1) เพิ่ม token scale ใน `:root` (`--r-*` radius, `--fs-*` ขนาดตัวอักษร, `--ico-*` ขนาดไอคอน) และ `--ink*` เป็นชื่อจริง (`--purple*` คงเป็น alias, นิยามซ้ำใน `body.theme-staff` เพราะ `var()` resolve ที่ element ที่ประกาศ) (2) แทนค่า px ที่ตรง scale ใน `styles-new.css`/`finance.css` (3) แปลง inline → คลาส ~340 จุดใน 16 หน้า ด้วย `tools/inline2cls.js` (ข้าม element ที่กฎ CSS ชนะ inline อยู่, ที่ JS แตะ `.style`, และไอคอน Lucide ที่ถูกแทนด้วย svg) (4) 🐛 **บั๊กเดิม**: คอมเมนต์ใน `styles-new.css` มี `--navbar-*` + สแลช ปิดคอมเมนต์ก่อนเวลา กลืน `--c-green-pale` ทิ้งเงียบๆ → `--green-light`, `--role-*-bg`, `--status-success-bg` ไม่เคยมีผล แก้แล้ว (สีเขียวอ่อนจะโผล่ตามที่ออกแบบ) (5) เพิ่ม `tools/check-css-guard.js` + `.github/workflows/css-guard.yml` + หัวข้อ "วิธีเขียน CSS" + ทำ `page-template.html` ให้สะอาด
 - ✅ **[2026-11] จัดระเบียบ CSS เฟส 1**: (1) แก้ `var(--x)` ที่ไม่มีนิยาม **25 ตัว / 91 จุด** ใน 16 ไฟล์ (เช่น `--green-deep`, `--indigo-light`, `--teal-dark`, `--rose-light-3`) — เดิมค่าไม่มีผลเงียบๆ ตอนนี้ชี้ไป token จริงตามบริบทที่ใช้ (2) `finance.css` ไม่มี hex ตรงๆ แล้ว (`#fff` → `var(--white)`, teal → `--fd-teal*` ที่ประกาศไว้ในไฟล์เดียวกัน) (3) ค้นพบว่า `tailwind-built.css` คือ **CSS reset ของทั้งเว็บ** ไม่ใช่ utility ที่ไม่ได้ใช้ → ย้ายสำเนา reset เข้า `styles-new.css` หัวข้อ 2a (ยังไม่ถอด `<link>` Tailwind ออกจากหน้าไหน) (4) เพิ่ม `tools/check-css-vars.js` ตรวจตัวแปรที่ไม่มีนิยาม
 - ✅ **`styles-new.css` — รวม token สี (ต่อยอดจากงาน "สีทั้งเว็บ" ด้านล่าง)**: alias `--blue`/`--blue-dark`/`--blue-light` ให้ชี้ไปที่ `--accent`* ใน default `:root` (แก้บั๊กจุดที่อ้าง `var(--blue)` ไม่ตามสีธีมที่แอดมินตั้ง), แทนที่ hex ซ้ำกับ token เดิม 55 จุดในไฟล์นี้, เพิ่ม `--line-green`/`--line-green-dark`, และรวม `--matrix-*` (18 ตัว) ให้ชี้ไปที่ `var(--role-*-color)` แทนการ hardcode ซ้ำ (ดูรายละเอียด/ของค้างในหัวข้อ "ต้องทำต่อ" ข้อ 4)
 - ✅ **`index.html`, `profile.html`, `portfolio-admin.html`, `guide.html`, `settings.html`, `portfolio-teacher.html`, `ipad-lending.html`, `staff.html`**: แทนที่ hex inline ที่ตรงกับ token เดิม 307 จุด (ไม่แตะ hex ที่ตรงกับ `--accent`/`--blue`/`--purple`/`--navbar-*` เพื่อไม่ให้เผลอผูกกับธีมไดนามิกโดยไม่ตั้งใจ)
@@ -169,6 +226,9 @@ cd functions && npm install
 
 # ตรวจว่าไม่มี CSS variable ที่ใช้แต่ไม่มีนิยาม (exit code 1 ถ้าเจอ)
 node tools/check-css-vars.js
+
+# ตรวจ inline style เพิ่ม / คลาส utility ไม่มีนิยาม / คอมเมนต์ CSS ปิดผิด
+node tools/check-css-guard.js
 ```
 
 > **CI (`.github/workflows/deploy-functions.yml`) ทำงานอัตโนมัติแค่บางส่วน**: push เข้า main ที่แตะ `functions/**`/`firebase.json`/`.firebaserc` จะ trigger deploy อัตโนมัติ แต่ deploy แค่ 2 function เท่านั้น (`onBookingStatusChanged`, `onNewBookingCreated`) — function อื่นทั้งหมด (repair notifications, portfolio notifications, drive-upload) **ต้อง deploy มือด้วยคำสั่งด้านบนเสมอ** ไม่งั้นโค้ดที่แก้ใน `functions/notifications.js`/`functions/portfolio-notifications.js`/`functions/drive-upload.js` จะไม่ถูก deploy จริงทั้งที่ push ขึ้น main แล้ว

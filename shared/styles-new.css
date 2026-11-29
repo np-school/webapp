@@ -2682,7 +2682,7 @@ body::-webkit-scrollbar,
 .sigpad-file-remove-btn:hover { background: #fef2f2; }
 
 /* ── Utility classes (เฟส 3) ── สร้างจาก tools/inline2cls.js ชื่ออ่านออก ไม่ใช้ !important
-   ห้ามเพิ่มคลาสตามอำเภอใจ: ถ้าจะเพิ่มให้ตั้งชื่อตามบทบาท (t-*, ico-*, c-*) */
+   ห้ามเพิ่มคลาสตามอำเภอใจ: ตั้งชื่อตามบทบาท (t-*, ico-*, c-*) และจดไว้ในหัวข้อ "วิธีเขียน CSS" ของ CLAUDE.md */
 .ico-xs { width:var(--ico-xs);height:var(--ico-xs); }
 .ico-sm { width:var(--ico-sm);height:var(--ico-sm); }
 .ico-md { width:var(--ico-md);height:var(--ico-md); }
@@ -2700,6 +2700,10 @@ body::-webkit-scrollbar,
 .t-field-label { display:block;font-size:var(--fs-sm);font-weight:700;color:var(--text-heading);margin-bottom:5px; }
 .t-field-label-md { display:block;font-size:var(--fs-md);font-weight:700;color:var(--text);margin-bottom:6px; }
 .t-h1 { font-size:var(--fs-xl);font-weight:800;color:var(--text);margin-bottom:8px; }
+.access-denied { display:none;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:20px; }
+.access-denied-badge { width:72px;height:72px;background:var(--red-light);border-radius:50%;display:flex;align-items:center;justify-content:center; }
+.access-denied-ico { width:36px;height:36px;color:var(--red); }
+.btn-link-accent { padding:10px 24px;background:var(--accent);color:white;border-radius:var(--r-lg);font-weight:700;text-decoration:none; }
 .c-danger { color:var(--red-bright); }
 .ta-center { text-align:center; }
 .mb-section { margin-bottom:var(--gap-section); }
