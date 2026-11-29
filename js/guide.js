@@ -92,8 +92,8 @@ function renderPage() {
 
 function renderOverview() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon blue"><i data-lucide="layout-dashboard" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">NP Origins คืออะไร</span>' +
       '</div>' +
@@ -102,34 +102,34 @@ function renderOverview() {
       '</p>' +
       '<div class="sys-grid">' +
         '<div class="sys-card sys-card-blue">' +
-          '<div style="font-size:22px;">🏫</div>' +
+          '<div class="fs-xl">🏫</div>' +
           '<div class="sys-card-title">ขอใช้ห้อง / สถานที่</div>' +
           '<div class="sys-card-desc">จองห้องประชุม ห้องเรียน หรือสถานที่ต่างๆ ของโรงเรียน พร้อมระบบอนุมัติโดยเจ้าหน้าที่</div>' +
         '</div>' +
         '<div class="sys-card" style="background:var(--amber-light);border:1.5px solid var(--amber-mid);">' +
-          '<div style="font-size:22px;">🔧</div>' +
+          '<div class="fs-xl">🔧</div>' +
           '<div class="sys-card-title" style="color:var(--amber-dark);">แจ้งซ่อม</div>' +
           '<div class="sys-card-desc">แจ้งปัญหาอาคาร สถานที่ และอุปกรณ์ ติดตามสถานะจนถึงมอบหมายช่างและปิดงาน</div>' +
         '</div>' +
         '<div class="sys-card sys-card-purple">' +
-          '<div style="font-size:22px;">📋</div>' +
+          '<div class="fs-xl">📋</div>' +
           '<div class="sys-card-title">ส่งงานประจำภาคเรียน</div>' +
           '<div class="sys-card-desc">อัปโหลดเอกสารภาระงานของครู ผ่านกระบวนการตรวจสอบหลายขั้นตอนจนถึงผู้บริหาร</div>' +
         '</div>' +
       '</div>' +
       '<div class="sdiv">การเข้าสู่ระบบ</div>' +
       '<div class="g-step">' +
-        '<div class="g-num" style="background:var(--accent-tint);color:var(--accent);">1</div>' +
+        '<div class="tone-accent g-num">1</div>' +
         '<div><div class="g-step-title">เข้าเว็บไซต์หรือแอปพลิเคชัน</div>' +
         '<div class="g-step-desc">เปิด NP Origins ผ่านเบราว์เซอร์หรือ Add to Home Screen บน iOS/Android เพื่อใช้งานแบบ PWA</div></div>' +
       '</div>' +
       '<div class="g-step">' +
-        '<div class="g-num" style="background:var(--accent-tint);color:var(--accent);">2</div>' +
+        '<div class="tone-accent g-num">2</div>' +
         '<div><div class="g-step-title">คลิก "เข้าสู่ระบบด้วย Google"</div>' +
         '<div class="g-step-desc">เลือกบัญชี <strong>@nongki.ac.th</strong> เท่านั้น บัญชีส่วนตัว Gmail จะไม่สามารถเข้าใช้งานได้</div></div>' +
       '</div>' +
       '<div class="g-step">' +
-        '<div class="g-num" style="background:var(--accent-tint);color:var(--accent);">3</div>' +
+        '<div class="tone-accent g-num">3</div>' +
         '<div><div class="g-step-title">เลือกระบบจาก Sidebar</div>' +
         '<div class="g-step-desc">เมื่อเข้าสู่ระบบสำเร็จ เลือกเมนูที่ต้องการจาก Sidebar ด้านซ้าย บนมือถือกดปุ่มเมนู ☰ มุมบนซ้ายเพื่อเปิด Sidebar</div></div>' +
       '</div>' +
@@ -143,28 +143,28 @@ function renderOverview() {
 
 function renderRoomUser() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon blue"><i data-lucide="calendar-plus" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ขั้นตอนการขอใช้ห้อง/สถานที่</span>' +
       '</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--accent-tint);color:var(--accent);">1</div><div>' +
+      '<div class="g-step"><div class="tone-accent g-num">1</div><div>' +
         '<div class="g-step-title">เข้าสู่ระบบด้วย Google Account</div>' +
         '<div class="g-step-desc">คลิก "เข้าสู่ระบบด้วย Google" แล้วเลือกบัญชี <strong>@nongki.ac.th</strong> ของโรงเรียน</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--accent-tint);color:var(--accent);">2</div><div>' +
+      '<div class="g-step"><div class="tone-accent g-num">2</div><div>' +
         '<div class="g-step-title">เลือกห้องและตรวจสอบปฏิทิน</div>' +
         '<div class="g-step-desc">เลือกห้องที่ต้องการจาก Sidebar หรือ Dropdown แล้วดูปฏิทิน วันที่มีจุดสีเหลืองหมายถึงมีการจองอยู่แล้ว วันสีแดงหมายถึงจองเต็มแล้ว</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--accent-tint);color:var(--accent);">3</div><div>' +
+      '<div class="g-step"><div class="tone-accent g-num">3</div><div>' +
         '<div class="g-step-title">กดปุ่ม "จองห้อง / สถานที่"</div>' +
         '<div class="g-step-desc">คลิกปุ่มสีน้ำเงินมุมขวาบน กรอกข้อมูลให้ครบ ได้แก่ ชื่อ-สกุล ตำแหน่ง วัตถุประสงค์ วันที่/เวลา จำนวนผู้เข้าร่วม และอุปกรณ์ที่ต้องการ</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--accent-tint);color:var(--accent);">4</div><div>' +
+      '<div class="g-step"><div class="tone-accent g-num">4</div><div>' +
         '<div class="g-step-title">เลือกช่วงเวลา</div>' +
         '<div class="g-step-desc">มี 2 โหมด: <strong>คลาสเรียน</strong> (คาบที่ 1–8 พร้อมช่วงพักกลางวัน) หรือ <strong>กำหนดเอง</strong> (เลือกช่วงเวลาอิสระ) ช่วงที่ถูกจองแล้วจะแสดงเป็นสีแดง</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--accent-tint);color:var(--accent);">5</div><div>' +
+      '<div class="g-step"><div class="tone-accent g-num">5</div><div>' +
         '<div class="g-step-title">แนบไฟล์ผังที่นั่ง (ถ้ามี)</div>' +
         '<div class="g-step-desc">หากมีการจัดผังที่นั่งหรือแผนผังการใช้งาน สามารถแนบไฟล์ภาพได้ เพื่อให้เจ้าหน้าที่พิจารณาได้สะดวกขึ้น</div>' +
       '</div></div>' +
@@ -183,15 +183,15 @@ function renderRoomUser() {
     '</div>' +
 
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--yellow-light);"><i data-lucide="calendar-days" style="width:18px;height:18px;color:var(--role-director-color);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ฟีเจอร์บนหน้าปฏิทิน</span>' +
       '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--text-mid);">' +
-        '<div style="display:flex;gap:12px;align-items:flex-start;"><span style="background:var(--role-hog-bg);color:var(--role-director-color);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">จุดเหลือง</span><span>วันที่มีการจองบางช่วงเวลา (ยังจองได้ในช่วงที่ว่าง)</span></div>' +
-        '<div style="display:flex;gap:12px;align-items:flex-start;"><span style="background:var(--red-light);color:var(--red-dark);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">วันแดง</span><span>วันที่มีการจองเต็มทั้งวัน ไม่สามารถจองเพิ่มได้</span></div>' +
-        '<div style="display:flex;gap:12px;align-items:flex-start;"><span style="background:var(--accent);color:white;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">วันนี้</span><span>วันปัจจุบัน แสดงด้วยพื้นหลังน้ำเงิน</span></div>' +
-        '<div style="display:flex;gap:12px;align-items:flex-start;"><span style="background:var(--accent-tint);color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">เลือกแล้ว</span><span>วันที่คุณเลือกสำหรับคำขอปัจจุบัน</span></div>' +
+      '<div class="d-flex flex-col gap-12 fs-md c-text-mid">' +
+        '<div class="d-flex gap-12 ai-start"><span style="background:var(--role-hog-bg);color:var(--role-director-color);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">จุดเหลือง</span><span>วันที่มีการจองบางช่วงเวลา (ยังจองได้ในช่วงที่ว่าง)</span></div>' +
+        '<div class="d-flex gap-12 ai-start"><span style="background:var(--red-light);color:var(--red-dark);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">วันแดง</span><span>วันที่มีการจองเต็มทั้งวัน ไม่สามารถจองเพิ่มได้</span></div>' +
+        '<div class="d-flex gap-12 ai-start"><span style="background:var(--accent);color:white;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">วันนี้</span><span>วันปัจจุบัน แสดงด้วยพื้นหลังน้ำเงิน</span></div>' +
+        '<div class="d-flex gap-12 ai-start"><span style="background:var(--accent-tint);color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;">เลือกแล้ว</span><span>วันที่คุณเลือกสำหรับคำขอปัจจุบัน</span></div>' +
       '</div>' +
       '<div class="sdiv" style="margin-top:18px;">ฟีเจอร์เสริม</div>' +
       '<div style="font-size:13px;color:var(--text-mid);line-height:1.9;">' +
@@ -205,16 +205,16 @@ function renderRoomUser() {
 
 function renderRoomStatus() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:16px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-16 page-title-row">' +
         '<div class="page-icon" style="background:var(--yellow-light);"><i data-lucide="clock" style="width:18px;height:18px;color:var(--role-director-color);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ความหมายของสถานะคำขอจองห้อง</span>' +
       '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<div class="status-row"><span class="sbadge sb-pending" style="flex-shrink:0;">⏳ รอตรวจ</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">คำขอถูกส่งเรียบร้อยแล้ว กำลังรอเจ้าหน้าที่ห้องบริหารทั่วไปพิจารณา ยังไม่มีการตัดสินใจ</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-approved" style="flex-shrink:0;">✅ อนุมัติ</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">คำขอได้รับการอนุมัติ สามารถใช้งานสถานที่ได้ตามวันเวลาที่ขอ อย่าลืมนำหลักฐานไปแสดงที่ห้องบริหารทั่วไป</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-rejected" style="flex-shrink:0;">✗ ไม่อนุมัติ</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">คำขอไม่ผ่านการอนุมัติ อาจเนื่องจากสถานที่ถูกจองซ้อน หรือข้อมูลไม่ครบ ดูเหตุผลในรายละเอียดแล้วส่งใหม่ได้</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-done" style="flex-shrink:0;">✅ เสร็จสิ้น</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">การจองผ่านพ้นวันเวลาที่ระบุแล้ว ระบบเปลี่ยนสถานะโดยอัตโนมัติ แสดงด้วยสีเทาเพื่อแยกจากการจองที่ยังใช้งานอยู่</div></div>' +
+      '<div class="d-flex flex-col gap-10">' +
+        '<div class="status-row"><span class="shrink-0 sbadge sb-pending">⏳ รอตรวจ</span><div class="t-body">คำขอถูกส่งเรียบร้อยแล้ว กำลังรอเจ้าหน้าที่ห้องบริหารทั่วไปพิจารณา ยังไม่มีการตัดสินใจ</div></div>' +
+        '<div class="status-row"><span class="shrink-0 sbadge sb-approved">✅ อนุมัติ</span><div class="t-body">คำขอได้รับการอนุมัติ สามารถใช้งานสถานที่ได้ตามวันเวลาที่ขอ อย่าลืมนำหลักฐานไปแสดงที่ห้องบริหารทั่วไป</div></div>' +
+        '<div class="status-row"><span class="shrink-0 sbadge sb-rejected">✗ ไม่อนุมัติ</span><div class="t-body">คำขอไม่ผ่านการอนุมัติ อาจเนื่องจากสถานที่ถูกจองซ้อน หรือข้อมูลไม่ครบ ดูเหตุผลในรายละเอียดแล้วส่งใหม่ได้</div></div>' +
+        '<div class="status-row"><span class="shrink-0 sbadge sb-done">✅ เสร็จสิ้น</span><div class="t-body">การจองผ่านพ้นวันเวลาที่ระบุแล้ว ระบบเปลี่ยนสถานะโดยอัตโนมัติ แสดงด้วยสีเทาเพื่อแยกจากการจองที่ยังใช้งานอยู่</div></div>' +
       '</div>' +
       '<div class="g-alert g-alert-blue">' +
         '<i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;margin-top:1px;"></i>' +
@@ -223,7 +223,7 @@ function renderRoomStatus() {
     '</div>' +
 
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon blue"><i data-lucide="git-branch" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">Flow การทำงานของระบบจองห้อง</span>' +
       '</div>' +
@@ -246,7 +246,7 @@ function renderRoomStatus() {
 function renderRoomAdmin() {
   return (
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คู่มือสำหรับ Admin ห้อง</span>' +
       '</div>' +
@@ -254,19 +254,19 @@ function renderRoomAdmin() {
         'Admin มีหน้าจัดการพิเศษ (<strong>admin-room.html</strong>) ที่ครูทั่วไปไม่สามารถเข้าถึงได้ ระบบตรวจสอบสิทธิ์ผ่าน email list ที่กำหนดไว้ใน Firestore' +
       '</p>' +
       '<div class="sdiv">การพิจารณาคำขอ</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">1</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">1</div><div>' +
         '<div class="g-step-title">เข้าหน้า Admin Dashboard</div>' +
         '<div class="g-step-desc">เข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์ Admin ระบบจะแสดง Dashboard พร้อมสรุปคำขอแยกตามสถานะ และสถิติห้องที่ถูกจองบ่อย</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">2</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">2</div><div>' +
         '<div class="g-step-title">กรองและค้นหาคำขอ</div>' +
         '<div class="g-step-desc">ใช้ filter pill (รอตรวจ/อนุมัติ/ไม่อนุมัติ) หรือช่องค้นหาเพื่อหาคำขอที่ต้องการ คำขอ "รอตรวจ" จะแสดงขอบซ้ายสีส้ม</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">3</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">3</div><div>' +
         '<div class="g-step-title">อนุมัติหรือปฏิเสธคำขอ</div>' +
-        '<div class="g-step-desc">คลิกปุ่ม <strong style="color:var(--green);">✓ อนุมัติ</strong> หรือ <strong style="color:var(--red);">✗ ปฏิเสธ</strong> (พร้อมใส่หมายเหตุ) ระบบจะส่ง LINE แจ้งผู้ขอทันทีผ่าน Cloud Function</div>' +
+        '<div class="g-step-desc">คลิกปุ่ม <strong class="c-green">✓ อนุมัติ</strong> หรือ <strong class="c-red">✗ ปฏิเสธ</strong> (พร้อมใส่หมายเหตุ) ระบบจะส่ง LINE แจ้งผู้ขอทันทีผ่าน Cloud Function</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">4</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">4</div><div>' +
         '<div class="g-step-title">ดูไฟล์แนบผังที่นั่ง</div>' +
         '<div class="g-step-desc">กดปุ่ม "ดูไฟล์" บนการ์ดคำขอ ระบบจะแสดงรูปภาพผังที่นั่งที่ผู้ขอแนบมา</div>' +
       '</div></div>' +
@@ -289,32 +289,32 @@ function renderRoomAdmin() {
 
 function renderRepairUser() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:linear-gradient(135deg,var(--amber),var(--accent-warn));"><i data-lucide="wrench" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ขั้นตอนการแจ้งซ่อม</span>' +
       '</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--amber-light);color:var(--amber-dark);">1</div><div>' +
+      '<div class="g-step"><div class="bg-amber-light c-amber-dark g-num">1</div><div>' +
         '<div class="g-step-title">เข้าสู่ระบบด้วย Google Account</div>' +
         '<div class="g-step-desc">คลิก "เข้าสู่ระบบด้วย Google" แล้วเลือกบัญชี <strong>@nongki.ac.th</strong> ของโรงเรียน</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--amber-light);color:var(--amber-dark);">2</div><div>' +
+      '<div class="g-step"><div class="bg-amber-light c-amber-dark g-num">2</div><div>' +
         '<div class="g-step-title">กดปุ่ม "แจ้งซ่อมใหม่"</div>' +
         '<div class="g-step-desc">ปุ่มสีเหลืองมุมขวาบนของหน้า "แจ้งซ่อม" จะเปิดฟอร์มกรอกรายละเอียด</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--amber-light);color:var(--amber-dark);">3</div><div>' +
+      '<div class="g-step"><div class="bg-amber-light c-amber-dark g-num">3</div><div>' +
         '<div class="g-step-title">เลือกหมวดหมู่ปัญหาและจุดที่ชำรุด</div>' +
         '<div class="g-step-desc">เลือกหมวดหมู่ (เช่น ไฟฟ้า ประปา เครื่องปรับอากาศ) เลือกอาคาร แล้วระบุห้อง/บริเวณ — เพิ่มได้หลายห้องในคำขอเดียวถ้าปัญหาอยู่หลายจุด</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--amber-light);color:var(--amber-dark);">4</div><div>' +
+      '<div class="g-step"><div class="bg-amber-light c-amber-dark g-num">4</div><div>' +
         '<div class="g-step-title">กรอกรายละเอียดและความเร่งด่วน</div>' +
         '<div class="g-step-desc">ตั้งชื่อเรื่อง อธิบายอาการที่พบ แล้วเลือกระดับความเร่งด่วน <strong>ปกติ</strong> หรือ <strong>เร่งด่วน</strong> — รายการเร่งด่วนจะถูกจัดเรียงขึ้นก่อนให้เจ้าหน้าที่เห็นทันที</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--amber-light);color:var(--amber-dark);">5</div><div>' +
+      '<div class="g-step"><div class="bg-amber-light c-amber-dark g-num">5</div><div>' +
         '<div class="g-step-title">แนบรูปภาพประกอบ (ถ้ามี)</div>' +
         '<div class="g-step-desc">ถ่ายรูปจุดที่ชำรุดแนบได้สูงสุด <strong>8 รูป</strong> ช่วยให้เจ้าหน้าที่และช่างเข้าใจปัญหาได้ตรงจุดมากขึ้น</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--amber-light);color:var(--amber-dark);">6</div><div>' +
+      '<div class="g-step"><div class="bg-amber-light c-amber-dark g-num">6</div><div>' +
         '<div class="g-step-title">ตรวจสอบชื่อ-เบอร์โทรผู้แจ้ง แล้วกดส่ง</div>' +
         '<div class="g-step-desc">ระบบจะดึงชื่อ ตำแหน่ง และเบอร์โทรจากทะเบียนบุคลากรมาเติมให้อัตโนมัติถ้ามีข้อมูลอยู่แล้ว ตรวจสอบความถูกต้องก่อนกดส่งคำขอ</div>' +
       '</div></div>' +
@@ -329,16 +329,16 @@ function renderRepairUser() {
     '</div>' +
 
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
-        '<div class="page-icon" style="background:var(--purple-light);"><i data-lucide="clipboard-check" style="width:18px;height:18px;color:var(--c-violet-deep);"></i></div>' +
+      '<div class="mb-12 page-title-row">' +
+        '<div class="bg-ink-light page-icon"><i data-lucide="clipboard-check" style="width:18px;height:18px;color:var(--c-violet-deep);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">การตรวจสอบเมื่อซ่อมเสร็จ</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
         'เมื่อช่างแจ้งว่าซ่อมเสร็จแล้ว รายการจะเปลี่ยนเป็นสถานะ <strong>"รอผู้แจ้งตรวจสอบ"</strong> ให้เข้ามาที่รายละเอียดคำขอแล้วเลือกผลการตรวจสอบ' +
       '</p>' +
-      '<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--text-mid);">' +
-        '<div style="display:flex;gap:12px;align-items:flex-start;"><span style="background:var(--role-academic-bg);color:var(--c-green-deep);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;white-space:nowrap;">✓ เรียบร้อยแล้ว</span><span>กดยืนยันเพื่อ<strong>ปิดงาน</strong> ถือว่างานซ่อมนี้เสร็จสมบูรณ์</span></div>' +
-        '<div style="display:flex;gap:12px;align-items:flex-start;"><span style="background:var(--red-light);color:var(--red-dark);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;white-space:nowrap;">✗ ยังไม่เรียบร้อย</span><span>ระบุเหตุผล ระบบจะส่งกลับให้เจ้าหน้าที่ดำเนินการซ่อมต่อ (สถานะ "ส่งกลับไปซ่อมใหม่")</span></div>' +
+      '<div class="d-flex flex-col gap-12 fs-md c-text-mid">' +
+        '<div class="d-flex gap-12 ai-start"><span style="background:var(--role-academic-bg);color:var(--c-green-deep);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;white-space:nowrap;">✓ เรียบร้อยแล้ว</span><span>กดยืนยันเพื่อ<strong>ปิดงาน</strong> ถือว่างานซ่อมนี้เสร็จสมบูรณ์</span></div>' +
+        '<div class="d-flex gap-12 ai-start"><span style="background:var(--red-light);color:var(--red-dark);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;flex-shrink:0;white-space:nowrap;">✗ ยังไม่เรียบร้อย</span><span>ระบุเหตุผล ระบบจะส่งกลับให้เจ้าหน้าที่ดำเนินการซ่อมต่อ (สถานะ "ส่งกลับไปซ่อมใหม่")</span></div>' +
       '</div>' +
       '<div class="g-alert g-alert-blue">' +
         '<i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;margin-top:1px;"></i>' +
@@ -350,23 +350,23 @@ function renderRepairUser() {
 
 function renderRepairStatus() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:16px;">' +
-        '<div class="page-icon" style="background:var(--amber-light);"><i data-lucide="clock" style="width:18px;height:18px;color:var(--amber-dark);"></i></div>' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-16 page-title-row">' +
+        '<div class="bg-amber-light page-icon"><i data-lucide="clock" style="width:18px;height:18px;color:var(--amber-dark);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ความหมายของสถานะแจ้งซ่อม</span>' +
       '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<div class="status-row"><span class="sbadge sb-rep-reported" style="flex-shrink:0;white-space:nowrap;">⏳ รอตรวจสอบ/อนุมัติ</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">คำขอถูกส่งแล้ว กำลังรอเจ้าหน้าที่พิจารณาและมอบหมายช่าง</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-rejected" style="flex-shrink:0;white-space:nowrap;">✗ ไม่อนุมัติ</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">คำขอไม่ผ่านการอนุมัติ ดูเหตุผลได้ในรายละเอียดคำขอ</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-rep-approved" style="flex-shrink:0;white-space:nowrap;">🔧 รอซ่อม / กำลังซ่อม</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">อนุมัติแล้วและมอบหมายช่างแล้ว รอดำเนินการซ่อมหรือกำลังซ่อมอยู่</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-rep-done" style="flex-shrink:0;white-space:nowrap;">👁 รอผู้แจ้งตรวจสอบ</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ช่างแจ้งว่าซ่อมเสร็จแล้ว รอผู้แจ้งเข้ามายืนยันความเรียบร้อย</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-rep-reopened" style="flex-shrink:0;white-space:nowrap;">↩ ส่งกลับไปซ่อมใหม่</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ผู้แจ้งตรวจสอบแล้วยังไม่เรียบร้อย ส่งกลับให้เจ้าหน้าที่ดำเนินการซ่อมต่อ</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-rep-closed" style="flex-shrink:0;white-space:nowrap;">✅ ปิดงานแล้ว</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">งานซ่อมเสร็จสมบูรณ์และได้รับการยืนยันแล้ว</div></div>' +
+      '<div class="d-flex flex-col gap-10">' +
+        '<div class="status-row"><span class="sbadge sb-rep-reported" style="flex-shrink:0;white-space:nowrap;">⏳ รอตรวจสอบ/อนุมัติ</span><div class="t-body">คำขอถูกส่งแล้ว กำลังรอเจ้าหน้าที่พิจารณาและมอบหมายช่าง</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-rejected" style="flex-shrink:0;white-space:nowrap;">✗ ไม่อนุมัติ</span><div class="t-body">คำขอไม่ผ่านการอนุมัติ ดูเหตุผลได้ในรายละเอียดคำขอ</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-rep-approved" style="flex-shrink:0;white-space:nowrap;">🔧 รอซ่อม / กำลังซ่อม</span><div class="t-body">อนุมัติแล้วและมอบหมายช่างแล้ว รอดำเนินการซ่อมหรือกำลังซ่อมอยู่</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-rep-done" style="flex-shrink:0;white-space:nowrap;">👁 รอผู้แจ้งตรวจสอบ</span><div class="t-body">ช่างแจ้งว่าซ่อมเสร็จแล้ว รอผู้แจ้งเข้ามายืนยันความเรียบร้อย</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-rep-reopened" style="flex-shrink:0;white-space:nowrap;">↩ ส่งกลับไปซ่อมใหม่</span><div class="t-body">ผู้แจ้งตรวจสอบแล้วยังไม่เรียบร้อย ส่งกลับให้เจ้าหน้าที่ดำเนินการซ่อมต่อ</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-rep-closed" style="flex-shrink:0;white-space:nowrap;">✅ ปิดงานแล้ว</span><div class="t-body">งานซ่อมเสร็จสมบูรณ์และได้รับการยืนยันแล้ว</div></div>' +
       '</div>' +
     '</div>' +
 
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:linear-gradient(135deg,var(--amber),var(--accent-warn));"><i data-lucide="git-branch" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">Workflow การแจ้งซ่อม (5 ขั้นตอน)</span>' +
       '</div>' +
@@ -394,8 +394,8 @@ function renderRepairStatus() {
 
 function renderRepairAdmin() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คู่มือสำหรับ Admin แจ้งซ่อม</span>' +
       '</div>' +
@@ -403,11 +403,11 @@ function renderRepairAdmin() {
         'ผู้ที่มีสิทธิ์ "แจ้งซ่อม" จะเห็นหน้าจัดการพิเศษ (<strong>repair-admin.html</strong>) สำหรับตรวจอนุมัติ มอบหมายช่าง และติดตามงานซ่อมทั้งหมด' +
       '</p>' +
       '<div class="sdiv">ขั้นตอนที่ 1 — พิจารณาคำขอใหม่ (สถานะ "รอตรวจสอบ/อนุมัติ")</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">1</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">1</div><div>' +
         '<div class="g-step-title">เลือกช่างผู้รับผิดชอบ</div>' +
         '<div class="g-step-desc">พิมพ์หรือเลือกชื่อจากรายชื่อลัด (ตั้งค่าไว้ล่วงหน้าในแท็บ "ตั้งค่า") หรือพิมพ์ชื่อช่างภายนอกเองได้</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">2</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">2</div><div>' +
         '<div class="g-step-title">ระบุสถานะการซ่อมและหมายเหตุแผนซ่อม</div>' +
         '<div class="g-step-desc">เลือก "ซ่อมได้ทันที" หรือ "รอซ่อม/รออะไหล่" พร้อมหมายเหตุแผนงานคร่าวๆ แล้วกด <strong>"อนุมัติ"</strong></div>' +
       '</div></div>' +
@@ -416,7 +416,7 @@ function renderRepairAdmin() {
         '<div class="g-step-desc">ระบุเหตุผลที่ไม่อนุมัติ ผู้แจ้งจะเห็นเหตุผลนี้ในรายละเอียดคำขอของตัวเอง</div>' +
       '</div></div>' +
       '<div class="sdiv" style="margin-top:18px;">ขั้นตอนที่ 2 — มอบหมาย/อัปเดต (สถานะ "รอซ่อม/กำลังซ่อม")</div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">3</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">3</div><div>' +
         '<div class="g-step-title">เปลี่ยนช่างหรืออัปเดตสถานะได้ตลอด</div>' +
         '<div class="g-step-desc">กรณีย้ายงานให้ช่างคนอื่น หรือเปลี่ยนจาก "รอซ่อม" เป็น "กำลังซ่อม" กดบันทึกการมอบหมายใหม่ได้ทุกเมื่อ</div>' +
       '</div></div>' +
@@ -436,7 +436,7 @@ function renderRepairAdmin() {
     '</div>' +
 
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--yellow-light);"><i data-lucide="settings" style="width:18px;height:18px;color:var(--role-director-color);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">แดชบอร์ดและการตั้งค่า</span>' +
       '</div>' +
@@ -456,27 +456,27 @@ function renderRepairAdmin() {
 
 function renderPortfolioTeacher() {
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="send" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ขั้นตอนการส่งงานประจำภาคเรียน</span>' +
       '</div>' +
       '<p style="font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">' +
         'ระบบนี้สำหรับ<strong>ครูผู้สอน</strong>ส่งเอกสารภาระงานประจำภาคเรียน เช่น แผนการจัดการเรียนรู้ บันทึกหลังสอน และเอกสารประกอบอื่นๆ ผ่านกระบวนการตรวจสอบหลายขั้นตอน' +
       '</p>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">1</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">1</div><div>' +
         '<div class="g-step-title">เข้าสู่ระบบและเลือกเมนู "ส่งงานประจำภาคเรียน"</div>' +
         '<div class="g-step-desc">ล็อกอินด้วย <strong>@nongki.ac.th</strong> แล้วเลือกเมนู <strong>ส่งงานประจำภาคเรียน</strong> จาก Sidebar</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">2</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">2</div><div>' +
         '<div class="g-step-title">เลือกภาคเรียนที่ต้องการส่ง</div>' +
         '<div class="g-step-desc">กดปุ่มภาคเรียน (เช่น 1/2567 หรือ 2/2567) ที่ด้านบน ระบบจะแสดงรายการเอกสารที่ต้องส่ง</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">3</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">3</div><div>' +
         '<div class="g-step-title">ดูรายการเอกสารที่ต้องส่ง</div>' +
         '<div class="g-step-desc">ระบบแสดงรายการเอกสารทั้งหมด พร้อมสถานะปัจจุบัน มีแถบ Progress Ring แสดงเปอร์เซ็นต์ความสำเร็จโดยรวม</div>' +
       '</div></div>' +
-      '<div class="g-step"><div class="g-num" style="background:var(--c-violet-pale);color:var(--violet);">4</div><div>' +
+      '<div class="g-step"><div class="tone-violet g-num">4</div><div>' +
         '<div class="g-step-title">คลิกที่รายการเอกสารเพื่ออัปโหลด</div>' +
         '<div class="g-step-desc">คลิกการ์ดเอกสาร กดพื้นที่อัปโหลดหรือลากไฟล์มาวาง รองรับ PDF, Word (.docx, .doc), ภาพ (.jpg, .png) ขนาดไม่เกิน <strong>10 MB</strong></div>' +
       '</div></div>' +
@@ -491,7 +491,7 @@ function renderPortfolioTeacher() {
     '</div>' +
 
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--yellow-light);"><i data-lucide="zap" style="width:18px;height:18px;color:var(--role-director-color);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">ฟีเจอร์สำคัญในหน้าส่งงาน</span>' +
       '</div>' +
@@ -509,7 +509,7 @@ function renderPortfolioTeacher() {
 function renderPortfolioWorkflow() {
   return (
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="git-branch" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">Workflow สถานะเอกสารส่งงาน (5 ขั้นตอน)</span>' +
       '</div>' +
@@ -527,14 +527,14 @@ function renderPortfolioWorkflow() {
         '<div class="wf-div"></div>' +
         '<div class="wf-step wf-final"><i data-lucide="shield-check" style="width:12px;height:12px;"></i><span>อนุมัติแล้ว</span></div>' +
       '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<div class="status-row"><span class="sbadge" style="background:var(--bg-alt);color:var(--text2);white-space:nowrap;flex-shrink:0;">— ยังไม่ส่ง</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ยังไม่มีการอัปโหลดไฟล์ การ์ดมีขอบซ้ายสีเทา</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-submitted" style="white-space:nowrap;flex-shrink:0;">● ส่งแล้ว</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">อัปโหลดไฟล์สำเร็จ รอหัวหน้ากลุ่มสาระตรวจสอบ การ์ดมีขอบซ้ายสีเขียว</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-head_reviewed" style="white-space:nowrap;flex-shrink:0;">● หัวหน้าตรวจแล้ว</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">หัวหน้ากลุ่มสาระตรวจสอบผ่านแล้ว ส่งต่อให้ผู้ตรวจสอบระดับถัดไป การ์ดมีขอบซ้ายสีฟ้า</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-reviewed" style="white-space:nowrap;flex-shrink:0;">● ผู้ตรวจสอบตรวจแล้ว</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ผ่านการตรวจสอบระดับกลาง รอรองผู้อำนวยการพิจารณา</div></div>' +
-        '<div class="status-row"><span class="sbadge sb-deputy_reviewed" style="white-space:nowrap;flex-shrink:0;">● รองผอ. ตรวจแล้ว</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ผ่านการตรวจสอบจากรองผู้อำนวยการ รอผู้บริหารอนุมัติขั้นสุดท้าย</div></div>' +
-        '<div style="display:flex;align-items:flex-start;gap:14px;padding:13px;background:var(--violet-light);border-radius:12px;border:1px solid var(--role-dep-general-border);"><span class="sbadge sb-final_approved" style="white-space:nowrap;flex-shrink:0;">● อนุมัติแล้ว</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ผ่านการอนุมัติขั้นสุดท้าย เอกสารชิ้นนี้เสร็จสมบูรณ์ ไม่ต้องดำเนินการใดเพิ่มเติม</div></div>' +
-        '<div style="display:flex;align-items:flex-start;gap:14px;padding:13px;background:var(--amber-light);border-radius:12px;border:1px solid var(--amber-mid);"><span class="sbadge sb-revision" style="white-space:nowrap;flex-shrink:0;">⚠ ขอแก้ไข</span><div style="font-size:13px;color:var(--text-mid);line-height:1.6;">ผู้ตรวจสอบขอให้แก้ไขเอกสาร อ่านข้อเสนอแนะ แก้ไขไฟล์ แล้วอัปโหลดใหม่ สถานะจะกลับเป็น "ส่งแล้ว" เพื่อรอตรวจรอบใหม่</div></div>' +
+      '<div class="d-flex flex-col gap-10">' +
+        '<div class="status-row"><span class="sbadge" style="background:var(--bg-alt);color:var(--text2);white-space:nowrap;flex-shrink:0;">— ยังไม่ส่ง</span><div class="t-body">ยังไม่มีการอัปโหลดไฟล์ การ์ดมีขอบซ้ายสีเทา</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-submitted" style="white-space:nowrap;flex-shrink:0;">● ส่งแล้ว</span><div class="t-body">อัปโหลดไฟล์สำเร็จ รอหัวหน้ากลุ่มสาระตรวจสอบ การ์ดมีขอบซ้ายสีเขียว</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-head_reviewed" style="white-space:nowrap;flex-shrink:0;">● หัวหน้าตรวจแล้ว</span><div class="t-body">หัวหน้ากลุ่มสาระตรวจสอบผ่านแล้ว ส่งต่อให้ผู้ตรวจสอบระดับถัดไป การ์ดมีขอบซ้ายสีฟ้า</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-reviewed" style="white-space:nowrap;flex-shrink:0;">● ผู้ตรวจสอบตรวจแล้ว</span><div class="t-body">ผ่านการตรวจสอบระดับกลาง รอรองผู้อำนวยการพิจารณา</div></div>' +
+        '<div class="status-row"><span class="sbadge sb-deputy_reviewed" style="white-space:nowrap;flex-shrink:0;">● รองผอ. ตรวจแล้ว</span><div class="t-body">ผ่านการตรวจสอบจากรองผู้อำนวยการ รอผู้บริหารอนุมัติขั้นสุดท้าย</div></div>' +
+        '<div style="display:flex;align-items:flex-start;gap:14px;padding:13px;background:var(--violet-light);border-radius:12px;border:1px solid var(--role-dep-general-border);"><span class="sbadge sb-final_approved" style="white-space:nowrap;flex-shrink:0;">● อนุมัติแล้ว</span><div class="t-body">ผ่านการอนุมัติขั้นสุดท้าย เอกสารชิ้นนี้เสร็จสมบูรณ์ ไม่ต้องดำเนินการใดเพิ่มเติม</div></div>' +
+        '<div style="display:flex;align-items:flex-start;gap:14px;padding:13px;background:var(--amber-light);border-radius:12px;border:1px solid var(--amber-mid);"><span class="sbadge sb-revision" style="white-space:nowrap;flex-shrink:0;">⚠ ขอแก้ไข</span><div class="t-body">ผู้ตรวจสอบขอให้แก้ไขเอกสาร อ่านข้อเสนอแนะ แก้ไขไฟล์ แล้วอัปโหลดใหม่ สถานะจะกลับเป็น "ส่งแล้ว" เพื่อรอตรวจรอบใหม่</div></div>' +
       '</div>' +
       '<div class="g-alert g-alert-yellow">' +
         '<i data-lucide="alert-triangle" style="width:16px;height:16px;flex-shrink:0;margin-top:1px;"></i>' +
@@ -547,7 +547,7 @@ function renderPortfolioWorkflow() {
 function renderPortfolioAdmin() {
   return (
     '<div class="card">' +
-      '<div class="page-title-row" style="margin-bottom:12px;">' +
+      '<div class="mb-12 page-title-row">' +
         '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คู่มือสำหรับ Admin งาน</span>' +
       '</div>' +
@@ -603,22 +603,22 @@ function renderFaq() {
   }
 
   return (
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:16px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-16 page-title-row">' +
         '<div class="page-icon blue"><i data-lucide="calendar" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คำถามเกี่ยวกับระบบจองห้อง</span>' +
       '</div>' +
       makeFaqs(faqsRoom, 'room') +
     '</div>' +
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:16px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-16 page-title-row">' +
         '<div class="page-icon" style="background:linear-gradient(135deg,var(--amber),var(--accent-warn));"><i data-lucide="wrench" style="width:18px;height:18px;color:white;"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คำถามเกี่ยวกับระบบแจ้งซ่อม</span>' +
       '</div>' +
       makeFaqs(faqsRepair, 'repair') +
     '</div>' +
-    '<div class="card" style="margin-bottom:16px;">' +
-      '<div class="page-title-row" style="margin-bottom:16px;">' +
+    '<div class="mb-16 card">' +
+      '<div class="mb-16 page-title-row">' +
         '<div class="page-icon" style="background:var(--c-violet-pale);"><i data-lucide="send" style="width:18px;height:18px;color:var(--violet);"></i></div>' +
         '<span style="font-size:16px;font-weight:800;color:var(--text);">คำถามเกี่ยวกับระบบส่งงาน</span>' +
       '</div>' +

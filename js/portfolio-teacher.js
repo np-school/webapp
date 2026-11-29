@@ -363,13 +363,13 @@ function renderStaffInfoBadge() {
   var position = currentStaffData.position || '';
   var group    = currentStaffData.group    || '';
   el.innerHTML =
-    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+    '<div class="d-flex ai-center gap-10 wrap">' +
       '<div style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(255,255,255,.35);">' +
         '<i data-lucide="user" style="width:18px;height:18px;color:white;"></i>' +
       '</div>' +
       '<div>' +
         '<p style="font-size:14px;font-weight:800;color:white;line-height:1.3;">' + esc2(name) + '</p>' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">' +
+        '<div class="d-flex ai-center gap-6 wrap mt-2">' +
           (position ? '<span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.75);">' + esc2(position) + '</span>' : '') +
           (group    ? '<span style="font-size:10px;font-weight:800;padding:2px 8px;background:rgba(255,255,255,.2);color:white;border-radius:20px;border:1px solid rgba(255,255,255,.3);">' + esc2(group) + '</span>' : '') +
         '</div>' +
@@ -474,15 +474,15 @@ function renderDocList() {
             '<div class="doc-icon" style="background:' + dt.bg + ';flex-shrink:0;">' +
               '<i data-lucide="' + dt.icon + '" style="width:20px;height:20px;color:' + dt.color + ';"></i>' +
             '</div>' +
-            '<div style="flex:1;min-width:0;">' +
-              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<div class="flex-fill">' +
+              '<div class="d-flex ai-center gap-8 wrap">' +
                 '<p style="font-size:14px;font-weight:800;color:var(--text-dark);">' + idx + '. ' + dt.label + '</p>' +
                 '<span style="padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;background:' + statusBg + ';color:' + statusColor + ';">' + statusLabel + '</span>' +
               '</div>' +
 
               /* รายวิชาย่อย */
               (hasAny
-                ? '<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">' +
+                ? '<div class="mt-10 d-flex flex-col gap-6">' +
                     courses.map(function(subKey) {
                       var sub     = submissions[subKey];
                       var status  = sub.status || 'submitted';
@@ -491,7 +491,7 @@ function renderDocList() {
                       var scol    = { submitted:'var(--c-green-deep)', reviewed:'var(--c-sky-deep)', head_reviewed:'var(--c-sky-deep)', assistant_reviewed:'var(--c-amber-deep)', deputy_reviewed:'var(--c-violet-deep)', final_approved:'var(--c-green-deep)', revision:'var(--c-amber-deep)' }[status] || 'var(--c-green-deep)';
                       var files   = sub.files || [];
                       return '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">' +
-                        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                        '<div class="d-flex ai-center gap-8 wrap">' +
                           '<span style="font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-tint);padding:2px 8px;border-radius:6px;">' + esc2(sub.courseCode) + '</span>' +
                           '<span style="font-size:12px;font-weight:600;color:var(--text);">' + esc2(sub.courseName) + '</span>' +
                           '<span style="padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:' + sbg + ';color:' + scol + ';">' + slabel + '</span>' +
@@ -501,7 +501,7 @@ function renderDocList() {
                         (status === 'revision' && sub.adminNote
                           ? '<div style="margin-top:4px;padding:5px 8px;background:var(--amber-light);border-radius:6px;border:1px solid var(--amber-mid);"><p style="font-size:11px;color:var(--amber-dark);font-weight:700;">💬 ' + esc2(sub.adminNote) + '</p></div>'
                           : '') +
-                        '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;">' +
+                        '<div class="d-flex ai-center gap-6 mt-6 wrap">' +
                           '<button onclick="openManageCourseModal(\'' + esc(dt.id) + '\',\'' + esc(subKey) + '\')" style="padding:5px 12px;background:var(--bg);color:var(--text-mid);border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:4px;">' +
                             '<i data-lucide="pencil" style="width:11px;height:11px;"></i> จัดการไฟล์' +
                           '</button>' +
@@ -518,7 +518,7 @@ function renderDocList() {
                 : '<p style="font-size:11px;color:var(--text3);margin-top:3px;">ยังไม่มีการส่งงาน</p>'
               ) +
             '</div>' +
-            '<div style="flex-shrink:0;">' +
+            '<div class="shrink-0">' +
               '<button onclick="openUploadModal(\'' + dt.id + '\')" class="btn-primary" style="padding:7px 14px;border-radius:8px;font-size:12px;white-space:nowrap;">' +
                 '<i data-lucide="plus" style="width:12px;height:12px;"></i>' +
                 (hasAny ? 'เพิ่มวิชา' : 'ส่งงาน') +
@@ -545,7 +545,7 @@ function renderCourseRows() {
   courseRows.forEach(function(row, idx) {
     html +=
       '<div style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:12px;">' +
-        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">' +
+        '<div class="d-flex ai-center gap-8 mb-8">' +
           '<span style="font-size:12px;font-weight:800;color:var(--text2);background:var(--border);padding:2px 8px;border-radius:6px;">วิชาที่ ' + (idx+1) + '</span>' +
           (courseRows.length > 1
             ? '<button onclick="removeCourseRow(' + idx + ')" style="margin-left:auto;padding:3px 8px;background:var(--red-light);color:var(--red);border:none;border-radius:6px;cursor:pointer;font-size:11px;font-weight:700;">ลบ</button>'
@@ -561,7 +561,7 @@ function renderCourseRows() {
           '<p style="font-size:12px;font-weight:700;color:var(--accent);">คลิกเพื่อเพิ่ม PDF</p>' +
           '<p style="font-size:10px;color:var(--text3);margin-top:2px;">สูงสุด ' + MAX_FILES_PER_TOPIC + ' ไฟล์, PDF, 20MB</p>' +
         '</div>' +
-        '<div id="queued_' + idx + '" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;"></div>' +
+        '<div class="mt-6 d-flex flex-col gap-4" id="queued_' + idx + '"></div>' +
       '</div>';
   });
   container.innerHTML = html;
@@ -580,7 +580,7 @@ function renderCourseFilePanels() {
     var canAdd = files.length < MAX_FILES_PER_TOPIC;
     html +=
       '<div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:14px;">' +
-        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<div class="d-flex ai-center gap-8 mb-10">' +
           '<span style="font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-tint);padding:3px 10px;border-radius:8px;">' + esc2(sub ? sub.courseCode : '') + '</span>' +
           '<span style="font-size:13px;font-weight:700;color:var(--text);">' + esc2(sub ? sub.courseName : '') + '</span>' +
           '<span style="font-size:11px;font-weight:800;color:var(--text2);background:var(--bg-alt);padding:2px 8px;border-radius:10px;margin-left:auto;">' + files.length + '/' + MAX_FILES_PER_TOPIC + ' ไฟล์</span>' +
@@ -610,7 +610,7 @@ function renderCourseFilePanels() {
           ? '<div style="border:2px dashed var(--accent-light);border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:var(--accent-tint);margin-top:8px;" onclick="triggerFileInput(' + idx + ')">' +
               '<p style="font-size:12px;font-weight:700;color:var(--accent);">+ เพิ่มไฟล์ PDF</p>' +
             '</div>' +
-            '<div id="queued_' + idx + '" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;"></div>'
+            '<div class="mt-6 d-flex flex-col gap-4" id="queued_' + idx + '"></div>'
           : '<p style="font-size:11px;color:var(--text3);margin-top:6px;text-align:center;">ครบ ' + MAX_FILES_PER_TOPIC + ' ไฟล์แล้ว</p>'
         ) +
       '</div>';

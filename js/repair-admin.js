@@ -226,9 +226,9 @@ function renderPage() {
 
     /* ── Panel: การแจ้งซ่อม (ใหม่ / กำลังดำเนินการ) ── */
     '<div class="tab-pane active" data-panel="active" id="repPanelActive">' +
-      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px;">' +
+      '<div class="d-flex ai-center gap-8 wrap jc-end mb-12">' +
         '<span style="font-size:11.5px;color:var(--text3);font-weight:700;white-space:nowrap;"><i data-lucide="calendar-days" style="width:12px;height:12px;display:inline;vertical-align:-2px;margin-right:3px;"></i>ช่วงเวลา</span>' +
-        '<div id="repActivePeriodBar" style="display:flex;gap:6px;flex-wrap:wrap;"></div>' +
+        '<div class="d-flex gap-6 wrap" id="repActivePeriodBar"></div>' +
       '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--gap-card);margin-bottom:var(--gap-section);" id="repStatGrid"></div>' +
 
@@ -247,7 +247,7 @@ function renderPage() {
 
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:22px 0 10px;">' +
         '<div class="rp-sec-title" style="margin:0;"><i data-lucide="bell-ring" style="width:15px;height:15px;color:var(--amber);"></i> รายการแจ้งซ่อมใหม่ (รออนุมัติ)</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<div class="d-flex ai-center gap-8">' +
           '<label for="repActiveBuildingFilter" style="font-size:11.5px;color:var(--text3);font-weight:700;white-space:nowrap;"><i data-lucide="filter" style="width:12px;height:12px;display:inline;vertical-align:-2px;margin-right:3px;"></i>อาคาร</label>' +
           '<select id="repActiveBuildingFilter" onchange="setActiveBuildingFilter(this.value)" style="max-width:200px;"><option value="">ทุกอาคาร</option></select>' +
           '<label for="repActiveCategoryFilter" style="font-size:11.5px;color:var(--text3);font-weight:700;white-space:nowrap;">หมวดหมู่</label>' +
@@ -266,9 +266,9 @@ function renderPage() {
 
     /* ── Panel: ประวัติทั้งหมด ── */
     '<div class="tab-pane" data-panel="history" id="repPanelHistory">' +
-      '<div class="card" style="margin-bottom:16px;">' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;" id="repFilterBar">' +
+      '<div class="mb-16 card">' +
+        '<div class="d-flex gap-10 wrap ai-center jc-between">' +
+          '<div class="d-flex gap-8 wrap" id="repFilterBar">' +
             '<button class="filter-pill active" data-f="all" onclick="setFilter(\'all\')">ทั้งหมด</button>' +
             '<button class="filter-pill" data-f="reported" onclick="setFilter(\'reported\')">รออนุมัติ</button>' +
             '<button class="filter-pill" data-f="progress" onclick="setFilter(\'progress\')">กำลังซ่อม</button>' +
@@ -280,7 +280,7 @@ function renderPage() {
         '</div>' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);">' +
           '<span style="font-size:11.5px;color:var(--text3);font-weight:700;white-space:nowrap;"><i data-lucide="calendar-days" style="width:12px;height:12px;display:inline;vertical-align:-2px;margin-right:3px;"></i>ช่วงเวลา</span>' +
-          '<div id="repHistoryPeriodBar" style="display:flex;gap:6px;flex-wrap:wrap;"></div>' +
+          '<div class="d-flex gap-6 wrap" id="repHistoryPeriodBar"></div>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);" id="repCatFilterBar"></div>' +
       '</div>' +
@@ -309,16 +309,16 @@ function renderPage() {
         '<button class="sub-tab" data-tab="year"><i data-lucide="calendar-range" style="width:13px;height:13px;"></i> รายปี</button>' +
         '<button class="sub-tab" data-tab="category"><i data-lucide="tags" style="width:13px;height:13px;"></i> แยกตามหมวดหมู่</button>' +
       '</div>' +
-      '<div style="display:flex;justify-content:flex-end;margin-bottom:16px;">' +
+      '<div class="d-flex jc-end mb-16">' +
         '<button class="btn-primary purple" onclick="openPrintReportModal()">' +
           '<i data-lucide="printer" style="width:15px;height:15px;"></i> พิมพ์รายงาน' +
         '</button>' +
       '</div>' +
 
       '<div class="tab-pane active" data-panel="week" id="repRptWeek">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+        '<div class="d-flex ai-center jc-between wrap gap-8 mb-12">' +
           '<div style="font-size:11.5px;color:var(--text3);font-weight:700;"><i data-lucide="calendar-days" style="width:12px;height:12px;display:inline;vertical-align:-2px;margin-right:3px;"></i>แจ้งซ่อมย้อนหลังรายสัปดาห์ (จันทร์–อาทิตย์)</div>' +
-          '<div style="display:flex;gap:6px;" id="repRptWeekRangeBar">' +
+          '<div class="d-flex gap-6" id="repRptWeekRangeBar">' +
             '<button class="filter-pill active" onclick="setReportWeekRange(8,this)">8 สัปดาห์</button>' +
             '<button class="filter-pill" onclick="setReportWeekRange(12,this)">12 สัปดาห์</button>' +
             '<button class="filter-pill" onclick="setReportWeekRange(26,this)">26 สัปดาห์</button>' +
@@ -329,7 +329,7 @@ function renderPage() {
       '</div>' +
 
       '<div class="tab-pane" data-panel="month" id="repRptMonth">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+        '<div class="d-flex ai-center jc-between wrap gap-8 mb-12">' +
           '<div style="font-size:11.5px;color:var(--text3);font-weight:700;">สถิติของเดือนที่เลือก</div>' +
           '<select id="repRptMonthSelect" onchange="setReportMonth(this.value)" style="max-width:200px;"></select>' +
         '</div>' +
@@ -347,7 +347,7 @@ function renderPage() {
       '</div>' +
 
       '<div class="tab-pane" data-panel="year" id="repRptYear">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+        '<div class="d-flex ai-center jc-between wrap gap-8 mb-12">' +
           '<div style="font-size:11.5px;color:var(--text3);font-weight:700;">สรุปรายปี แยกตาม 12 เดือน</div>' +
           '<select id="repRptYearSelect" onchange="setReportYear(this.value)" style="max-width:140px;"></select>' +
         '</div>' +
@@ -430,7 +430,7 @@ function renderStats() {
         '</div>' +
         '<div>' +
           '<div style="font-size:20px;font-weight:800;color:var(--text);">' + val + '</div>' +
-          '<div style="font-size:11px;color:var(--text2);font-weight:600;">' + label + '</div>' +
+          '<div class="fs-xs c-text2 fw-600">' + label + '</div>' +
         '</div>' +
       '</div>'
     );
@@ -501,7 +501,7 @@ function renderBuildingChart(list) {
     var pct    = Math.max(6, Math.round(count / max * 100));
     var active = currentActiveBuildingFilter === k;
     return (
-      '<div class="hbar-row" style="cursor:pointer;" onclick="setActiveBuildingFilter(\'' + (active ? '' : k.replace(/'/g, "\\'")) + '\')" title="คลิกเพื่อ' + (active ? 'ยกเลิกการกรอง' : 'กรองตามอาคารนี้') + '">' +
+      '<div class="pointer hbar-row" onclick="setActiveBuildingFilter(\'' + (active ? '' : k.replace(/'/g, "\\'")) + '\')" title="คลิกเพื่อ' + (active ? 'ยกเลิกการกรอง' : 'กรองตามอาคารนี้') + '">' +
         '<div class="hbar-label"><span class="hbar-name" style="' + (active ? 'color:var(--purple);' : '') + '">' + esc2(k) + (active ? ' ✓' : '') + '</span><span class="hbar-pct">' + count + '</span></div>' +
         '<div class="hbar-track"><div class="hbar-fill" style="width:' + pct + '%;background:' + (active ? 'var(--purple)' : 'var(--sky)') + ';"></div></div>' +
       '</div>'
@@ -542,7 +542,7 @@ function renderCategoryChart(list) {
       '<div class="legend-row">' +
         '<span style="display:flex;align-items:center;gap:6px;min-width:0;">' +
           '<span class="legend-dot" style="background:' + color + ';"></span>' +
-          '<span class="legend-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + cat.label + '</span>' +
+          '<span class="ov-hidden ellipsis nowrap legend-label">' + cat.label + '</span>' +
         '</span>' +
         '<span class="legend-val">' + count + '</span>' +
       '</div>';
@@ -583,9 +583,9 @@ function renderMiniCard(r) {
   var meta = getStatusMeta(r);
   return (
     '<div class="rp-mini-card" style="background:' + col.bg + ';border-color:' + col.border + ';border-left:4px solid ' + col.text + ';" onclick="openDetail(\'' + r.id + '\')">' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">' +
-        '<div style="min-width:0;flex:1;">' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+      '<div class="d-flex jc-between ai-start gap-10 wrap">' +
+        '<div class="flex-fill">' +
+          '<div class="d-flex ai-center gap-8 wrap mb-4">' +
             (r.priority === 'urgent' ? '<span class="rp-urgent-tag"><i data-lucide="alert-triangle" style="width:11px;height:11px;"></i>เร่งด่วน</span>' : '') +
             '<span style="font-size:13.5px;font-weight:800;color:var(--text);">' + esc2(r.title || '') + '</span>' +
           '</div>' +
@@ -670,18 +670,18 @@ function renderAssigneeCard(person) {
 
   return (
     '<div class="card rp-assignee-card">' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">' +
+      '<div class="d-flex ai-center gap-10 mb-12">' +
         '<div style="width:38px;height:38px;border-radius:50%;background:var(--sky-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
           '<i data-lucide="user-round" style="width:18px;height:18px;color:var(--sky);"></i>' +
         '</div>' +
-        '<div style="min-width:0;flex:1;">' +
+        '<div class="flex-fill">' +
           '<div style="font-size:14.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc2(person.name) + '</div>' +
           (person.position ? ('<div style="font-size:11.5px;color:var(--text3);">' + esc2(person.position) + (person.group ? (' · ' + esc2(person.group)) : '') + '</div>') : '') +
         '</div>' +
         '<span class="rp-status c-sky" title="งานทั้งหมดที่เคยได้รับมอบหมาย">' + total + ' งาน</span>' +
       '</div>' +
 
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' +
+      '<div class="d-flex gap-6 wrap mb-12">' +
         '<span class="rp-status c-sky"><i data-lucide="wrench" style="width:11px;height:11px;"></i> กำลังซ่อม ' + inProgress + '</span>' +
         '<span class="rp-status c-amber"><i data-lucide="clock" style="width:11px;height:11px;"></i> รอซ่อม/รออะไหล่ ' + waiting + '</span>' +
         '<span class="rp-status c-purple"><i data-lucide="eye" style="width:11px;height:11px;"></i> รอตรวจสอบ ' + review + '</span>' +
@@ -764,7 +764,7 @@ function renderTable() {
         '</td>' +
         '<td><span style="font-size:11.5px;color:' + col.text + ';font-weight:700;display:flex;align-items:center;gap:5px;"><i data-lucide="' + cat.icon + '" style="width:13px;height:13px;"></i>' + cat.label + '</span></td>' +
         '<td style="font-size:12.5px;">' + esc2(r.reporterName || r.reporterEmail || '') +
-          (r.reporterPhone ? '<div style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px;margin-top:2px;"><i data-lucide="phone" style="width:10px;height:10px;"></i>' + esc2(r.reporterPhone) + '</div>' : '') +
+          (r.reporterPhone ? '<div class="fs-xs c-text3 d-flex ai-center gap-4 mt-2"><i data-lucide="phone" style="width:10px;height:10px;"></i>' + esc2(r.reporterPhone) + '</div>' : '') +
         '</td>' +
         '<td><span class="rp-status c-' + meta.color + '">' + meta.label + '</span></td>' +
         '<td><button class="btn-icon" onclick="event.stopPropagation();openDetail(\'' + r.id + '\')" aria-label="ดูรายละเอียด"><i data-lucide="chevron-right" style="width:16px;height:16px;"></i></button></td>' +
@@ -780,7 +780,7 @@ function renderDetailBody(r) {
 
   var photosHtml = '';
   if (r.photos && r.photos.length) {
-    photosHtml = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">' +
+    photosHtml = '<div class="d-flex gap-8 wrap mt-6">' +
       r.photos.map(function(p, i) {
         return '<a href="' + p.url + '" target="_blank" rel="noopener" class="rp-photo-thumb"><img src="' + p.url + '" alt="รูปแนบแจ้งซ่อม ' + (i + 1) + '"></a>';
       }).join('') + '</div>';
@@ -790,13 +790,13 @@ function renderDetailBody(r) {
 
   var logsHtml = '';
   if (r.logs && r.logs.length) {
-    logsHtml = '<div style="margin-top:8px;">' + r.logs.slice().reverse().map(function(l) {
+    logsHtml = '<div class="mt-8">' + r.logs.slice().reverse().map(function(l) {
       return (
         '<div class="rp-log-item">' +
           '<div class="rp-log-dot"></div>' +
           '<div>' +
             '<div style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc2(l.note || '') + '</div>' +
-            '<div style="font-size:11px;color:var(--text3);">' + esc2(l.byName || '') + ' · ' + fmtDate(l.at) + '</div>' +
+            '<div class="fs-xs c-text3">' + esc2(l.byName || '') + ' · ' + fmtDate(l.at) + '</div>' +
           '</div>' +
         '</div>'
       );
@@ -808,7 +808,7 @@ function renderDetailBody(r) {
   return (
     '<div class="modal-header">' +
       '<div class="modal-title-group">' +
-        '<div class="modal-title-icon" style="background:var(--purple-light);"><i data-lucide="' + cat.icon + '" style="color:var(--purple);"></i></div>' +
+        '<div class="bg-ink-light modal-title-icon"><i data-lucide="' + cat.icon + '" style="color:var(--purple);"></i></div>' +
         '<div><h3>' + esc2(r.title || '') + '</h3><p>' + cat.label + ' · ' + esc2(r.location || '') + '</p></div>' +
       '</div>' +
       '<button class="modal-close" onclick="closeModal(\'detailModal\')" aria-label="ปิด"><i data-lucide="x"></i></button>' +
@@ -822,16 +822,16 @@ function renderDetailBody(r) {
       '<div><b style="color:var(--text3);font-size:11px;text-transform:uppercase;">ความเร่งด่วน</b><p style="margin-top:2px;">' + (r.priority === 'urgent' ? '<span style="color:var(--red-dark);font-weight:800;">เร่งด่วน</span>' : 'ปกติ') + '</p></div>' +
     '</div>' +
 
-    '<div class="section-divider" style="margin-top:18px;"><i data-lucide="file-text" style="width:14px;height:14px;"></i> รายละเอียด</div>' +
+    '<div class="mt-18 section-divider"><i data-lucide="file-text" style="width:14px;height:14px;"></i> รายละเอียด</div>' +
     '<p style="font-size:13px;color:var(--text2);line-height:1.6;">' + esc2(r.description || '') + '</p>' +
     photosHtml +
 
     actionHtml +
 
-    '<div class="section-divider" style="margin-top:18px;"><i data-lucide="history" style="width:14px;height:14px;"></i> ประวัติดำเนินการ</div>' +
+    '<div class="mt-18 section-divider"><i data-lucide="history" style="width:14px;height:14px;"></i> ประวัติดำเนินการ</div>' +
     logsHtml +
 
-    '<div class="section-divider" style="margin-top:18px;"><i data-lucide="triangle-alert" style="width:14px;height:14px;color:var(--red-dark);"></i> โซนอันตราย</div>' +
+    '<div class="mt-18 section-divider"><i data-lucide="triangle-alert" style="width:14px;height:14px;color:var(--red-dark);"></i> โซนอันตราย</div>' +
     '<p style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">ลบรายการแจ้งซ่อมนี้ทิ้งถาวร (ใช้กรณีแจ้งซ้ำ/แจ้งผิด/ข้อมูลทดสอบ) — ไม่สามารถกู้คืนได้</p>' +
     '<button class="btn-reject" style="width:100%;justify-content:center;" onclick="deleteRepairAdmin(\'' + r.id + '\')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i> ลบรายการแจ้งซ่อมนี้</button>'
   );
@@ -894,21 +894,21 @@ function renderActionPanel(r) {
     return (
       '<div class="rp-action-card">' +
         '<h4><i data-lucide="check-circle-2" style="width:15px;height:15px;color:var(--green);"></i> อนุมัติแผนการซ่อม</h4>' +
-        '<div class="form-group" style="margin-bottom:10px;">' +
+        '<div class="mb-10 form-group">' +
           '<label class="form-label">ช่างผู้รับผิดชอบ</label>' +
           '<div class="staff-picker-wrap" id="techPickerWrap">' +
             '<input type="text" id="actTechnician" class="staff-picker-input" style="cursor:text;" placeholder="พิมพ์หรือเลือกชื่อช่าง/ผู้รับผิดชอบ..." autocomplete="off" oninput="filterTechPicker(\'\')" onfocus="openTechPicker(\'\')">' +
             '<div class="staff-picker-dropdown" id="techDropdown"><div id="techPickerList"></div></div>' +
           '</div>' +
         '</div>' +
-        '<div class="form-group" style="margin-bottom:6px;">' +
+        '<div class="mb-6 form-group">' +
           '<label class="form-label">สถานะการซ่อม</label>' +
           '<div class="segmented">' +
             '<label><input type="radio" name="actRepairStatus" value="in_progress" checked> <i data-lucide="wrench"></i> ซ่อมได้ทันที</label>' +
             '<label><input type="radio" name="actRepairStatus" value="waiting"> <i data-lucide="clock"></i> รอซ่อม/รออะไหล่</label>' +
           '</div>' +
         '</div>' +
-        '<div class="form-group" style="margin-bottom:6px;">' +
+        '<div class="mb-6 form-group">' +
           '<label class="form-label">หมายเหตุแผนซ่อม</label>' +
           '<textarea id="actPlanNote" rows="2" placeholder="เช่น แผนงาน/กำหนดการเบื้องต้น"></textarea>' +
         '</div>' +
@@ -928,14 +928,14 @@ function renderActionPanel(r) {
       '<div class="rp-action-card">' +
         '<h4><i data-lucide="user-cog" style="width:15px;height:15px;color:var(--sky);"></i> มอบหมาย / อัปเดตสถานะซ่อม</h4>' +
         (r.reopened || r.status === 'reopened' ? ('<div class="card" style="background:var(--red-light);padding:10px 12px;margin-bottom:10px;"><b style="font-size:11.5px;color:var(--red-dark);">ผู้แจ้งตรวจสอบแล้วยังไม่เรียบร้อย:</b><p style="font-size:12px;color:var(--red-dark);margin-top:2px;">' + esc2(r.reviewNote || '-') + '</p></div>') : '') +
-        '<div class="form-group" style="margin-bottom:10px;">' +
+        '<div class="mb-10 form-group">' +
           '<label class="form-label">ช่างผู้รับผิดชอบ</label>' +
           '<div class="staff-picker-wrap" id="techPickerWrap2">' +
             '<input type="text" id="actTechnician2" class="staff-picker-input" style="cursor:text;" value="' + esc2(r.technician || '') + '" placeholder="พิมพ์หรือเลือกชื่อช่าง/ผู้รับผิดชอบ..." autocomplete="off" oninput="filterTechPicker(\'2\')" onfocus="openTechPicker(\'2\')">' +
             '<div class="staff-picker-dropdown" id="techDropdown2"><div id="techPickerList2"></div></div>' +
           '</div>' +
         '</div>' +
-        '<div class="form-group" style="margin-bottom:10px;">' +
+        '<div class="mb-10 form-group">' +
           '<label class="form-label">สถานะการซ่อม</label>' +
           '<div class="segmented">' +
             '<label><input type="radio" name="actRepairStatus2" value="in_progress" ' + (r.repairStatus !== 'waiting' ? 'checked' : '') + '> <i data-lucide="wrench"></i> กำลังซ่อม</label>' +
@@ -1066,7 +1066,7 @@ function renderBldList() {
           '<span class="rp-bld-name"><i data-lucide="building-2" style="width:15px;height:15px;color:var(--sky);"></i>' + esc2(b.name) + '</span>' +
           '<button class="btn-icon" onclick="deleteBuilding(\'' + b.id + '\',\'' + esc2(b.name).replace(/'/g,"\\'") + '\')" title="ลบอาคาร"><i data-lucide="trash-2" style="width:15px;height:15px;color:var(--red-dark);"></i></button>' +
         '</div>' +
-        '<div style="margin-top:8px;">' + chips + '</div>' +
+        '<div class="mt-8">' + chips + '</div>' +
       '</div>'
     );
   }).join('');
@@ -1191,7 +1191,7 @@ function reportKpi(icon, color, bg, val, label) {
       '</div>' +
       '<div>' +
         '<div style="font-size:20px;font-weight:800;color:var(--text);">' + val + '</div>' +
-        '<div style="font-size:11px;color:var(--text2);font-weight:600;">' + label + '</div>' +
+        '<div class="fs-xs c-text2 fw-600">' + label + '</div>' +
       '</div>' +
     '</div>'
   );
@@ -1238,7 +1238,7 @@ function reportRenderCategoryDonut(list, el) {
       '<div class="legend-row">' +
         '<span style="display:flex;align-items:center;gap:6px;min-width:0;">' +
           '<span class="legend-dot" style="background:' + color + ';"></span>' +
-          '<span class="legend-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + cat.label + '</span>' +
+          '<span class="ov-hidden ellipsis nowrap legend-label">' + cat.label + '</span>' +
         '</span>' +
         '<span class="legend-val">' + count + '</span>' +
       '</div>';

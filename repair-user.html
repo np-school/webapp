@@ -88,7 +88,7 @@
   <div class="modal-box wide">
     <div class="modal-header">
       <div class="modal-title-group">
-        <div class="modal-title-icon" style="background:var(--amber-light);">
+        <div class="bg-amber-light modal-title-icon">
           <i data-lucide="wrench" style="color:var(--amber);"></i>
         </div>
         <div>
@@ -167,7 +167,7 @@
         <div style="font-size:10.5px;color:var(--text3);margin-top:2px;">ไฟล์จะถูกอัปโหลดเก็บไว้ใน Google Drive ของโรงเรียน</div>
       </div>
       <input type="file" id="frFileInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoSelect(this.files)">
-      <div id="frPhotoList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"></div>
+      <div class="d-flex gap-8 wrap mt-10" id="frPhotoList"></div>
     </div>
 
     <div style="display:flex;gap:10px;margin-top:22px;">

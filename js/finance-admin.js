@@ -57,13 +57,13 @@ function renderPage() {
         '</div>' +
         '<p class="page-sub">ตรวจและกดยืนยันสถานะเอกสารของครูทีละขั้น แยกเป็นเอกสารฝ่ายการเงินและฝ่ายพัสดุ</p>' +
       '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<div class="d-flex gap-8 wrap">' +
         (myRoles.sa || myRoles.s1 ? '<button class="btn-secondary" onclick="syncClearedLoans()" title="ปิดสัญญายืมที่ล้างหนี้อนุมัติแล้วแต่ยังค้างสถานะ">ซิงค์สถานะสัญญายืม</button>' : '') +
-        '<a class="btn-secondary" href="finance-user.html" style="text-decoration:none;display:inline-block;">ส่งเอกสารของฉัน</a>' +
+        '<a class="no-underline d-inline-block btn-secondary" href="finance-user.html">ส่งเอกสารของฉัน</a>' +
       '</div>' +
     '</div>' +
     '<div class="fd-depts" id="fdDepts"></div>' +
-    '<div class="sub-tab-bar purple scroll" id="fdTabs" style="margin-bottom:var(--gap-section);"></div>' +
+    '<div class="mb-section sub-tab-bar purple scroll" id="fdTabs"></div>' +
     '<div class="fd-stats" id="fdStats"></div>' +
     '<div class="fd-charts" id="fdCharts"></div>' +
     '<div class="card fd-filter-card">' +
@@ -80,7 +80,7 @@ function renderDenied() {
   return '<div class="card" style="padding:48px 20px;text-align:center;">' +
     '<h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px;">ไม่มีสิทธิ์เข้าหน้านี้</h2>' +
     '<p style="color:var(--text2);font-size:14px;margin-bottom:18px;">หน้านี้สำหรับเจ้าหน้าที่ที่ได้รับสิทธิ์ระบบเอกสารการเงินและพัสดุเท่านั้น</p>' +
-    '<a href="index.html" class="btn-primary" style="text-decoration:none;display:inline-block;">กลับหน้าแรก</a></div>';
+    '<a href="index.html" class="no-underline d-inline-block btn-primary">กลับหน้าแรก</a></div>';
 }
 
 /* วาดใหม่ทุกส่วน (เรียกตอนข้อมูลเปลี่ยน / เปลี่ยนแท็บ) */

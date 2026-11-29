@@ -372,7 +372,7 @@ function renderRoomBanner() {
   var banner = document.getElementById('roomBanner');
   if (!banner) return;
   if (activeRoomFilter === 'all') {
-    banner.innerHTML = '<div style="padding:14px 18px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-bright) 100%);border-radius:16px;"><i data-lucide="building-2" style="width:22px;height:22px;color:white;flex-shrink:0;"></i><div><div style="font-weight:800;color:white;font-size:14px;">ทุกห้องและสถานที่</div><div style="font-size:11px;color:var(--blue-mid);">แสดงการจองทั้งหมดในระบบ</div></div></div>';
+    banner.innerHTML = '<div style="padding:14px 18px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-bright) 100%);border-radius:16px;"><i data-lucide="building-2" style="width:22px;height:22px;color:white;flex-shrink:0;"></i><div><div class="fw-800 c-white fs-base">ทุกห้องและสถานที่</div><div style="font-size:11px;color:var(--blue-mid);">แสดงการจองทั้งหมดในระบบ</div></div></div>';
     lucide.createIcons(); return;
   }
   var room = allRooms.find(function(r) { return r.name === activeRoomFilter; });
@@ -381,7 +381,7 @@ function renderRoomBanner() {
   if (room.imageUrl) {
     banner.innerHTML = '<div id="roomBannerInner" style="position:relative;height:140px;border-radius:16px;overflow:hidden;background:' + rp.accent + ';background-image:url(\'' + esc(room.imageUrl) + '\');background-size:cover;background-position:center;"><div style="position:absolute;bottom:0;left:0;right:0;padding:14px 18px;background:linear-gradient(to top,rgba(15,23,42,.75),transparent);"><div style="font-weight:800;color:white;font-size:15px;">' + esc2(room.name) + '</div><div style="font-size:11px;color:rgba(255,255,255,.8);">' + (room.capacity ? 'ความจุ ' + esc2(room.capacity) + ' คน' : '') + (room.detail ? ' · ' + esc2(room.detail) : '') + '</div></div></div>';
   } else {
-    banner.innerHTML = '<div style="padding:14px 18px;background:' + rp.bg + ';display:flex;align-items:center;gap:12px;border-radius:16px;border-left:4px solid ' + rp.border + ';"><div style="width:44px;height:44px;background:' + rp.accent + ';border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i data-lucide="door-open" style="width:22px;height:22px;color:white;"></i></div><div><div style="font-weight:800;color:var(--text);font-size:14px;">' + esc2(room.name) + '</div><div style="font-size:12px;color:var(--text2);">' + (room.capacity ? 'ความจุ ' + esc2(room.capacity) + ' คน · ' : '') + esc2(room.detail || '') + '</div></div></div>';
+    banner.innerHTML = '<div style="padding:14px 18px;background:' + rp.bg + ';display:flex;align-items:center;gap:12px;border-radius:16px;border-left:4px solid ' + rp.border + ';"><div style="width:44px;height:44px;background:' + rp.accent + ';border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i data-lucide="door-open" style="width:22px;height:22px;color:white;"></i></div><div><div class="fw-800 c-text fs-base">' + esc2(room.name) + '</div><div class="t-caption">' + (room.capacity ? 'ความจุ ' + esc2(room.capacity) + ' คน · ' : '') + esc2(room.detail || '') + '</div></div></div>';
   }
   lucide.createIcons();
 }
@@ -396,7 +396,7 @@ function renderRoomStats() {
   var counts = {};
   allBookings.forEach(function(b) { if (b.status === 'rejected') return; if (!b.date || b.date.indexOf(prefix) !== 0) return; if (!counts[b.room]) counts[b.room] = 0; counts[b.room]++; });
   var rooms = activeRoomFilter === 'all' ? allRooms : allRooms.filter(function(r) { return r.name === activeRoomFilter; });
-  if (!rooms.length) { wrap.innerHTML = '<div style="font-size:12px;color:var(--text3);text-align:center;padding:10px;">ยังไม่มีห้อง</div>'; return; }
+  if (!rooms.length) { wrap.innerHTML = '<div class="fs-sm c-text3 ta-center p-10">ยังไม่มีห้อง</div>'; return; }
   var max = 0; rooms.forEach(function(r) { if ((counts[r.name] || 0) > max) max = (counts[r.name] || 0); });
   wrap.innerHTML = rooms.map(function(r) {
     var c = counts[r.name] || 0, pct = max > 0 ? (c / max * 100) : 0;
@@ -650,8 +650,8 @@ function updateDayView(dateKey, dayBookings) {
     var statusTxt = isDone ? '✅ เสร็จสิ้น' : ok ? '✅ อนุมัติ' : '⏳ รอตรวจ';
     var fileBtn = b.hasLayout ? '<button onclick="openFileView(this.dataset.id)" data-id="' + b.id + '" style="display:inline-flex;align-items:center;gap:4px;margin-top:5px;background:var(--c-violet-pale);border:1px solid var(--c-violet-tint);color:var(--violet);border-radius:6px;padding:3px 8px;font-weight:700;font-size:10px;cursor:pointer;">📎 ดูไฟล์แนบ</button>' : '';
     return '<div style="padding:14px 16px;background:' + cardBg + ';border-radius:14px;margin-bottom:10px;border:1.5px solid ' + cardBorder + ';">' +
-      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
-        '<div style="flex:1;min-width:0;">' +
+      '<div class="d-flex ai-start jc-between gap-8">' +
+        '<div class="flex-fill">' +
           '<div style="font-weight:800;font-size:14px;color:' + cardText + ';margin-bottom:5px;">' + esc2(b.room) + '</div>' +
           '<div style="font-size:11px;color:' + cardText + ';opacity:.75;margin-bottom:2px;">⏰ ' + esc2(b.startTime || '?') + ' – ' + esc2(b.endTime || '?') + ' · 👤 ' + esc2(b.fullName || b.userName || '-') + '</div>' +
           '<div style="font-size:11px;color:' + cardText + ';background:' + purposeBg + ';padding:4px 8px;border-radius:6px;margin-top:5px;">📌 ' + esc2(b.purpose || '-') + '</div>' +

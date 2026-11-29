@@ -190,10 +190,10 @@
       <i data-lucide="shield-off" style="width:28px;height:28px;color:var(--red);"></i>
     </div>
     <h3 style="font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:8px;">ไม่พบข้อมูลบุคลากร</h3>
-    <p style="font-size:14px;color:var(--text2);margin-bottom:8px;">อีเมลของคุณไม่ได้อยู่ในระบบบุคลากร</p>
+    <p class="fs-base c-text2 mb-8">อีเมลของคุณไม่ได้อยู่ในระบบบุคลากร</p>
     <p id="staffDeniedEmail" style="font-size:13px;font-weight:700;color:var(--red);background:var(--red-light);padding:6px 14px;border-radius:8px;display:inline-block;margin-bottom:24px;word-break:break-all;"></p>
     <p style="font-size:13px;color:var(--text3);margin-bottom:20px;">กรุณาติดต่อผู้ดูแลระบบเพื่อเพิ่มข้อมูลของคุณในระบบก่อนใช้งาน</p>
-    <div style="display:flex;flex-direction:column;gap:10px;">
+    <div class="d-flex flex-col gap-10">
       <button onclick="auth.signOut().then(function(){window.location.reload();})" class="btn-danger" style="width:100%;padding:13px;border-radius:14px;font-size:14px;justify-content:center;">
         ออกจากระบบ
       </button>
@@ -229,7 +229,7 @@
             </div>
             <div>
               <!-- Year Picker -->
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <div class="d-flex ai-center gap-8 mb-10">
                 <button onclick="changeYear(-1)" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:white;width:28px;height:28px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;" aria-label="ปีก่อนหน้า">
                   <i class="ico-sm" data-lucide="chevron-left"></i>
                 </button>
@@ -239,7 +239,7 @@
                 </button>
               </div>
               <!-- Semester Pills -->
-              <div style="display:flex;gap:8px;">
+              <div class="row-gap-tight">
                 <button class="sem-pill" id="semPill1" onclick="selectSem(1)">ภาคเรียนที่ 1</button>
                 <button class="sem-pill" id="semPill2" onclick="selectSem(2)">ภาคเรียนที่ 2</button>
               </div>
@@ -248,9 +248,9 @@
 
           <!-- Progress Summary -->
           <div style="margin-top:20px;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;border:1px solid rgba(255,255,255,.15);">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div class="d-flex ai-center jc-between mb-8">
               <span style="font-size:13px;font-weight:700;color:rgba(255,255,255,.9);">ความคืบหน้าการส่งงาน</span>
-              <span id="progressText" style="font-size:13px;font-weight:800;color:white;">0 / - รายการ</span>
+              <span class="fs-md fw-800 c-white" id="progressText">0 / - รายการ</span>
             </div>
             <div class="pbar-bg" style="background:rgba(255,255,255,.2);">
               <div id="progressBar" class="pbar-fill" style="background:linear-gradient(90deg,#34d399,#10b981);width:0%;"></div>
@@ -262,15 +262,15 @@
       </div>
 
       <div class="card" style="padding:20px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-          <h2 style="font-size:16px;font-weight:800;color:var(--text-dark);">รายการงานที่ต้องส่ง</h2>
-          <div style="display:flex;align-items:center;gap:6px;">
+        <div class="d-flex ai-center jc-between mb-18">
+          <h2 class="fs-lg fw-800 c-text-dark">รายการงานที่ต้องส่ง</h2>
+          <div class="d-flex ai-center gap-6">
             <span style="width:8px;height:8px;border-radius:50%;background:var(--emerald);display:inline-block;"></span><span class="t-meta">ส่งแล้ว</span>
             <span style="width:8px;height:8px;border-radius:50%;background:var(--blue-bright);display:inline-block;margin-left:8px;"></span><span class="t-meta">ตรวจแล้ว</span>
             <span style="width:8px;height:8px;border-radius:50%;background:var(--accent-warn);display:inline-block;margin-left:8px;"></span><span class="t-meta">แก้ไข</span>
           </div>
         </div>
-        <div id="docList" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="d-flex flex-col gap-10" id="docList">
           <div style="text-align:center;padding:40px;color:var(--text3);font-size:14px;">กำลังโหลด...</div>
         </div>
       </div>
@@ -316,8 +316,8 @@
 
       <!-- ── Multi-course section ── -->
       <div style="margin-bottom:14px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <label style="font-size:13px;font-weight:700;color:var(--text);">รายวิชาที่ส่ง <span class="c-danger">*</span></label>
+        <div class="d-flex ai-center jc-between mb-8">
+          <label class="t-field">รายวิชาที่ส่ง <span class="c-danger">*</span></label>
           <button onclick="addCourseRow()" style="padding:5px 12px;background:var(--accent-tint);color:var(--accent);border:1px solid var(--accent-light);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
             <i data-lucide="plus" style="width:13px;height:13px;"></i> เพิ่มรายวิชา
           </button>
@@ -327,7 +327,7 @@
 
       <!-- ── Existing uploaded files ── -->
       <!-- ── Per-course file panels (rendered dynamically) ── -->
-      <div id="courseFilePanels" style="margin-bottom:16px;display:flex;flex-direction:column;gap:12px;"></div>
+      <div class="mb-16 d-flex flex-col gap-12" id="courseFilePanels"></div>
 
       <!-- hidden inputs still needed for compat -->
       <input type="hidden" id="courseCode" value="">
@@ -336,7 +336,7 @@
 
       <!-- Upload Progress -->
       <div id="uploadProgress" style="display:none;margin-bottom:16px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <div class="d-flex jc-between mb-4">
           <span id="uploadProgressLabel" style="font-size:12px;font-weight:700;color:var(--text2);">กำลังอัปโหลด...</span>
           <span id="uploadPct" style="font-size:12px;font-weight:700;color:var(--accent);">0%</span>
         </div>
@@ -348,7 +348,7 @@
         <!-- Header + Tab Buttons -->
         <div style="background:var(--accent-tint);padding:10px 14px;border-bottom:1px solid var(--accent-light);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <i data-lucide="file-signature" style="width:14px;height:14px;color:var(--accent);flex-shrink:0;"></i>
-          <span style="font-size:13px;font-weight:800;color:var(--accent);">บันทึกข้อความราชการ</span>
+          <span class="fs-md fw-800 c-accent">บันทึกข้อความราชการ</span>
           <div style="margin-left:auto;display:flex;gap:4px;">
             <button id="memoTabEdit" onclick="switchMemoTab('edit')" class="btn-primary" style="padding:5px 12px;border-radius:8px;font-size:11px;border:1.5px solid var(--blue);transition:all .15s;">✏️ กรอกข้อมูล</button>
             <button id="memoTabPreview" onclick="switchMemoTab('preview')" style="padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--accent-light);background:white;color:var(--blue);transition:all .15s;">📄 ดูบันทึกข้อความ</button>
@@ -375,12 +375,12 @@
           </div>
           <input type="hidden" id="memoThrough" value="">
           <div>
-            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ข้อความ / รายละเอียด <span style="color:var(--text3);font-weight:600;">(สร้างอัตโนมัติถ้าปล่อยว่าง)</span></label>
+            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ข้อความ / รายละเอียด <span class="c-text3 fw-600">(สร้างอัตโนมัติถ้าปล่อยว่าง)</span></label>
             <textarea id="memoBody" rows="3" placeholder="ปล่อยว่างเพื่อสร้างอัตโนมัติ" style="resize:none;font-size:13px;"></textarea>
           </div>
           <!-- ลายเซ็นดิจิตอล -->
           <div>
-            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ลายมือชื่อผู้ส่ง <span class="c-danger">*</span> <span style="color:var(--text3);font-weight:600;">(วาดเอง หรือแนบไฟล์รูปลายเซ็น)</span></label>
+            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ลายมือชื่อผู้ส่ง <span class="c-danger">*</span> <span class="c-text3 fw-600">(วาดเอง หรือแนบไฟล์รูปลายเซ็น)</span></label>
 
             <!-- สลับโหมด: วาดเอง / แนบไฟล์ -->
             <div class="sigpad-mode-tabs">
@@ -395,7 +395,7 @@
             <!-- โหมดวาดเอง -->
             <div id="sigDrawPane">
               <canvas id="signatureCanvas" width="420" height="100" style="border:1.5px solid var(--border);border-radius:10px;background:white;cursor:crosshair;touch-action:none;width:100%;max-width:100%;display:block;"></canvas>
-              <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+              <div class="d-flex jc-end mt-4">
                 <button type="button" onclick="clearSignature()" style="padding:4px 12px;background:var(--border-soft);color:var(--text2);border:1px solid var(--border);border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;">ล้างลายเซ็น</button>
               </div>
             </div>
@@ -433,13 +433,13 @@
             </div>
 
             <!-- ส่วนราชการ -->
-            <div style="margin-top:4px;">
+            <div class="mt-4">
               <span style="font-size:16pt;font-weight:800;">ส่วนราชการ</span>
               <span style="font-size:12pt;margin-left:4px;">โรงเรียนหนองกี่พิทยาคม&nbsp;อำเภอหนองกี่&nbsp;จังหวัดบุรีรัมย์</span>
             </div>
 
             <!-- ที่ + วันที่ บรรทัดเดียวกัน -->
-            <div style="display:flex;">
+            <div class="d-flex">
               <div style="flex:0 0 50%;"><span style="font-size:16pt;font-weight:800;">ที่</span><span style="font-size:12pt;margin-left:4px;" id="prevRef"></span></div>
               <div><span style="font-size:16pt;font-weight:800;">วันที่</span><span style="font-size:12pt;margin-left:4px;" id="prevDate"></span></div>
             </div>
@@ -451,7 +451,7 @@
             </div>
 
             <!-- เรียน -->
-            <div style="margin-top:4px;">
+            <div class="mt-4">
               <span style="font-size:16pt;font-weight:800;">เรียน</span>
               <span style="font-size:12pt;margin-left:4px;" id="prevTo"></span>
             </div>
@@ -462,7 +462,7 @@
             <!-- ลายมือชื่อ -->
             <div style="display:flex;justify-content:flex-end;margin-top:24px;">
               <div style="text-align:center;min-width:160px;">
-                <div style="font-size:11px;">ลงชื่อ</div>
+                <div class="fs-xs">ลงชื่อ</div>
                 <div style="height:30px;"></div>
                 <p id="prevSignName"  style="font-size:11px;margin:2px 0 0;line-height:1.5;"></p>
                 <p id="prevSignPos"   style="font-size:11px;margin:0;line-height:1.5;"></p>
@@ -505,11 +505,11 @@
 
     <!-- Toolbar (ไม่พิมพ์) -->
     <div class="memo-no-print" style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg);border-radius:4px 4px 0 0;">
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="d-flex ai-center gap-8">
         <i data-lucide="file-signature" style="width:15px;height:15px;color:var(--accent);"></i>
-        <span style="font-size:13px;font-weight:800;color:var(--text);">บันทึกข้อความราชการ</span>
+        <span class="fs-md fw-800 c-text">บันทึกข้อความราชการ</span>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div class="d-flex gap-8 ai-center">
         <button class="memo-print-btn" onclick="window.print()">
           <i data-lucide="printer" style="width:13px;height:13px;"></i> พิมพ์
         </button>
@@ -543,13 +543,13 @@
       </div>
 
       <!-- ส่วนราชการ -->
-      <div style="margin-top:6px;text-align:left;">
+      <div class="mt-6 ta-left">
         <span style="font-size:16pt;font-weight:800;">ส่วนราชการ</span>
         <span style="font-size:12pt;margin-left:6px;">โรงเรียนหนองกี่พิทยาคม&nbsp;&nbsp;อำเภอหนองกี่&nbsp;&nbsp;จังหวัดบุรีรัมย์</span>
       </div>
 
       <!-- ที่ + วันที่ บรรทัดเดียวกัน -->
-      <div style="display:flex;text-align:left;">
+      <div class="d-flex ta-left">
         <div style="flex:0 0 80mm;">
           <span style="font-size:16pt;font-weight:800;">ที่</span>
           <span style="font-size:12pt;margin-left:6px;" id="memoPrintRef"></span>
@@ -561,13 +561,13 @@
       </div>
 
       <!-- เรื่อง -->
-      <div style="text-align:left;">
+      <div class="ta-left">
         <span style="font-size:16pt;font-weight:800;">เรื่อง</span>
         <span style="font-size:12pt;margin-left:6px;" id="memoPrintSubject"></span>
       </div>
 
       <!-- เรียน -->
-      <div style="margin-top:4px;text-align:left;">
+      <div class="mt-4 ta-left">
         <span style="font-size:16pt;font-weight:800;">เรียน</span>
         <span style="font-size:12pt;margin-left:6px;" id="memoPrintTo"></span>
       </div>
@@ -614,10 +614,10 @@
       <div style="margin-bottom:24px;">
         <p style="font-size:14pt;font-weight:800;margin-bottom:8px;">ความเห็นหัวหน้ากลุ่มสาระการเรียนรู้</p>
         <div id="page2HeadNote" style="min-height:60px;padding-bottom:4px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="page2HeadSignImg" src="" alt="ลายเซ็นหัวหน้ากลุ่มสาระการเรียนรู้" style="display:none;max-height:44px;max-width:160px;object-fit:contain;">
             </div>
             <p id="page2HeadSignName" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -630,10 +630,10 @@
       <div style="margin-bottom:24px;">
         <p style="font-size:14pt;font-weight:800;margin-bottom:8px;">ความคิดเห็นของกลุ่มวิชาการ</p>
         <div id="page2AssistantNote" style="min-height:60px;padding-bottom:4px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="page2AssistantSignImg" src="" alt="ลายเซ็นผู้ช่วยผู้อำนวยการกลุ่มวิชาการ" style="display:none;max-height:44px;max-width:160px;object-fit:contain;">
             </div>
             <p id="page2AssistantSignName" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -641,10 +641,10 @@
           </div>
         </div>
         <div id="page2DeputyNote" style="min-height:60px;padding-bottom:4px;margin-top:20px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="page2DeputySignImg" src="" alt="ลายเซ็นรองผู้อำนวยการกลุ่มวิชาการ" style="display:none;max-height:44px;max-width:160px;object-fit:contain;">
             </div>
             <p id="page2DeputySignName" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -657,10 +657,10 @@
       <div>
         <p style="font-size:14pt;font-weight:800;margin-bottom:8px;">ความคิดเห็นผู้อำนวยการโรงเรียน</p>
         <div id="page2DirectorNote" style="min-height:60px;padding-bottom:4px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="page2DirectorSignImg" src="" alt="ลายเซ็นผู้อำนวยการโรงเรียน" style="display:none;max-height:44px;max-width:160px;object-fit:contain;">
             </div>
             <p id="page2DirectorSignName" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -688,7 +688,7 @@
       <button onclick="closeDeleteModal()" class="modal-close" aria-label="ปิด"><i data-lucide="x"></i></button>
     </div>
     <p id="deleteFileName" style="font-size:13px;color:var(--text2);margin-bottom:20px;word-break:break-all;"></p>
-    <div style="display:flex;gap:10px;">
+    <div class="d-flex gap-10">
       <button onclick="closeDeleteModal()" class="btn-secondary" style="flex:1;padding:11px;border-radius:12px;justify-content:center;">ยกเลิก</button>
       <button id="confirmDeleteBtn" onclick="confirmDelete()" class="btn-danger" style="flex:1;padding:11px;border-radius:12px;justify-content:center;">ลบไฟล์</button>
     </div>
@@ -710,7 +710,7 @@
     <p id="deleteSubCourseName" style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px;"></p>
     <p style="font-size:12px;color:var(--text2);margin-bottom:6px;">ระบบจะลบไฟล์ทุกไฟล์ใน Google Drive และลายเซ็นที่เกี่ยวข้องออกทั้งหมด</p>
     <p style="font-size:11px;color:var(--red-bright);font-weight:700;margin-bottom:20px;">⚠️ ไม่สามารถกู้คืนได้</p>
-    <div style="display:flex;gap:10px;">
+    <div class="d-flex gap-10">
       <button onclick="closeDeleteSubModal()" class="btn-secondary" style="flex:1;padding:11px;border-radius:12px;justify-content:center;">ยกเลิก</button>
       <button id="confirmDeleteSubBtn" onclick="confirmDeleteSubmission()" class="btn-danger" style="flex:1;padding:11px;border-radius:12px;justify-content:center;">ลบงาน</button>
     </div>

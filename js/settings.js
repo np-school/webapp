@@ -46,7 +46,7 @@ function loadAnnouncements() {
         wrap.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--text3);font-size:13px;">ยังไม่มีประกาศ</div>';
         return;
       }
-      wrap.innerHTML = '<div style="display:flex;flex-direction:column;gap:12px;">';
+      wrap.innerHTML = '<div class="d-flex flex-col gap-12">';
       var html = '';
       snap.forEach(function(doc) {
         var d = doc.data(); var t = ANN_TYPES[d.type] || ANN_TYPES.info;
@@ -56,16 +56,16 @@ function loadAnnouncements() {
           '<div class="ann-icon-wrap ' + t.wrapClass + '">' +
             '<i data-lucide="' + t.icon + '" style="width:18px;height:18px;color:' + t.iconColor + ';"></i>' +
           '</div>' +
-          '<div style="flex:1;min-width:0;">' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+          '<div class="flex-fill">' +
+            '<div class="d-flex ai-center gap-8 wrap mb-4">' +
               '<span class="ann-badge ' + t.badgeClass + '">' + t.label + '</span>' +
               (d.active ? '' : '<span class="ann-badge" style="background:var(--bg-alt);color:var(--text3);">ซ่อนอยู่</span>') +
               '<span style="font-size:11px;color:var(--text3);margin-left:auto;">' + date + '</span>' +
             '</div>' +
-            '<div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">' + (d.title||'') + '</div>' +
-            (d.body ? '<div style="font-size:13px;color:var(--text2);line-height:1.6;">' + (d.body||'') + '</div>' : '') +
+            '<div class="fs-base fw-700 c-text mb-4">' + (d.title||'') + '</div>' +
+            (d.body ? '<div class="fs-md c-text2 lh-body">' + (d.body||'') + '</div>' : '') +
           '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">' +
+          '<div class="d-flex flex-col gap-6 shrink-0">' +
             '<button onclick="openAnnModal(\'' + doc.id + '\')" style="padding:6px 10px;background:var(--bg-alt);border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text-mid);font-family:Sarabun,sans-serif;">' +
               '<i data-lucide="edit-3" style="width:12px;height:12px;"></i> แก้ไข' +
             '</button>' +
@@ -78,7 +78,7 @@ function loadAnnouncements() {
           '</div>' +
         '</div>';
       });
-      wrap.innerHTML = '<div style="display:flex;flex-direction:column;gap:12px;">' + html + '</div>';
+      wrap.innerHTML = '<div class="d-flex flex-col gap-12">' + html + '</div>';
       lucide.createIcons();
     })
     .catch(function() { wrap.innerHTML = '<div style="text-align:center;padding:32px;color:var(--red-bright);font-size:13px;">โหลดข้อมูลไม่ได้</div>'; });
@@ -163,9 +163,9 @@ function renderThemeReadOnly() {
         var meta = THEME_ROLES[roleKey];
         return (
           '<div style="padding:14px 18px;border:1px solid var(--border,var(--border));border-radius:14px;min-width:230px;">' +
-            '<div style="font-weight:700;font-size:13px;color:var(--text);">' + meta.label + '</div>' +
-            '<div style="font-size:11px;color:var(--text3);margin-bottom:10px;">' + meta.desc + '</div>' +
-            '<div style="display:flex;gap:6px;">' +
+            '<div class="t-field">' + meta.label + '</div>' +
+            '<div class="fs-xs c-text3 mb-10">' + meta.desc + '</div>' +
+            '<div class="d-flex gap-6">' +
               SHADE_SLOTS.map(function(slot) {
                 return '<div title="' + slot.label + ' (' + slot.hint + '): ' + shades[slot.key] + '" style="width:32px;height:32px;border-radius:8px;background:' + shades[slot.key] + ';box-shadow:0 2px 6px rgba(0,0,0,.12);"></div>';
               }).join('') +
@@ -209,23 +209,23 @@ function renderThemeEditorCard(roleKey) {
         '</div>' +
       '</div>' +
       '<div style="padding:14px 16px;border-top:1px solid var(--border,var(--border));">' +
-        '<div style="font-weight:700;font-size:13px;color:var(--text);">' + meta.label + '</div>' +
-        '<div style="font-size:11px;color:var(--text3);margin-bottom:12px;">' + meta.desc + '</div>' +
+        '<div class="t-field">' + meta.label + '</div>' +
+        '<div class="fs-xs c-text3 mb-12">' + meta.desc + '</div>' +
 
         /* สีหลัก + ปุ่มสร้างเฉดอัตโนมัติ */
-        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<div class="d-flex ai-center gap-8 mb-10">' +
           '<input type="color" id="color-' + roleKey + '-primary" value="' + shades.primary + '" oninput="onShadeInput(\'' + roleKey + '\',\'primary\')" style="width:38px;height:38px;border:none;border-radius:9px;cursor:pointer;padding:0;background:none;">' +
           '<input type="text" id="hex-' + roleKey + '-primary" value="' + shades.primary + '" oninput="onShadeHexInput(\'' + roleKey + '\',\'primary\')" maxlength="7" style="width:82px;padding:7px 9px;border:1px solid var(--border,var(--border));border-radius:8px;font-size:11px;font-family:monospace;text-transform:uppercase;">' +
           '<button onclick="autoGenerateShades(\'' + roleKey + '\')" title="สร้างเฉดอัตโนมัติจากสีหลัก" style="margin-left:auto;padding:7px 10px;border:1px solid var(--border,var(--border));background:var(--bg);border-radius:8px;cursor:pointer;font-size:11px;font-weight:700;color:var(--text2,var(--text2));font-family:Sarabun,sans-serif;">↻ สร้างเฉดอัตโนมัติ</button>' +
         '</div>' +
 
         /* dark / light / tint แก้ทีละสี */
-        '<div style="display:flex;gap:8px;">' +
+        '<div class="row-gap-tight">' +
           ['dark', 'light', 'tint'].map(function(slotKey) {
             var slot = SHADE_SLOTS.filter(function(s) { return s.key === slotKey; })[0];
             return (
-              '<div style="flex:1;">' +
-                '<div style="font-size:10px;color:var(--text3);font-weight:700;margin-bottom:2px;">' + slot.label + '</div>' +
+              '<div class="flex-1">' +
+                '<div class="fs-2xs c-text3 fw-700 mb-2">' + slot.label + '</div>' +
                 '<div style="font-size:9px;color:var(--border-mid);margin-bottom:4px;">' + slot.hint + '</div>' +
                 '<input type="color" id="color-' + roleKey + '-' + slotKey + '" value="' + shades[slotKey] + '" oninput="onShadeInput(\'' + roleKey + '\',\'' + slotKey + '\')" style="width:100%;height:30px;border:none;border-radius:7px;cursor:pointer;padding:0;background:none;">' +
               '</div>'

@@ -59,7 +59,7 @@ function onPushPermissionNeeded(user) {
     'max-width:420px;margin:0 auto;background:var(--accent);color:#fff;' +
     'padding:14px 14px;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.3);';
   el.innerHTML =
-    '<div style="display:flex;align-items:center;gap:10px;">' +
+    '<div class="row-center-item">' +
       '<i data-lucide="bell" style="width:20px;height:20px;flex-shrink:0;color:#facc15;"></i>' +
       '<span style="flex:1;font-size:12.5px;font-weight:600;line-height:1.4;">เปิดการแจ้งเตือน เพื่อไม่พลาดคำขอ/อัปเดตสถานะการจอง</span>' +
       '<button id="pushPermBtn" style="background:#fff;color:var(--accent);border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:12px;flex-shrink:0;cursor:pointer;">เปิดเลย</button>' +
@@ -403,7 +403,7 @@ function renderPeriodBar(containerId, key) {
   if (st.period === 'month' || st.period === 'year') {
     var label = st.period === 'month' ? (THAI_MONTHS[st.month] + ' ' + (st.year + 543)) : ('ปี ' + (st.year + 543));
     html +=
-      '<div class="period-picker" style="position:relative;display:inline-block;">' +
+      '<div class="pos-rel d-inline-block period-picker">' +
         '<button type="button" onclick="togglePeriodPopover(\'' + key + '\')" ' +
           'style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:var(--white);font-size:12.5px;font-weight:700;color:var(--text);cursor:pointer;">' +
           '<i data-lucide="calendar" style="width:13px;height:13px;color:var(--purple);"></i>' + label +
@@ -428,7 +428,7 @@ function renderPeriodPopoverBody(key) {
   if (st.period === 'year') {
     return (
       '<div style="font-size:10.5px;font-weight:800;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;">เลือกปี (ย้อนหลังสูงสุด ' + PERIOD_MAX_YEARS_BACK + ' ปี)</div>' +
-      '<div style="display:flex;flex-direction:column;gap:6px;">' +
+      '<div class="d-flex flex-col gap-6">' +
       years.map(function(y) {
         var active = y === st.year;
         return '<button type="button" onclick="setPeriodYear(\'' + key + '\',' + y + ')" style="text-align:left;padding:9px 12px;border-radius:10px;border:1px solid ' + (active ? 'var(--purple)' : 'var(--border)') + ';background:' + (active ? 'var(--purple)' : 'var(--white)') + ';color:' + (active ? 'var(--white)' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;transition:.15s;">พ.ศ. ' + (y + 543) + '</button>';
@@ -450,7 +450,7 @@ function renderPeriodPopoverBody(key) {
   }).join('');
 
   return (
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+    '<div class="d-flex ai-center jc-between mb-10">' +
       '<button type="button" ' + (prevDisabled ? 'disabled' : ('onclick="stepPeriodYear(\'' + key + '\',-1)"')) +
         ' style="width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:' + (prevDisabled ? 'not-allowed' : 'pointer') + ';opacity:' + (prevDisabled ? '.35' : '1') + ';" aria-label="ปีก่อนหน้า"><i data-lucide="chevron-left" style="width:14px;height:14px;"></i></button>' +
       '<div style="font-size:13.5px;font-weight:800;color:var(--text);">พ.ศ. ' + (st.year + 543) + '</div>' +
@@ -1175,14 +1175,14 @@ function buildNavbar(subtitle, theme) {
 
   nav.innerHTML =
     '<div class="navbar-inner">' +
-      '<div style="display:flex;align-items:center;gap:10px;">' +
+      '<div class="row-center-item">' +
         '<button id="hamburgerBtn" onclick="openSidebar()" class="navbar-hamburger">' +
           '<i data-lucide="menu" style="width:20px;height:20px;"></i>' +
         '</button>' +
-        '<a href="https://2022.nongki.ac.th/" target="_blank" rel="noopener" style="display:flex;align-items:center;flex-shrink:0;">' +
+        '<a class="d-flex ai-center shrink-0" href="https://2022.nongki.ac.th/" target="_blank" rel="noopener">' +
           '<img src="https://firebasestorage.googleapis.com/v0/b/np-webapp-74616.firebasestorage.app/o/img%2Flogo_np.gif?alt=media&token=caa0869b-c98f-4ad3-8ee9-930e8789602e" alt="โรงเรียนหนองกี่พิทยาคม" class="navbar-logo">' +
         '</a>' +
-        '<a href="index.html" style="display:flex;align-items:center;flex-shrink:0;">' +
+        '<a class="d-flex ai-center shrink-0" href="index.html">' +
           '<img src="https://firebasestorage.googleapis.com/v0/b/np-webapp-74616.firebasestorage.app/o/img%2FNP_Origins_logo.png?alt=media&token=3157d091-5d41-40c3-85e7-e0772c00e991" alt="NP Origins" class="navbar-logo">' +
         '</a>' +
         '<div class="navbar-divider">' +
@@ -1203,7 +1203,7 @@ function updateNavUser(user) {
   if (!el) return;
   var ph = user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'U') + '&background=1d4ed8&color=fff';
   el.innerHTML =
-    '<div style="display:flex;align-items:center;gap:10px;">' +
+    '<div class="row-center-item">' +
       '<img src="' + ph + '" alt="' + esc2(user.displayName || user.email || 'ผู้ใช้') + '" class="navbar-user-avatar">' +
       '<button onclick="handleLogout()" class="navbar-logout-btn">' +
         '<i data-lucide="log-out" style="width:18px;height:18px;"></i>' +
@@ -1248,10 +1248,10 @@ function updateSidebarProfile(user) {
         '<p style="font-size:10px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (user.email || '') + '</p>';
     }
     el.innerHTML =
-      '<div style="background:white;padding:12px 14px;border-radius:16px;border:1px solid var(--border);">' +
-        '<div style="display:flex;align-items:center;gap:10px;overflow:hidden;">' +
+      '<div class="bg-white p-12-14 r-xl b-line">' +
+        '<div class="d-flex ai-center gap-10 ov-hidden">' +
           '<img src="' + ph + '" alt="' + esc2(name || 'ผู้ใช้') + '" style="width:38px;height:38px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);">' +
-          '<div style="overflow:hidden;min-width:0;">' +
+          '<div class="ov-hidden minw-0">' +
             '<p style="font-size:12px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + name + '</p>' +
             subHtml +
           '</div>' +
@@ -1378,7 +1378,7 @@ function buildSidebar(activePage) {
 
   /* ── close button ── */
   var html =
-    '<div style="display:flex;justify-content:flex-end;margin-bottom:8px;">' +
+    '<div class="d-flex jc-end mb-8">' +
       '<button onclick="closeSidebar()" style="padding:7px;background:var(--bg-alt);border:none;border-radius:8px;cursor:pointer;display:flex;">' +
         '<i data-lucide="x" style="width:16px;height:16px;color:var(--text2);"></i>' +
       '</button>' +
@@ -1393,7 +1393,7 @@ function buildSidebar(activePage) {
   });
 
   /* ── บริการออนไลน์ แยกกลุ่ม ── */
-  html += '<div class="sec-label" style="margin-top:6px;">บริการออนไลน์</div>';
+  html += '<div class="mt-6 sec-label">บริการออนไลน์</div>';
   GROUP_MENU.forEach(function(g) {
     html +=
       '<div class="sidebar-group-label">' +
@@ -1467,7 +1467,7 @@ function buildSidebar(activePage) {
     '</div>';
 
   /* ── profile slot ── */
-  html += '<div style="flex:1;"></div><div style="padding:4px 4px 8px;" id="sidebarProfile"></div>';
+  html += '<div class="flex-1"></div><div style="padding:4px 4px 8px;" id="sidebarProfile"></div>';
 
   el.innerHTML = html;
   lucide.createIcons();

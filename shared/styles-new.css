@@ -76,6 +76,7 @@
   --r-md2:10px; --r-lg2:14px;
   --fs-3xs:9px; --fs-2xs:10px; --fs-xs:11px; --fs-sm:12px; --fs-md:13px; --fs-base:14px; --fs-lg:16px; --fs-xl:22px; --fs-2xl:28px;
   --ico-xs:12px; --ico-sm:14px; --ico-md:16px; --ico-lg:20px;
+  --ico-11:11px; --ico-13:13px; --ico-15:15px; --ico-18:18px;   /* ขนาดไอคอนนอก scale หลัก (คงค่าเดิมของ inline ไม่ปัดเศษ) */
 
   /* ── Navbar Themes ── */
   --navbar-bg:            #1d4ed8;          /* blue  — ผู้ใช้ทั่วไป */
@@ -2709,3 +2710,120 @@ body::-webkit-scrollbar,
 .mb-section { margin-bottom:var(--gap-section); }
 .row-gap-item { display:flex;gap:var(--gap-item); }
 .row-end { display:flex;gap:10px;justify-content:flex-end; }
+
+/* ── Utility classes รอบ 2 (tools/inline2cls-v2.js) ── ผลเท่า inline เดิม: อยู่ท้ายไฟล์ จึงชนะกฎคลาสเดียวที่ประกาศก่อนหน้า
+   ตั้งชื่อ: prefix fs, r = token scale / c, bg = สี token / gap, mt, mb = ระยะ / d, ai, jc = เลย์เอาต์ / t, row, tone = ชุดสำเร็จรูป
+   จดรายการใน CLAUDE.md หัวข้อ "วิธีเขียน CSS" — ห้ามเพิ่มเอง ให้ดูตารางก่อน */
+.ai-center { align-items:center; }
+.ai-start { align-items:flex-start; }
+.b-line { border:1px solid var(--border); }
+.bg-accent-tint { background:var(--accent-tint); }
+.bg-amber-light { background:var(--amber-light); }
+.bg-ink-light { background:var(--ink-light); }
+.bg-page { background:var(--bg); }
+.bg-red-light { background:var(--red-light); }
+.bg-white { background:white; }
+.box-center-40 { display:flex;align-items:center;justify-content:center;height:40px; }
+.box-outline { border:1.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden; }
+.c-accent { color:var(--accent); }
+.c-accent-light { color:var(--accent-light); }
+.c-amber-dark { color:var(--amber-dark); }
+.c-blue { color:var(--blue); }
+.c-director { color:var(--role-director-color); }
+.c-green-deep { color:var(--c-green-deep); }
+.c-ink { color:var(--ink); }
+.c-text { color:var(--text); }
+.c-text-dark { color:var(--text-dark); }
+.c-text-mid { color:var(--text-mid); }
+.c-text2 { color:var(--text2); }
+.c-text3 { color:var(--text3); }
+.c-violet { color:var(--violet); }
+.c-white { color:white; }
+.col-list { display:flex;flex-direction:column;gap:5px;padding:8px; }
+.d-flex { display:flex; }
+.d-grid { display:grid; }
+.d-inline-block { display:inline-block; }
+.ellipsis { text-overflow:ellipsis; }
+.empty-pad-lg { padding:40px;text-align:center;color:var(--text3); }
+.flex-1-center { flex:1;justify-content:center; }
+.flex-col { flex-direction:column; }
+.fs-2xl { font-size:var(--fs-2xl); }
+.fs-2xs { font-size:var(--fs-2xs); }
+.fs-3xs { font-size:var(--fs-3xs); }
+.fs-base { font-size:var(--fs-base); }
+.fs-lg { font-size:var(--fs-lg); }
+.fs-md { font-size:var(--fs-md); }
+.fs-sm { font-size:var(--fs-sm); }
+.fs-xl { font-size:var(--fs-xl); }
+.fs-xs { font-size:var(--fs-xs); }
+.fw-600 { font-weight:600; }
+.fw-700 { font-weight:700; }
+.fw-800 { font-weight:800; }
+.gap-4 { gap:4px; }
+.gap-5 { gap:5px; }
+.gap-6 { gap:6px; }
+.gap-8 { gap:8px; }
+.gap-10 { gap:10px; }
+.gap-12 { gap:12px; }
+.gap-card { gap:var(--gap-card); }
+.gap-item { gap:var(--gap-item); }
+.gap-section { gap:var(--gap-section); }
+.gap-tight { gap:var(--gap-tight); }
+.ico-11 { width:var(--ico-11);height:var(--ico-11); }
+.ico-13 { width:var(--ico-13);height:var(--ico-13); }
+.ico-15 { width:var(--ico-15);height:var(--ico-15); }
+.ico-18 { width:var(--ico-18);height:var(--ico-18); }
+.italic { font-style:italic; }
+.jc-between { justify-content:space-between; }
+.jc-center { justify-content:center; }
+.jc-end { justify-content:flex-end; }
+.lh-body { line-height:1.6; }
+.m-0 { margin:0; }
+.mb-2 { margin-bottom:2px; }
+.mb-4 { margin-bottom:4px; }
+.mb-6 { margin-bottom:6px; }
+.mb-8 { margin-bottom:8px; }
+.mb-10 { margin-bottom:10px; }
+.mb-12 { margin-bottom:12px; }
+.mb-16 { margin-bottom:16px; }
+.mb-18 { margin-bottom:18px; }
+.mb-card { margin-bottom:var(--gap-card); }
+.minw-0 { min-width:0; }
+.minw-240-center { min-width:240px;text-align:center; }
+.mt-1 { margin-top:1px; }
+.mt-2 { margin-top:2px; }
+.mt-4 { margin-top:4px; }
+.mt-6 { margin-top:6px; }
+.mt-8 { margin-top:8px; }
+.mt-10 { margin-top:10px; }
+.mt-12 { margin-top:12px; }
+.mt-16 { margin-top:16px; }
+.mt-18 { margin-top:18px; }
+.no-underline { text-decoration:none; }
+.nowrap { white-space:nowrap; }
+.ov-hidden { overflow:hidden; }
+.p-10 { padding:10px; }
+.p-12-14 { padding:12px 14px; }
+.pointer { cursor:pointer; }
+.pos-rel { position:relative; }
+.r-lg { border-radius:var(--r-lg); }
+.r-md { border-radius:var(--r-md); }
+.r-xl { border-radius:var(--r-xl); }
+.row-center-3 { display:flex;align-items:center;gap:3px; }
+.row-center-item { display:flex;align-items:center;gap:10px; }
+.row-center-tight { display:flex;align-items:center;gap:var(--gap-tight); }
+.row-end-mt { display:flex;justify-content:flex-end;margin-top:16px; }
+.row-gap-tight { display:flex;gap:var(--gap-tight); }
+.shrink-0 { flex-shrink:0; }
+.t-body { font-size:var(--fs-md);line-height:1.6;color:var(--text-mid); }
+.t-faint { font-size:var(--fs-2xs);color:var(--text3); }
+.t-field { font-size:var(--fs-md);font-weight:700;color:var(--text); }
+.t-field-label-md5 { display:block;font-size:var(--fs-md);font-weight:700;color:var(--text-heading);margin-bottom:5px; }
+.t-hint-bold { font-size:var(--fs-2xs);font-weight:700;color:var(--text2); }
+.t-meta-plain { font-size:var(--fs-xs);color:var(--text2); }
+.t-strong { font-size:var(--fs-base);font-weight:800;color:var(--text-dark); }
+.ta-left { text-align:left; }
+.tone-accent { background:var(--accent-tint);color:var(--accent); }
+.tone-violet { background:var(--c-violet-pale);color:var(--violet); }
+.w-full { width:100%; }
+.wrap { flex-wrap:wrap; }

@@ -49,11 +49,11 @@
           + 'ระบบล็อกอินด้วย Google<br>ไม่รองรับการเปิดผ่านแอป LINE<br>กรุณาเปิดลิงก์นี้ใน Safari</p>'
           + '<div style="background:white;border:1.5px solid var(--border);border-radius:16px;padding:20px 24px;max-width:320px;width:100%;margin-bottom:24px;">'
           + '<p style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:14px;">วิธีเปิดใน Safari</p>'
-          + '<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;text-align:left;">'
+          + '<div class="d-flex ai-start gap-12 mb-12 ta-left">'
           + '<div style="width:24px;height:24px;background:var(--accent);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">1</div>'
           + '<p style="font-size:13px;color:var(--text-slate);line-height:1.6;">กดปุ่ม <strong>··· (สามจุด)</strong> มุมขวาบนของ LINE</p>'
           + '</div>'
-          + '<div style="display:flex;align-items:flex-start;gap:12px;text-align:left;">'
+          + '<div class="d-flex ai-start gap-12 ta-left">'
           + '<div style="width:24px;height:24px;background:var(--accent);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">2</div>'
           + '<p style="font-size:13px;color:var(--text-slate);line-height:1.6;">เลือก <strong>"เปิดใน Safari"</strong> หรือ <strong>"เปิดในเบราว์เซอร์"</strong></p>'
           + '</div>'
@@ -292,10 +292,10 @@
         <!-- Text -->
         <div style="flex:1;min-width:260px;">
           <div style="display:inline-flex;align-items:center;gap:7px;padding:5px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:12px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:22px;letter-spacing:.5px;">
-            <i data-lucide="zap" style="width:13px;height:13px;"></i> NP Origins
+            <i class="ico-13" data-lucide="zap"></i> NP Origins
           </div>
           <h1 style="font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;color:white;line-height:1.15;margin-bottom:14px;">
-            NP <span style="color:var(--accent-light);">Origins</span>
+            NP <span class="c-accent-light">Origins</span>
           </h1>
           <p style="font-size:15px;color:rgba(255,255,255,.75);line-height:1.75;max-width:420px;margin-bottom:28px;">ศูนย์รวมบริการดิจิทัลสำหรับนักเรียนและบุคลากร สะดวก รวดเร็ว เข้าถึงได้ทุกที่ทุกเวลา</p>
 
@@ -318,15 +318,15 @@
         <div style="flex:1;min-width:240px;max-width:420px;" id="heroImgWrap" class="hero-img-block">
           <div class="hero-mosaic">
             <div class="hero-mosaic-card mc-1">
-              <div class="hero-mosaic-icon" style="background:var(--role-academic-bg);"><i data-lucide="book-open" style="width:20px;height:20px;color:var(--green);"></i></div>
+              <div class="hero-mosaic-icon" style="background:var(--role-academic-bg);"><i class="ico-lg c-green" data-lucide="book-open"></i></div>
               <div><div class="hero-mosaic-title">คู่มือการใช้งาน</div><div class="hero-mosaic-sub">อ่านได้ทันที</div></div>
             </div>
             <div class="hero-mosaic-card mc-2">
-              <div class="hero-mosaic-icon" style="background:#ede9fe;"><i data-lucide="send" style="width:20px;height:20px;color:var(--violet);"></i></div>
+              <div class="hero-mosaic-icon" style="background:#ede9fe;"><i class="ico-lg c-violet" data-lucide="send"></i></div>
               <div><div class="hero-mosaic-title">ส่งงานประจำภาคเรียน</div><div class="hero-mosaic-sub">ติดตามสถานะได้ทันที</div></div>
             </div>
             <div class="hero-mosaic-card mc-3">
-              <div class="hero-mosaic-icon" style="background:var(--role-general-bg);"><i data-lucide="calendar" style="width:20px;height:20px;color:var(--accent);"></i></div>
+              <div class="hero-mosaic-icon" style="background:var(--role-general-bg);"><i class="ico-lg c-accent" data-lucide="calendar"></i></div>
               <div><div class="hero-mosaic-title">ขอใช้ห้อง/สถานที่</div><div class="hero-mosaic-sub">จองง่าย เห็นผลทันที</div></div>
             </div>
             <div class="hero-mosaic-card mc-4">
@@ -343,7 +343,7 @@
   <!-- ══ ANNOUNCEMENTS ══ -->
   <section id="annSection" style="display:none;">
     <div class="pub-section">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div class="d-flex ai-center gap-10 mb-16">
         <div class="ann-acc-bar"></div>
         <h2 style="font-size:17px;font-weight:800;">ประกาศข่าวสาร</h2>
       </div>
@@ -354,7 +354,7 @@
   <!-- ══ SERVICES ══ -->
   <section style="background:var(--bg);padding:48px 0 16px;">
     <div class="pub-section">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div class="d-flex ai-center gap-10 mb-8">
         <div style="width:4px;height:26px;background:var(--accent);border-radius:4px;"></div>
         <h2 style="font-size:19px;font-weight:800;color:var(--text-dark);">บริการออนไลน์</h2>
       </div>
@@ -365,10 +365,10 @@
           <div class="service-icon" style="background:var(--green-light);">
             <i data-lucide="book-open" style="width:26px;height:26px;color:var(--green);"></i>
           </div>
-          <div style="font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">คู่มือการใช้งาน</div>
+          <div class="fs-base fw-800 c-text-dark mb-6">คู่มือการใช้งาน</div>
           <div style="font-size:12px;color:var(--text2);line-height:1.5;">วิธีใช้งานระบบและคำถามที่พบบ่อย</div>
           <div style="margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--green);background:var(--green-light);padding:4px 10px;border-radius:999px;">
-            <i data-lucide="arrow-right" style="width:11px;height:11px;"></i> อ่านได้เลย
+            <i class="ico-11" data-lucide="arrow-right"></i> อ่านได้เลย
           </div>
         </a>
         <!-- ระบบส่งงาน -->
@@ -376,21 +376,21 @@
           <div class="service-icon" style="background:var(--violet-light);">
             <i data-lucide="send" style="width:26px;height:26px;color:var(--violet);"></i>
           </div>
-          <div style="font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">ส่งงานประจำภาคเรียน</div>
+          <div class="fs-base fw-800 c-text-dark mb-6">ส่งงานประจำภาคเรียน</div>
           <div style="font-size:12px;color:var(--text2);line-height:1.5;">ส่งเอกสารภาระงานครู ติดตามสถานะได้ทันที</div>
           <div style="margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--violet);background:var(--violet-light);padding:4px 10px;border-radius:999px;">
-            <i data-lucide="log-in" style="width:11px;height:11px;"></i> เข้าสู่ระบบก่อนใช้งาน
+            <i class="ico-11" data-lucide="log-in"></i> เข้าสู่ระบบก่อนใช้งาน
           </div>
         </div>
         <!-- ระบบจองห้อง -->
         <div class="service-card" onclick="showLoginGate('ระบบขอใช้ห้อง/สถานที่','กรุณาเข้าสู่ระบบด้วยบัญชี Google ก่อนทำการจองห้องหรือสถานที่','calendar')">
-          <div class="service-icon" style="background:var(--accent-tint);">
+          <div class="bg-accent-tint service-icon">
             <i data-lucide="calendar" style="width:26px;height:26px;color:var(--accent);"></i>
           </div>
-          <div style="font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">ขอใช้ห้อง/สถานที่</div>
+          <div class="fs-base fw-800 c-text-dark mb-6">ขอใช้ห้อง/สถานที่</div>
           <div style="font-size:12px;color:var(--text2);line-height:1.5;">จองห้องประชุม สนาม และสถานที่ต่างๆ</div>
           <div style="margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-tint);padding:4px 10px;border-radius:999px;">
-            <i data-lucide="log-in" style="width:11px;height:11px;"></i> เข้าสู่ระบบก่อนใช้งาน
+            <i class="ico-11" data-lucide="log-in"></i> เข้าสู่ระบบก่อนใช้งาน
           </div>
         </div>
         <!-- ระบบ CCTV -->
@@ -398,10 +398,10 @@
           <div class="service-icon" style="background:var(--orange-light);">
             <i data-lucide="monitor" style="width:26px;height:26px;color:var(--orange);"></i>
           </div>
-          <div style="font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">ขอใช้ข้อมูล CCTV</div>
+          <div class="fs-base fw-800 c-text-dark mb-6">ขอใช้ข้อมูล CCTV</div>
           <div style="font-size:12px;color:var(--text2);line-height:1.5;">ยื่นคำขอดูข้อมูลกล้องวงจรปิด</div>
           <div style="margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--orange);background:var(--orange-light);padding:4px 10px;border-radius:999px;">
-            <i data-lucide="clock" style="width:11px;height:11px;"></i> กำลังพัฒนา
+            <i class="ico-11" data-lucide="clock"></i> กำลังพัฒนา
           </div>
         </div>
         <!-- รายงาน/เอกสาร placeholder -->
@@ -409,10 +409,10 @@
           <div class="service-icon" style="background:var(--green-light);">
             <i data-lucide="file-text" style="width:26px;height:26px;color:var(--green);"></i>
           </div>
-          <div style="font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">เอกสารและรายงาน</div>
+          <div class="fs-base fw-800 c-text-dark mb-6">เอกสารและรายงาน</div>
           <div style="font-size:12px;color:var(--text2);line-height:1.5;">ดาวน์โหลดเอกสารและรายงานต่างๆ</div>
           <div style="margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--text3);background:var(--border-soft);padding:4px 10px;border-radius:999px;">
-            <i data-lucide="wrench" style="width:11px;height:11px;"></i> เร็วๆนี้
+            <i class="ico-11" data-lucide="wrench"></i> เร็วๆนี้
           </div>
         </div>
         <!-- แจ้งเตือน LINE -->
@@ -420,10 +420,10 @@
           <div class="service-icon" style="background:var(--green-light);">
             <svg style="width:26px;height:26px;" viewBox="0 0 48 48" fill="var(--line-green)" aria-hidden="true"><path d="M24 4C12.95 4 4 11.82 4 21.4c0 6.08 3.74 11.42 9.4 14.64-.41 1.53-1.49 5.56-1.71 6.43-.27 1.06.39 1.05 1.04.76.52-.23 8.26-5.46 11.62-7.67.53.07 1.07.1 1.65.1 11.05 0 20-7.82 20-17.46S35.05 4 24 4z"/></svg>
           </div>
-          <div style="font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:6px;">แจ้งเตือนผ่าน LINE</div>
+          <div class="fs-base fw-800 c-text-dark mb-6">แจ้งเตือนผ่าน LINE</div>
           <div style="font-size:12px;color:var(--text2);line-height:1.5;">รับแจ้งผลคำขอและเตือนก่อนถึงเวลาใช้งาน</div>
           <div style="margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--line-green);background:var(--green-light);padding:4px 10px;border-radius:999px;">
-            <i data-lucide="log-in" style="width:11px;height:11px;"></i> เข้าสู่ระบบก่อนใช้งาน
+            <i class="ico-11" data-lucide="log-in"></i> เข้าสู่ระบบก่อนใช้งาน
           </div>
         </div>
       </div>
@@ -433,7 +433,7 @@
   <!-- ══ CALENDAR ══ -->
   <section style="background:var(--bg);padding:40px 0 56px;">
     <div class="pub-section">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div class="d-flex ai-center gap-10 mb-6">
         <div style="width:4px;height:26px;background:var(--accent);border-radius:4px;"></div>
         <h2 style="font-size:19px;font-weight:800;color:var(--text-dark);">ปฏิทินการใช้ห้อง/สถานที่</h2>
 
@@ -445,7 +445,7 @@
         <div style="display:flex;flex-direction:column;gap:16px;">
           <div style="background:white;border-radius:16px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden;">
             <div style="padding:12px 14px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-size:13px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px;"><i class="ico-sm" data-lucide="calendar"></i> ปฏิทิน</span>
+              <span class="fs-md fw-700 c-accent d-flex ai-center gap-6"><i class="ico-sm" data-lucide="calendar"></i> ปฏิทิน</span>
               <div style="display:flex;gap:2px;">
                 <button onclick="pubChangeMonth(-1)" style="padding:4px;background:none;border:none;cursor:pointer;color:var(--accent);border-radius:5px;display:flex;" aria-label="เดือนก่อนหน้า"><i class="ico-sm" data-lucide="chevron-left"></i></button>
                 <button onclick="pubChangeMonth(1)" style="padding:4px;background:none;border:none;cursor:pointer;color:var(--accent);border-radius:5px;display:flex;" aria-label="เดือนถัดไป"><i class="ico-sm" data-lucide="chevron-right"></i></button>
@@ -458,17 +458,17 @@
               </div>
               <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;" id="pubCalGrid2"></div>
               <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:9px;font-weight:700;color:var(--text3);border-top:1px solid var(--border-soft);padding-top:9px;">
-                <span style="display:flex;align-items:center;gap:3px;"><span style="width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;"></span>วันนี้</span>
-                <span style="display:flex;align-items:center;gap:3px;"><span style="width:7px;height:7px;background:var(--yellow);border-radius:50%;display:inline-block;"></span>มีจอง</span>
-                <span style="display:flex;align-items:center;gap:3px;"><span style="width:7px;height:7px;background:var(--red-mid);border:1px solid #fca5a5;border-radius:50%;display:inline-block;"></span>จองเต็ม</span>
+                <span class="row-center-3"><span style="width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;"></span>วันนี้</span>
+                <span class="row-center-3"><span style="width:7px;height:7px;background:var(--yellow);border-radius:50%;display:inline-block;"></span>มีจอง</span>
+                <span class="row-center-3"><span style="width:7px;height:7px;background:var(--red-mid);border:1px solid #fca5a5;border-radius:50%;display:inline-block;"></span>จองเต็ม</span>
               </div>
             </div>
           </div>
           <!-- Monthly stats -->
           <div style="background:white;border-radius:16px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);padding:16px;">
-            <div style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;display:flex;align-items:center;gap:5px;"><i data-lucide="bar-chart-2" style="width:12px;height:12px;color:var(--accent);"></i> สถิติรายเดือน</div>
-            <div id="pubStatsMonth" style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:10px;"></div>
-            <div id="pubStatsWrap" style="display:flex;flex-direction:column;gap:8px;"><div style="font-size:11px;color:var(--text3);text-align:center;padding:10px;">กำลังโหลด...</div></div>
+            <div style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;display:flex;align-items:center;gap:5px;"><i class="ico-xs c-accent" data-lucide="bar-chart-2"></i> สถิติรายเดือน</div>
+            <div class="fs-xs fw-700 c-accent mb-10" id="pubStatsMonth"></div>
+            <div class="d-flex flex-col gap-8" id="pubStatsWrap"><div class="fs-xs c-text3 ta-center p-10">กำลังโหลด...</div></div>
           </div>
         </div>
 
@@ -476,7 +476,7 @@
         <div style="background:white;border-radius:16px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);display:flex;flex-direction:column;min-height:320px;">
           <div style="padding:13px 16px;border-bottom:1px solid var(--role-general-bg);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
             <span style="font-size:13px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:7px;"><i class="ico-sm" data-lucide="info"></i> รายละเอียดการจองในวันที่เลือก</span>
-            <span id="pubDateLabel" style="font-size:10px;color:var(--text3);font-weight:700;"></span>
+            <span class="fs-2xs c-text3 fw-700" id="pubDateLabel"></span>
           </div>
           <div id="pubDayList" style="flex:1;padding:20px;overflow-y:auto;max-height:440px;">
             <div style="text-align:center;padding:60px 0;color:var(--border-mid);font-size:14px;font-style:italic;">เลือกวันที่ในปฏิทินเพื่อดูรายการจอง</div>
@@ -489,7 +489,7 @@
 
   <footer style="padding:40px 24px;border-top:1px solid var(--border);text-align:center;">
     <p style="font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:3px;font-size:13px;">NONGKI PITTAYAKOM SCHOOL</p>
-    <p style="font-size:11px;color:var(--text3);margin-top:4px;">© 2026 ระบบสารสนเทศและบริการออนไลน์</p>
+    <p class="fs-xs c-text3 mt-4">© 2026 ระบบสารสนเทศและบริการออนไลน์</p>
   </footer>
 
 </main>
@@ -509,11 +509,11 @@
           <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
             <div>
               <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:14px;">
-                <i data-lucide="zap" style="width:11px;height:11px;"></i> NP Origins · Dashboard
+                <i class="ico-11" data-lucide="zap"></i> NP Origins · Dashboard
               </div>
               <h3 id="welcomeText" style="font-size:26px;font-weight:800;color:white;margin-bottom:6px;line-height:1.2;">สวัสดี</h3>
               <p style="color:rgba(255,255,255,.65);font-size:13px;display:flex;align-items:center;gap:6px;">
-                <i data-lucide="building-2" style="width:13px;height:13px;"></i>
+                <i class="ico-13" data-lucide="building-2"></i>
                 โรงเรียนหนองกี่พิทยาคม · ระบบบริการออนไลน์
               </p>
             </div>
@@ -523,12 +523,12 @@
 
         <!-- ══ Notification Permission Banner ══ -->
         <div id="notifPermBanner" style="display:none;margin-bottom:20px;background:white;border-radius:20px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.04);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-          <div style="display:flex;align-items:center;gap:12px;">
+          <div class="d-flex ai-center gap-12">
             <div style="width:40px;height:40px;background:var(--accent-tint);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <i data-lucide="bell-ring" style="width:20px;height:20px;color:var(--accent);"></i>
+              <i class="ico-lg c-accent" data-lucide="bell-ring"></i>
             </div>
             <div>
-              <div style="font-weight:700;font-size:14px;color:var(--text);">เปิดการแจ้งเตือน</div>
+              <div class="fw-700 fs-base c-text">เปิดการแจ้งเตือน</div>
               <div class="t-caption">รับแจ้งเตือนทันทีเมื่อสถานะการจองห้องหรือส่งงานมีการเปลี่ยนแปลง</div>
             </div>
           </div>
@@ -542,8 +542,8 @@
               <i data-lucide="megaphone" style="width:16px;height:16px;color:var(--orange);"></i>
             </div>
             <div>
-              <div style="font-size:14px;font-weight:800;color:var(--text-dark);">ประกาศและข่าวสาร</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:1px;">ข่าวสารล่าสุดจากโรงเรียน</div>
+              <div class="t-strong">ประกาศและข่าวสาร</div>
+              <div class="fs-xs c-text3 mt-1">ข่าวสารล่าสุดจากโรงเรียน</div>
             </div>
           </div>
           <div id="annDashList" style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;">
@@ -561,7 +561,7 @@
                 <i data-lucide="calendar" style="width:19px;height:19px;color:var(--accent);"></i>
               </div>
               <p id="bookingCount" style="font-size:28px;font-weight:900;color:var(--text-dark);line-height:1;margin-bottom:4px;">0</p>
-              <p style="font-size:12px;font-weight:600;color:var(--text2);">การจองของฉัน</p>
+              <p class="fs-sm fw-600 c-text2">การจองของฉัน</p>
             </div>
           </div>
           <!-- Portfolio submission progress stat (ปีการศึกษา/ภาคเรียนปัจจุบัน อิงตาม portfolio-teacher.html) -->
@@ -571,8 +571,8 @@
               <div style="width:40px;height:40px;background:var(--violet-light);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
                 <i data-lucide="send" style="width:19px;height:19px;color:var(--violet);"></i>
               </div>
-              <p id="pfStatCount" style="font-size:28px;font-weight:900;color:var(--text-dark);line-height:1;margin-bottom:4px;">0<span style="font-size:14px;font-weight:700;color:var(--text3);">/0</span></p>
-              <p style="font-size:12px;font-weight:600;color:var(--text2);">งานส่งภาคเรียนนี้</p>
+              <p id="pfStatCount" style="font-size:28px;font-weight:900;color:var(--text-dark);line-height:1;margin-bottom:4px;">0<span class="fs-base fw-700 c-text3">/0</span></p>
+              <p class="fs-sm fw-600 c-text2">งานส่งภาคเรียนนี้</p>
             </div>
           </div>
           <!-- CCTV stat -->
@@ -583,7 +583,7 @@
                 <i data-lucide="monitor" style="width:19px;height:19px;color:var(--orange);"></i>
               </div>
               <p style="font-size:28px;font-weight:900;color:var(--text-dark);line-height:1;margin-bottom:4px;">0</p>
-              <p style="font-size:12px;font-weight:600;color:var(--text2);">คำขอ CCTV</p>
+              <p class="fs-sm fw-600 c-text2">คำขอ CCTV</p>
             </div>
           </div>
           <!-- Quick link: Guide -->
@@ -603,11 +603,11 @@
             <div style="padding:18px 20px 14px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;">
               <div style="display:flex;align-items:center;gap:9px;">
                 <div style="width:34px;height:34px;background:var(--accent-tint);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                  <i data-lucide="calendar-clock" style="width:16px;height:16px;color:var(--accent);"></i>
+                  <i class="ico-md c-accent" data-lucide="calendar-clock"></i>
                 </div>
                 <div>
-                  <div style="font-size:14px;font-weight:800;color:var(--text-dark);">การจองล่าสุด</div>
-                  <div style="font-size:11px;color:var(--text3);margin-top:1px;">5 รายการล่าสุด</div>
+                  <div class="t-strong">การจองล่าสุด</div>
+                  <div class="fs-xs c-text3 mt-1">5 รายการล่าสุด</div>
                 </div>
               </div>
               <a href="room-request.html" style="font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:3px;padding:5px 10px;background:var(--accent-tint);border-radius:8px;">ดูทั้งหมด <i class="ico-xs" data-lucide="chevron-right"></i></a>
@@ -617,7 +617,7 @@
             </div>
             <div id="myBookingsMore" style="display:none;padding:10px 16px 14px;border-top:1px solid var(--border-soft);text-align:center;">
               <a href="room-request.html" style="font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-                <i data-lucide="list" style="width:13px;height:13px;"></i> ดูรายการทั้งหมด
+                <i class="ico-13" data-lucide="list"></i> ดูรายการทั้งหมด
               </a>
             </div>
           </div>
@@ -627,26 +627,26 @@
             <div style="padding:18px 20px 14px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;">
               <div style="display:flex;align-items:center;gap:9px;">
                 <div style="width:34px;height:34px;background:var(--violet-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                  <i data-lucide="send" style="width:16px;height:16px;color:var(--violet);"></i>
+                  <i class="ico-md c-violet" data-lucide="send"></i>
                 </div>
                 <div>
-                  <div style="font-size:14px;font-weight:800;color:var(--text-dark);">งานส่งประจำภาคเรียน</div>
-                  <div style="font-size:11px;color:var(--text3);margin-top:1px;">ติดตามสถานะได้ทันที</div>
+                  <div class="t-strong">งานส่งประจำภาคเรียน</div>
+                  <div class="fs-xs c-text3 mt-1">ติดตามสถานะได้ทันที</div>
                 </div>
               </div>
               <a href="portfolio-teacher.html" style="font-size:12px;font-weight:700;color:var(--violet);text-decoration:none;display:flex;align-items:center;gap:3px;padding:5px 10px;background:var(--violet-light);border-radius:8px;">ส่งงาน <i class="ico-xs" data-lucide="chevron-right"></i></a>
             </div>
             <!-- Current Semester Label (auto-detected) -->
             <div style="padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #faf5ff;">
-              <i data-lucide="calendar-days" style="width:13px;height:13px;color:var(--violet);flex-shrink:0;"></i>
-              <span style="font-size:11px;font-weight:700;color:var(--text2);">ภาคเรียนปัจจุบัน</span>
+              <i class="ico-13 c-violet shrink-0" data-lucide="calendar-days"></i>
+              <span class="fs-xs fw-700 c-text2">ภาคเรียนปัจจุบัน</span>
               <span id="pfCurrentSemLabel" style="font-size:12px;font-weight:800;color:var(--violet);background:var(--violet-light);padding:3px 10px;border-radius:20px;margin-left:auto;">...</span>
             </div>
             <!-- Progress bar -->
             <div style="padding:12px 16px 0;" id="pfProgressWrap" style="display:none;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <span style="font-size:11px;font-weight:700;color:var(--text2);">ความคืบหน้า</span>
-                <span id="pfProgressText" style="font-size:11px;font-weight:800;color:var(--violet);">...</span>
+              <div class="d-flex jc-between ai-center mb-6">
+                <span class="fs-xs fw-700 c-text2">ความคืบหน้า</span>
+                <span class="fs-xs fw-800 c-violet" id="pfProgressText">...</span>
               </div>
               <div style="background:#ede9fe;border-radius:6px;height:8px;overflow:hidden;">
                 <div id="pfProgressBar" style="height:100%;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--violet-hover));transition:width .4s ease;width:0%;"></div>
@@ -667,8 +667,8 @@
                 <i data-lucide="wrench" style="width:16px;height:16px;color:var(--orange);"></i>
               </div>
               <div>
-                <div style="font-size:14px;font-weight:800;color:var(--text-dark);">แจ้งซ่อมล่าสุด</div>
-                <div style="font-size:11px;color:var(--text3);margin-top:1px;">5 รายการล่าสุด</div>
+                <div class="t-strong">แจ้งซ่อมล่าสุด</div>
+                <div class="fs-xs c-text3 mt-1">5 รายการล่าสุด</div>
               </div>
             </div>
             <a href="repair-user.html" style="font-size:12px;font-weight:700;color:var(--orange);text-decoration:none;display:flex;align-items:center;gap:3px;padding:5px 10px;background:var(--orange-light);border-radius:8px;">ดูทั้งหมด <i class="ico-xs" data-lucide="chevron-right"></i></a>
@@ -686,19 +686,19 @@
               <svg width="17" height="17" viewBox="0 0 48 48" fill="var(--line-green)" aria-hidden="true"><path d="M24 4C12.95 4 4 11.82 4 21.4c0 6.08 3.74 11.42 9.4 14.64-.41 1.53-1.49 5.56-1.71 6.43-.27 1.06.39 1.05 1.04.76.52-.23 8.26-5.46 11.62-7.67.53.07 1.07.1 1.65.1 11.05 0 20-7.82 20-17.46S35.05 4 24 4z"/></svg>
             </div>
             <div class="flex-1">
-              <div style="font-size:14px;font-weight:800;color:var(--text-dark);">รับการแจ้งเตือนผ่าน LINE</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:1px;">เชื่อมต่อเพื่อรับแจ้งผลคำขอและเตือนก่อนถึงเวลาจอง</div>
+              <div class="t-strong">รับการแจ้งเตือนผ่าน LINE</div>
+              <div class="fs-xs c-text3 mt-1">เชื่อมต่อเพื่อรับแจ้งผลคำขอและเตือนก่อนถึงเวลาจอง</div>
             </div>
           </div>
           <div style="padding:18px 20px;display:flex;align-items:stretch;gap:16px;flex-wrap:wrap;">
             <!-- LINE Connect Card -->
             <div id="lineCard" style="flex:1;min-width:240px;background:linear-gradient(135deg,var(--line-green),var(--line-green-dark));border-radius:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(6,199,85,.22);">
-              <div style="display:flex;align-items:center;gap:10px;">
+              <div class="row-center-item">
                 <div style="width:38px;height:38px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                   <svg width="20" height="20" viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M24 4C12.95 4 4 11.82 4 21.4c0 6.08 3.74 11.42 9.4 14.64-.41 1.53-1.49 5.56-1.71 6.43-.27 1.06.39 1.05 1.04.76.52-.23 8.26-5.46 11.62-7.67.53.07 1.07.1 1.65.1 11.05 0 20-7.82 20-17.46S35.05 4 24 4z"/></svg>
                 </div>
                 <div>
-                  <div id="lineTxt" style="font-size:13px;font-weight:800;color:white;">เชื่อมต่อ LINE เพื่อรับการแจ้งเตือน</div>
+                  <div class="fs-md fw-800 c-white" id="lineTxt">เชื่อมต่อ LINE เพื่อรับการแจ้งเตือน</div>
                   <div id="lineSub" style="font-size:11px;color:rgba(255,255,255,.85);margin-top:2px;">แจ้งผลและเตือนก่อน 15 นาที</div>
                 </div>
               </div>
@@ -718,8 +718,8 @@
                 <div class="t-label">กดปุ่ม "เชื่อมต่อ LINE" ด้านซ้าย</div>
               </div>
               <div style="background:var(--green-light);border-radius:12px;padding:10px 14px;border:1px solid var(--c-green-tint);">
-                <div style="font-size:11px;font-weight:700;color:var(--c-green-deep);margin-bottom:6px;display:flex;align-items:center;gap:5px;"><i class="ico-xs" data-lucide="bell"></i> แจ้งเตือนที่จะได้รับ</div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
+                <div class="fs-xs fw-700 c-green-deep mb-6 d-flex ai-center gap-5"><i class="ico-xs" data-lucide="bell"></i> แจ้งเตือนที่จะได้รับ</div>
+                <div class="d-flex flex-col gap-4">
                   <div style="font-size:11px;color:#166534;display:flex;align-items:center;gap:5px;"><span style="width:4px;height:4px;background:var(--line-green);border-radius:50%;flex-shrink:0;display:inline-block;"></span>ผลอนุมัติ/ไม่อนุมัติคำขอจอง</div>
                   <div style="font-size:11px;color:#166534;display:flex;align-items:center;gap:5px;"><span style="width:4px;height:4px;background:var(--line-green);border-radius:50%;flex-shrink:0;display:inline-block;"></span>เตือนก่อนถึงเวลาจอง 15 นาที</div>
                   <div style="font-size:11px;color:#166534;display:flex;align-items:center;gap:5px;"><span style="width:4px;height:4px;background:var(--line-green);border-radius:50%;flex-shrink:0;display:inline-block;"></span>ข้อมูลสำคัญเกี่ยวกับการจอง</div>
@@ -737,19 +737,19 @@
               <i data-lucide="smartphone" style="width:17px;height:17px;color:var(--blue-accent);"></i>
             </div>
             <div class="flex-1">
-              <div style="font-size:14px;font-weight:800;color:var(--text-dark);">เพิ่มลงหน้าจอ Home เพื่อรับการแจ้งเตือน</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:1px;">iPhone/iPad ต้องเพิ่มแอปนี้ไปหน้าจอ Home ก่อน ถึงจะเปิดการแจ้งเตือนได้</div>
+              <div class="t-strong">เพิ่มลงหน้าจอ Home เพื่อรับการแจ้งเตือน</div>
+              <div class="fs-xs c-text3 mt-1">iPhone/iPad ต้องเพิ่มแอปนี้ไปหน้าจอ Home ก่อน ถึงจะเปิดการแจ้งเตือนได้</div>
             </div>
           </div>
           <div style="padding:18px 20px;display:flex;align-items:stretch;gap:16px;flex-wrap:wrap;">
             <!-- Highlight Card -->
             <div style="flex:1;min-width:240px;background:linear-gradient(135deg,var(--blue-accent),var(--accent));border-radius:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(37,99,235,.22);">
-              <div style="display:flex;align-items:center;gap:10px;">
+              <div class="row-center-item">
                 <div style="width:38px;height:38px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                   <i data-lucide="share" style="width:19px;height:19px;color:white;"></i>
                 </div>
                 <div>
-                  <div style="font-size:13px;font-weight:800;color:white;">ยังไม่ได้เพิ่มลงหน้าจอ Home</div>
+                  <div class="fs-md fw-800 c-white">ยังไม่ได้เพิ่มลงหน้าจอ Home</div>
                   <div style="font-size:11px;color:rgba(255,255,255,.85);margin-top:2px;">ทำตาม 3 ขั้นตอนด้านขวาเพื่อเปิดใช้งาน</div>
                 </div>
               </div>
@@ -765,7 +765,7 @@
                 <div class="t-label">เลือก <strong>"เพิ่มไปที่หน้าจอโฮม"</strong> (Add to Home Screen)</div>
               </div>
               <div style="background:var(--accent-tint);border-radius:12px;padding:10px 14px;border:1px solid var(--blue-mid);">
-                <div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:5px;"><i class="ico-xs" data-lucide="bell"></i> ขั้นตอนสุดท้าย</div>
+                <div class="fs-xs fw-700 c-accent mb-6 d-flex ai-center gap-5"><i class="ico-xs" data-lucide="bell"></i> ขั้นตอนสุดท้าย</div>
                 <div style="font-size:11px;color:var(--accent-dark);line-height:1.6;">เปิดแอปจากไอคอนที่เพิ่มไว้บนหน้าจอ Home แล้วกดปุ่ม <strong>"เปิดการแจ้งเตือน"</strong> ที่จะปรากฏขึ้น</div>
               </div>
             </div>
@@ -778,7 +778,7 @@
       <div id="tab-cctv" class="tab-content">
         <div style="background:white;padding:80px 40px;border-radius:32px;border:1px solid var(--border);text-align:center;">
           <i data-lucide="monitor" style="width:56px;height:56px;color:#fdba74;margin:0 auto 20px;display:block;"></i>
-          <h4 style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:10px;">ระบบขอใช้ข้อมูลกล้องวงจรปิด</h4>
+          <h4 class="fs-xl fw-700 c-text mb-10">ระบบขอใช้ข้อมูลกล้องวงจรปิด</h4>
           <p style="color:var(--text2);max-width:300px;margin:0 auto;">ขณะนี้อยู่ระหว่างการปรับปรุงระบบ</p>
         </div>
       </div>
@@ -815,7 +815,7 @@
   font-family:'Sarabun',sans-serif;
   align-items:center;gap:8px;
   box-shadow:0 4px 20px rgba(37,99,235,.4);z-index:9998;">
-  <i data-lucide="plus-square" style="width:18px;height:18px;"></i>
+  <i class="ico-18" data-lucide="plus-square"></i>
   เพิ่มลงหน้าจอ
 </button>
 

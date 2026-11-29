@@ -20,7 +20,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BASELINE = path.join(__dirname, 'style-baseline.json');
-const UTIL_PREFIXES = ['ico-', 't-', 'ta-', 'mb-', 'c-danger', 'flex-1', 'flex-fill', 'row-', 'access-denied', 'btn-link-'];
+const UTIL_PREFIXES = ['ico-', 't-', 'ta-', 'mb-', 'mt-', 'c-', 'bg-', 'fs-', 'fw-', 'r-', 'gap-', 'd-', 'ai-', 'jc-', 'm-0', 'p-', 'b-', 'lh-', 'tone-', 'box-', 'col-', 'empty-pad', 'flex-', 'row-', 'access-denied', 'btn-link-', 'btn-xs', 'shrink-', 'minw-', 'pos-rel', 'ov-hidden', 'ellipsis', 'nowrap', 'wrap', 'pointer', 'italic', 'no-underline', 'w-full'];
 const args = process.argv.slice(2);
 
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');

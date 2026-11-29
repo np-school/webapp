@@ -298,9 +298,9 @@
 
   <!-- View Mode Banner -->
   <div id="viewModeBar" style="display:none;background:var(--yellow-light);border-bottom:1.5px solid var(--amber-mid);padding:9px 20px;margin:-28px -24px 20px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <i data-lucide="eye" style="width:15px;height:15px;color:var(--role-director-color);flex-shrink:0;"></i>
-      <span id="viewModeName" style="font-size:13px;font-weight:700;color:var(--amber-dark);">กำลังดูโปรไฟล์บุคลากร — (โหมดอ่านอย่างเดียว)</span>
+    <div class="d-flex ai-center gap-8">
+      <i class="ico-15 c-director shrink-0" data-lucide="eye"></i>
+      <span class="fs-md fw-700 c-amber-dark" id="viewModeName">กำลังดูโปรไฟล์บุคลากร — (โหมดอ่านอย่างเดียว)</span>
     </div>
     <a href="staff.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--amber-dark);color:white;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;"><i data-lucide="arrow-left" class="u-w13px-h13px"></i> กลับรายชื่อบุคลากร</a>
   </div>
@@ -386,8 +386,8 @@
           </div>
 
           <!-- คอลัมน์ขวา: ประวัติการทำงาน (สูงเต็ม) -->
-          <div style="display:flex;flex-direction:column;">
-            <div class="sar-card" style="flex:1;display:flex;flex-direction:column;">
+          <div class="d-flex flex-col">
+            <div class="flex-1 d-flex flex-col sar-card">
               <div class="sar-card-head">
                 <div class="sar-card-icon" style="background:var(--green-light);"><i data-lucide="briefcase" style="width:17px;height:17px;color:var(--green);"></i></div>
                 <div class="sar-card-title">ประวัติการทำงาน</div>
@@ -428,7 +428,7 @@
           <!-- การพัฒนาตนเอง -->
           <div class="sar-card">
             <div class="sar-card-head">
-              <div class="sar-card-icon" style="background:var(--amber-light);"><i data-lucide="award" style="width:17px;height:17px;color:var(--accent-warn);"></i></div>
+              <div class="bg-amber-light sar-card-icon"><i data-lucide="award" style="width:17px;height:17px;color:var(--accent-warn);"></i></div>
               <div class="sar-card-title">การพัฒนาตนเอง</div>
             </div>
             <div class="sar-card-body" id="sar-dev-body">
@@ -457,11 +457,11 @@
                 <div class="u-bgaccent-tint sar-card-icon"><i data-lucide="folder-check" class="u-w17px-h17px-caccent"></i></div>
                 <div>
                   <div class="u-mb2px sar-card-title">สรุปการส่งงาน Portfolio</div>
-                  <div id="portfolioSemLabel" style="font-size:10px;font-weight:700;color:var(--text3);">กำลังโหลด...</div>
+                  <div class="fs-2xs fw-700 c-text3" id="portfolioSemLabel">กำลังโหลด...</div>
                 </div>
               </div>
               <div class="u-dflex-aicenter-g10px">
-                <div style="font-size:12px;font-weight:700;color:var(--text2);" id="portfolioProgressText">—</div>
+                <div class="fs-sm fw-700 c-text2" id="portfolioProgressText">—</div>
                 <div style="width:100px;background:var(--border);border-radius:6px;height:7px;overflow:hidden;">
                   <div id="portfolioProgressBar" style="height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--blue-bright));width:0%;transition:width .6s;"></div>
                 </div>
@@ -484,7 +484,7 @@
             <button class="btn-primary purple edit-only" onclick="addCareerHistoryItem()"><i data-lucide="plus" class="u-w14px-h14px"></i> เพิ่มโรงเรียน</button>
           </div>
           <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:12px;padding:8px 12px;background:var(--bg);border-radius:8px;display:flex;align-items:center;gap:6px;">
-            <i data-lucide="info" style="width:13px;height:13px;color:var(--text3);flex-shrink:0;"></i>
+            <i class="ico-13 c-text3 shrink-0" data-lucide="info"></i>
             เพิ่มทุกโรงเรียนตามลำดับ — โรงเรียนแรกสุด = แรกบรรจุ · โรงเรียนที่ไม่มีวันสิ้นสุด = ปัจจุบัน
           </div>
           <div id="careerHistoryList"><div class="empty-block">กำลังโหลด...</div></div>
@@ -494,9 +494,9 @@
       <!-- ─── PANEL: ข้อมูลส่วนตัว ─── -->
       <div class="tab-pane" data-panel="personal" id="panel-personal">
         <div class="info-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div class="d-flex ai-center jc-between mb-16">
             <div class="info-card-title"><i data-lucide="user-circle" class="u-w18px-h18px-caccent"></i> ข้อมูลส่วนตัว</div>
-            <div id="personalActions" style="display:flex;gap:8px;">
+            <div class="row-gap-tight" id="personalActions">
               <button class="btn-primary edit-only" onclick="editSection('personal')"><i data-lucide="pencil" class="u-w14px-h14px"></i> แก้ไข</button>
             </div>
           </div>
@@ -505,9 +505,9 @@
             <!-- Synced with staff.html section -->
             <div class="u-daba13e">
               <div class="u-dflex-aicenter-g6px-mb12px">
-                <i data-lucide="refresh-cw" style="width:13px;height:13px;color:var(--violet);flex-shrink:0;"></i>
+                <i class="ico-13 c-violet shrink-0" data-lucide="refresh-cw"></i>
                 <span class="u-4ab3bcc">ข้อมูลบุคลากร</span>
-                <span style="font-size:10px;color:var(--text3);font-weight:600;">· ซิงค์กับระบบจัดการบุคลากร แก้ไขได้ทั้งสองฝั่ง</span>
+                <span class="fs-2xs c-text3 fw-600">· ซิงค์กับระบบจัดการบุคลากร แก้ไขได้ทั้งสองฝั่ง</span>
               </div>
               <div class="info-grid">
                 <div class="u-gc1-1 info-field"><div class="info-label">ชื่อ-นามสกุล</div><div class="u-ctext-mid info-val" id="v_fullname" style="background:var(--border-soft);">—</div></div>
@@ -529,9 +529,9 @@
           </div>
           <!-- Education list -->
           <div style="border-top:1px solid var(--border-soft);margin-top:16px;padding-top:16px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="d-flex ai-center jc-between mb-12">
               <div style="font-size:13px;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:7px;">
-                <i data-lucide="graduation-cap" style="width:16px;height:16px;color:var(--violet);"></i> ประวัติการศึกษา
+                <i class="ico-md c-violet" data-lucide="graduation-cap"></i> ประวัติการศึกษา
               </div>
               <button class="btn-primary purple edit-only" style="padding:7px 13px;font-size:12px;" onclick="addEducationItem()">
                 <i data-lucide="plus" class="u-w13px-h13px"></i> เพิ่ม
@@ -545,7 +545,7 @@
             <!-- Synced with staff.html — editable both sides -->
             <div class="u-daba13e">
               <div class="u-dflex-aicenter-g6px-mb12px">
-                <i data-lucide="refresh-cw" style="width:12px;height:12px;color:var(--violet);flex-shrink:0;"></i>
+                <i class="ico-xs c-violet shrink-0" data-lucide="refresh-cw"></i>
                 <span class="u-4ab3bcc">ข้อมูลบุคลากร — ซิงค์กับระบบจัดการบุคลากร</span>
               </div>
               <div class="info-grid">

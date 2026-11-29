@@ -226,11 +226,11 @@ function renderPage() {
       '<div class="card"><div class="section-divider" style="margin:0 0 6px;border:none;padding:0;font-size:12.5px;">นักเรียน/บุคลากรที่ยืมอยู่</div><canvas id="chartBorrowerType"></canvas></div>' +
     '</div>' +
 
-    '<div class="card" style="margin-bottom:18px;">' +
+    '<div class="mb-18 card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
         '<div class="section-divider" style="margin:0;border:none;padding:0;font-size:13px;"><i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i> สถิติจำนวนนักเรียน/บุคลากร &amp; การยืม iPad</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<div style="display:flex;gap:8px;">' +
+        '<div class="d-flex gap-8 wrap">' +
+          '<div class="row-gap-tight">' +
             '<button class="view-btn active" id="stuStatTypeStudent" onclick="setStudentStatType(\'student\')"><i data-lucide="graduation-cap" style="width:14px;height:14px;"></i> นักเรียน</button>' +
             '<button class="view-btn" id="stuStatTypeStaff" onclick="setStudentStatType(\'staff\')"><i data-lucide="briefcase" style="width:14px;height:14px;"></i> ครูและบุคลากร</button>' +
           '</div>' +
@@ -248,11 +248,11 @@ function renderPage() {
       '</div>' +
 
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;">' +
-        '<div style="background:var(--bg);border-radius:12px;padding:12px 14px;">' +
+        '<div class="bg-page r-lg p-12-14">' +
           '<p style="font-size:11.5px;color:var(--text2);margin:0 0 4px;font-weight:600;" id="stuStatTotalLabel">นักเรียนทั้งหมด</p>' +
           '<p style="font-size:22px;font-weight:800;color:var(--text);margin:0;" id="stuStatTotalCount">0</p>' +
         '</div>' +
-        '<div style="background:var(--amber-light);border-radius:12px;padding:12px 14px;">' +
+        '<div class="bg-amber-light r-lg p-12-14">' +
           '<p style="font-size:11.5px;color:var(--amber);margin:0 0 4px;font-weight:600;">กำลังยืม iPad อยู่</p>' +
           '<p style="font-size:22px;font-weight:800;color:var(--amber);margin:0;" id="stuStatBorrowingCount">0</p>' +
         '</div>' +
@@ -387,11 +387,11 @@ function accBadges(accessories, status) {
 function renderBorrowPanel() {
   return (
     '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">' +
+      '<div class="d-flex jc-between ai-center mb-16 wrap gap-10">' +
         '<div class="section-divider" style="margin:0;border:none;padding:0;"><i data-lucide="list-checks" style="width:16px;height:16px;"></i> รายการที่กำลังถูกยืมอยู่ (<span id="borrowOutCount">' + BORROWS_OUT.length + '</span>)</div>' +
         '<button class="btn-primary" onclick="openBorrowModal()"><i data-lucide="plus" style="width:16px;height:16px;"></i> เพิ่มการยืม</button>' +
       '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
+      '<div class="d-flex gap-8 wrap mb-12">' +
         '<button class="view-btn active" id="borrowFilterTypeAll" onclick="setBorrowFilterType(\'all\')">ทั้งหมด</button>' +
         '<button class="view-btn" id="borrowFilterTypeStudent" onclick="setBorrowFilterType(\'student\')"><i data-lucide="graduation-cap" style="width:14px;height:14px;"></i> นักเรียน</button>' +
         '<button class="view-btn" id="borrowFilterTypeStaff" onclick="setBorrowFilterType(\'staff\')"><i data-lucide="briefcase" style="width:14px;height:14px;"></i> ครูและบุคลากร</button>' +
@@ -462,7 +462,7 @@ function renderBorrowOutTable() {
         '<td style="white-space:nowrap;">' + esc2(b.friendlyName) + '<br><span style="font-size:11px;color:var(--text3);">' + esc2(b.serialNumber) + '</span></td>' +
         '<td>' + accBadges(b.accessories, b.status) + '</td>' +
         '<td>' + fmtDate(b.borrowDate) + (b.recordedBy ? '<br><span style="font-size:10px;color:var(--text3);">โดย ' + esc2(b.recordedBy) + '</span>' : '') + '</td>' +
-        '<td><div style="display:flex;gap:6px;">' +
+        '<td><div class="d-flex gap-6">' +
           '<button class="btn-icon" onclick="openEditBorrowModal(\'' + b.id + '\')" title="แก้ไข"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>' +
           '<button class="btn-icon" onclick="openReturnModal(\'' + b.id + '\')" title="คืนอุปกรณ์"><i data-lucide="corner-down-left" style="width:14px;height:14px;"></i></button>' +
         '</div></td>' +
@@ -627,13 +627,13 @@ function getReturnRowState(radioName) {
 function renderStudentsPanel() {
   return (
     '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">' +
-        '<div id="studentTableFilterWrap" style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<div class="d-flex jc-between ai-center mb-12 wrap gap-10">' +
+        '<div class="d-flex gap-8 wrap" id="studentTableFilterWrap">' +
           '<button class="filter-pill" onclick="filterStudents(\'ม.4\', this)">ม.4</button>' +
           '<button class="filter-pill" onclick="filterStudents(\'ม.5\', this)">ม.5</button>' +
           '<button class="filter-pill" onclick="filterStudents(\'ม.6\', this)">ม.6</button>' +
         '</div>' +
-        '<div style="display:flex;gap:8px;">' +
+        '<div class="row-gap-tight">' +
           '<button class="btn-secondary" onclick="openModal(\'modalImportStudents\')"><i data-lucide="upload" style="width:16px;height:16px;"></i> นำเข้า CSV</button>' +
           '<button class="btn-primary" onclick="openAddStudentModal()"><i data-lucide="user-plus" style="width:16px;height:16px;"></i> เพิ่มนักเรียน</button>' +
         '</div>' +
@@ -796,7 +796,7 @@ function renderStudentsTable() {
         '<td>' + esc2(s.grade) + '</td>' +
         '<td>' + esc2(s.room) + '</td>' +
         '<td style="white-space:nowrap;">' + statusCell + '</td>' +
-        '<td><div style="display:flex;gap:6px;">' +
+        '<td><div class="d-flex gap-6">' +
           '<button class="btn-icon" onclick="openEditStudentModal(\'' + s.id + '\')" title="แก้ไข"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>' +
           '<button class="btn-icon danger" onclick="deleteStudent(\'' + s.id + '\')" title="ลบ"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>' +
         '</div></td>' +
@@ -812,7 +812,7 @@ function renderStudentsTable() {
 function renderStaffPanel() {
   return (
     '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">' +
+      '<div class="d-flex jc-between ai-center mb-12 wrap gap-10">' +
         '<div class="section-divider" style="margin:0;border:none;padding:0;"><i data-lucide="id-card" style="width:16px;height:16px;"></i> รายชื่อบุคลากร (' + STAFF.length + ') — ข้อมูลดึงมาจากหน้าบุคลากรอัตโนมัติ</div>' +
       '</div>' +
       '<div class="ipad-search-row"><input type="text" id="staffSearch" placeholder="ค้นหาชื่อ / ตำแหน่ง / กลุ่มสาระ..." oninput="renderStaffTable()"></div>' +
@@ -862,9 +862,9 @@ function renderStaffTable() {
 function renderDevicesPanel() {
   return (
     '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">' +
+      '<div class="d-flex jc-between ai-center mb-16 wrap gap-10">' +
         '<div class="section-divider" style="margin:0;border:none;padding:0;"><i data-lucide="tablet" style="width:16px;height:16px;"></i> รายการ iPad ทั้งหมด (' + DEVICES.length + ')</div>' +
-        '<div style="display:flex;gap:8px;">' +
+        '<div class="row-gap-tight">' +
           '<button class="btn-secondary" onclick="openModal(\'modalImport\')"><i data-lucide="upload" style="width:16px;height:16px;"></i> นำเข้า CSV</button>' +
           '<button class="btn-primary" onclick="openModal(\'modalDevice\')"><i data-lucide="plus" style="width:16px;height:16px;"></i> เพิ่ม iPad</button>' +
         '</div>' +
@@ -1024,7 +1024,7 @@ function onClaimNewDeviceInput() {
 function renderClaimsPanel() {
   return (
     '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">' +
+      '<div class="d-flex jc-between ai-center mb-16 wrap gap-10">' +
         '<div class="section-divider" style="margin:0;border:none;padding:0;"><i data-lucide="triangle-alert" style="width:16px;height:16px;"></i> รายการส่งเคลม (<span id="claimsCount">0</span>)</div>' +
         '<button class="btn-primary" onclick="openClaimDeviceModal()"><i data-lucide="plus" style="width:16px;height:16px;"></i> เคลมไอแพด</button>' +
       '</div>' +
@@ -1036,8 +1036,8 @@ function renderClaimsPanel() {
       '</tbody></table></div>' +
     '</div>' +
 
-    '<div class="card" style="margin-top:16px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">' +
+    '<div class="mt-16 card">' +
+      '<div class="d-flex jc-between ai-center mb-16 wrap gap-10">' +
         '<div class="section-divider" style="margin:0;border:none;padding:0;"><i data-lucide="cable" style="width:16px;height:16px;"></i> เคลมอุปกรณ์เสริม (<span id="accClaimsCount">0</span>)</div>' +
         '<button class="btn-primary" onclick="openAccessoryClaimModal()"><i data-lucide="plus" style="width:16px;height:16px;"></i> เพิ่มเคลมอุปกรณ์เสริม</button>' +
       '</div>' +
@@ -1169,7 +1169,7 @@ function _normalizeGrade(v) {
 function renderHistoryPanel() {
   return (
     '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">' +
+      '<div class="d-flex jc-between ai-center mb-16 wrap gap-10">' +
         '<input type="text" id="historySearch" placeholder="ค้นหาในหน้านี้ (เลขประจำตัว / ชื่อนักเรียน / Serial Number)" style="max-width:340px;" oninput="renderHistoryTable()">' +
         '<button class="btn-secondary" id="exportHistoryBtn" onclick="exportHistoryCsv()"><i data-lucide="download" style="width:16px;height:16px;"></i> ส่งออกเป็น CSV (ทั้งหมด)</button>' +
       '</div>' +

@@ -403,7 +403,7 @@ function renderDonut(){
   const labels=Object.keys(shopMap);const data=Object.values(shopMap);const bg=labels.map((_,i)=>colors[i%colors.length]);
   if(donutChart) donutChart.destroy();
   donutChart=new Chart(document.getElementById('donutChart'),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:bg,borderWidth:2,borderColor:'white'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}});
-  document.getElementById('donutLegend').innerHTML=labels.map((l,i)=>`<div class="legend-item"><div class="legend-dot" style="background:${bg[i]}"></div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l}</div><div style="font-size:10px;color:var(--text2)">฿${fmt(data[i])}</div></div></div>`).join('');
+  document.getElementById('donutLegend').innerHTML=labels.map((l,i)=>`<div class="legend-item"><div class="legend-dot" style="background:${bg[i]}"></div><div class="flex-fill"><div class="fw-700 fs-xs nowrap ov-hidden ellipsis">${l}</div><div class="fs-2xs c-text2">฿${fmt(data[i])}</div></div></div>`).join('');
 }
 
 function setRecPeriod(p, el) {
@@ -454,10 +454,10 @@ function renderDashboardRecurring() {
     if (!entries.length) return '<div style="color:var(--text2);font-size:12px;padding:10px 0">ไม่มีรายการในช่วงนี้</div>';
     return entries.map(([name, amount]) => `
       <div class="rec-item" style="border-left:none;margin-bottom:6px">
-        <div style="flex:1;min-width:0">
-          <div class="rec-name" style="font-size:12px">${name}</div>
+        <div class="flex-fill">
+          <div class="fs-sm rec-name">${name}</div>
         </div>
-        <div style="font-size:13px;font-weight:800;color:var(--text)">฿${fmt(amount)}</div>
+        <div class="fs-md fw-800 c-text">฿${fmt(amount)}</div>
       </div>`).join('');
   };
 
@@ -482,11 +482,11 @@ function manageRecCard(r){
   const kindIco={in:'💰',out:'💸',school:'🏦',fc:'🍽️'};
   const amtLabel=r.shopCount?'คำนวณจากจำนวนร้าน':ks.map(k=>FC_KINDS[k].label+' '+(d[k]>0?'฿'+fmt(d[k])+'/ครั้ง':'ไม่แน่นอน')+(req[k]?' <span class="req-star" title="บังคับกรอกตอนบันทึกรายวัน">*บังคับ</span>':'')).join(' · ');
   return `<div class="manage-rec-card ${r.type}-type">
-    <div style="font-size:22px;flex-shrink:0">${kindIco[ks[0]]||'💰'}</div>
-    <div style="flex:1;min-width:0">
+    <div class="fs-xl shrink-0">${kindIco[ks[0]]||'💰'}</div>
+    <div class="flex-fill">
       <div style="font-weight:800;font-size:13px;margin-bottom:3px">${r.name}</div>
-      <div style="margin-bottom:4px">${tagBadges(ks)}</div>
-      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">${amtLabel}${r.desc?' · '+r.desc:''}</div>
+      <div class="mb-4">${tagBadges(ks)}</div>
+      <div class="fs-xs c-text2 mb-6">${amtLabel}${r.desc?' · '+r.desc:''}</div>
       <div class="rec-actions">
         <button class="btn btn-ghost btn-xs" onclick="editRec(${r.id})">✏️ แก้ไข</button>
         <button class="btn btn-ghost btn-xs" style="color:var(--red)" onclick="deleteRec(${r.id})">🗑 ลบ</button>
@@ -500,7 +500,7 @@ function renderDailyEntry(){
 
   document.getElementById('entryRecAll').innerHTML=recurringItems.length
     ? recurringItems.map(r=>entryRow(r)).join('')
-    : '<div style="color:var(--text2);font-size:12px">ไม่มีรายการ</div>';
+    : '<div class="t-caption">ไม่มีรายการ</div>';
 
   renderExtraEntryRows('income');
   renderExtraEntryRows('expense');
@@ -538,7 +538,7 @@ function entryRow(r){
 function renderExtraEntryRows(type){
   const wrap=document.getElementById(type==='income'?'entryExtraIncome':'entryExtraExpense');
   wrap.innerHTML=extraEntryRows[type].length ? extraEntryRows[type].map(r=>`
-    <div style="display:flex;align-items:center;gap:var(--gap-tight)">
+    <div class="row-center-tight">
       <input type="text" placeholder="ชื่อรายการ..." style="flex:1" id="entryExtraName-${r.id}" value="${r.name}">
       <input type="number" min="0" placeholder="0" style="width:120px;text-align:right" id="entryExtraAmt-${r.id}" value="${r.amount}" oninput="updateEntrySumBar()">
       <span style="font-size:14px;font-weight:800;color:var(--text2)">฿</span>
@@ -549,7 +549,7 @@ function renderExtraEntryRows(type){
 function renderModalEntryRows(){
   document.getElementById('modalEntryRecAll').innerHTML=recurringItems.length
     ? recurringItems.map(r=>modalEntryRow(r)).join('')
-    : '<div style="color:var(--text2);font-size:12px">ไม่มีรายการ</div>';
+    : '<div class="t-caption">ไม่มีรายการ</div>';
   renderModalExtraRows('income');
   renderModalExtraRows('expense');
   updateModalSumBar();
@@ -577,7 +577,7 @@ function modalEntryRow(r){
 function renderModalExtraRows(type){
   const wrap=document.getElementById(type==='income'?'modalExtraIncome':'modalExtraExpense');
   wrap.innerHTML=modalExtraRows[type].map(r=>`
-    <div style="display:flex;align-items:center;gap:var(--gap-tight)">
+    <div class="row-center-tight">
       <input type="text" placeholder="ชื่อรายการ..." style="flex:1" id="mExtraName-${r.id}" value="${r.name}">
       <input type="number" min="0" placeholder="0" style="width:110px;text-align:right" id="mExtraAmt-${r.id}" value="${r.amount}" oninput="updateModalSumBar()">
       <span style="font-size:13px;font-weight:800;color:var(--text2)">฿</span>
@@ -710,9 +710,9 @@ function renderDaily(){
   const totalFc=rows.reduce((s,r)=>s+(r.fcDeduct||0),0);
   const net=totalIn-totalOut-totalSchool-totalFc;
   document.getElementById('sumBar').innerHTML=`
-    <div class="sum-item"><div class="sum-label">รายรับ</div><div class="sum-val" style="color:var(--green)">฿${fmt(totalIn)}</div></div>
+    <div class="sum-item"><div class="sum-label">รายรับ</div><div class="c-green sum-val">฿${fmt(totalIn)}</div></div>
     <div class="divider"></div>
-    <div class="sum-item"><div class="sum-label">รายจ่าย</div><div class="sum-val" style="color:var(--red)">฿${fmt(totalOut)}</div></div>
+    <div class="sum-item"><div class="sum-label">รายจ่าย</div><div class="c-red sum-val">฿${fmt(totalOut)}</div></div>
     <div class="divider"></div>
     <div class="sum-item"><div class="sum-label">หักเข้าบัญชีร้านน้ำโรงเรียน</div><div class="sum-val" style="color:var(--amber)">฿${fmt(totalSchool)}</div></div>
     <div class="divider"></div>
@@ -839,7 +839,7 @@ function renderReportMonth(){
   const slabels=Object.keys(shopMap);const sdata=Object.values(shopMap);const bg=slabels.map((_,i)=>colors[i%colors.length]);
   if(rptMonthDonut) rptMonthDonut.destroy();
   rptMonthDonut=new Chart(document.getElementById('rptMonthDonut'),{type:'doughnut',data:{labels:slabels,datasets:[{data:sdata,backgroundColor:bg,borderWidth:2,borderColor:'white'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}});
-  document.getElementById('rptMonthLegend').innerHTML=slabels.map((l,i)=>`<div class="legend-item"><div class="legend-dot" style="background:${bg[i]}"></div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l}</div><div style="font-size:10px;color:var(--text2)">฿${fmt(sdata[i])}</div></div></div>`).join('');
+  document.getElementById('rptMonthLegend').innerHTML=slabels.map((l,i)=>`<div class="legend-item"><div class="legend-dot" style="background:${bg[i]}"></div><div class="flex-fill"><div class="fw-700 fs-xs nowrap ov-hidden ellipsis">${l}</div><div class="fs-2xs c-text2">฿${fmt(sdata[i])}</div></div></div>`).join('');
 }
 
 /* รวมยอดของเดือนที่เลือก แยกตามชื่อรายการ (ทุกรายการที่เกิดขึ้นจริงในเดือนนั้น ไม่ว่าจะเป็นรายการประจำหรือรายการอื่นๆ)
@@ -1239,9 +1239,9 @@ function updateEntrySumBar(){
   extraEntryRows.expense.forEach(r=>{totalOut+=parseFloat(document.getElementById('entryExtraAmt-'+r.id)?.value)||0;});
   const net=totalIn-totalOut-totalSchool-totalFc;
   document.getElementById('entrySumBar').innerHTML=`
-    <div class="sum-item"><div class="sum-label">รายรับ</div><div class="sum-val" style="color:var(--green)">฿${fmt(totalIn)}</div></div>
+    <div class="sum-item"><div class="sum-label">รายรับ</div><div class="c-green sum-val">฿${fmt(totalIn)}</div></div>
     <div class="divider"></div>
-    <div class="sum-item"><div class="sum-label">รายจ่าย</div><div class="sum-val" style="color:var(--red)">฿${fmt(totalOut)}</div></div>
+    <div class="sum-item"><div class="sum-label">รายจ่าย</div><div class="c-red sum-val">฿${fmt(totalOut)}</div></div>
     <div class="divider"></div>
     <div class="sum-item"><div class="sum-label">หักเข้าบัญชีร้านน้ำโรงเรียน</div><div class="sum-val" style="color:var(--amber)">฿${fmt(totalSchool)}</div></div>
     <div class="divider"></div>
@@ -1383,9 +1383,9 @@ function updateModalSumBar(){
   modalExtraRows.expense.forEach(r=>{totalOut+=parseFloat(document.getElementById('mExtraAmt-'+r.id)?.value)||0;});
   const net=totalIn-totalOut-totalSchool-totalFc;
   document.getElementById('modalSumBar').innerHTML=`
-    <div class="sum-item"><div class="sum-label">รายรับ</div><div class="sum-val" style="color:var(--green)">฿${fmt(totalIn)}</div></div>
+    <div class="sum-item"><div class="sum-label">รายรับ</div><div class="c-green sum-val">฿${fmt(totalIn)}</div></div>
     <div class="divider"></div>
-    <div class="sum-item"><div class="sum-label">รายจ่าย</div><div class="sum-val" style="color:var(--red)">฿${fmt(totalOut)}</div></div>
+    <div class="sum-item"><div class="sum-label">รายจ่าย</div><div class="c-red sum-val">฿${fmt(totalOut)}</div></div>
     <div class="divider"></div>
     <div class="sum-item"><div class="sum-label">หักเข้าบัญชีร้านน้ำโรงเรียน</div><div class="sum-val" style="color:var(--amber)">฿${fmt(totalSchool)}</div></div>
     <div class="divider"></div>

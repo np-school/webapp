@@ -271,8 +271,8 @@
             '<div class="ann-pub-card type-' + esc2(type) + '">' +
               '<i data-lucide="' + (ANN_ICON[type]||'info') + '" ' +
                 'style="width:18px;height:18px;flex-shrink:0;margin-top:3px;color:' + (ANN_CLR[type]||'var(--accent-mid)') + ';"></i>' +
-              '<div style="flex:1;min-width:0;">' +
-                '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
+              '<div class="flex-fill">' +
+                '<div class="d-flex ai-center wrap gap-6 mb-6">' +
                   '<span class="ann-pub-badge ' + esc2(type) + '">' + (ANN_LABEL[type]||'ข้อมูล') + '</span>' +
                   (d.department ? '<span class="ann-pub-dept"><i data-lucide="building-2" style="width:10px;height:10px;"></i>' + esc2(d.department) + '</span>' : '') +
                   (dateStr ? '<span class="ann-pub-date">' + dateStr + '</span>' : '') +
@@ -341,7 +341,7 @@
                 'display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
                 '<i data-lucide="' + (ANN_ICON[type]||'info') + '" style="width:18px;height:18px;color:' + (ANN_CLR[type]||'var(--blue-bright)') + ';"></i>' +
               '</div>' +
-              '<div style="flex:1;min-width:0;">' +
+              '<div class="flex-fill">' +
                 '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">' +
                   '<span style="font-size:10px;font-weight:800;padding:2px 9px;border-radius:20px;' +
                     'background:' + (ANN_BADGE_BG[type]||'var(--role-general-bg)') + ';color:' + (ANN_TEXT[type]||'var(--blue-dark)') + ';">' +
@@ -350,7 +350,7 @@
                   (dateStr ? '<span style="font-size:10px;color:var(--text3);font-weight:600;margin-left:auto;white-space:nowrap;">' + dateStr + '</span>' : '') +
                 '</div>' +
                 '<div style="font-size:13px;font-weight:800;color:var(--text-dark);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc2(d.title||'') + '</div>' +
-                (d.body ? '<div style="font-size:12px;color:var(--text2);line-height:1.6;margin-top:4px;">' + esc2(d.body) + '</div>' : '') +
+                (d.body ? '<div class="fs-sm c-text2 lh-body mt-4">' + esc2(d.body) + '</div>' : '') +
                 (d.imageUrl ? '<img src="' + esc2(d.imageUrl) + '" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:10px;border:1px solid var(--border);" alt="ภาพประกาศ" loading="lazy">' : '') +
               '</div>' +
             '</div>';
@@ -433,9 +433,9 @@
           '<span style="font-size:9px;font-weight:800;color:rgba(255,255,255,.8);line-height:1;">'+(b.date?new Date(b.date+'T00:00:00').toLocaleDateString('th-TH',{month:'short'}):'')+'</span>'+
           '<span style="font-size:14px;font-weight:900;color:white;line-height:1;">'+(b.date?new Date(b.date+'T00:00:00').getDate():'')+'</span>'+
         '</div>'+
-        '<div style="flex:1;min-width:0;">'+
+        '<div class="flex-fill">'+
           '<div style="font-size:13px;font-weight:800;color:'+p.text+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+b.room+'</div>'+
-          '<div style="font-size:11px;color:var(--text2);">'+(b.startTime||'?')+' – '+(b.endTime||'?')+' &nbsp;·&nbsp; '+(b.purpose||'-')+'</div>'+
+          '<div class="t-meta-plain">'+(b.startTime||'?')+' – '+(b.endTime||'?')+' &nbsp;·&nbsp; '+(b.purpose||'-')+'</div>'+
         '</div>'+
         '<span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;flex-shrink:0;background:'+statusBg+';">'+statusTxt+'</span>'+
       '</div>';
@@ -462,9 +462,9 @@
         '<div style="width:42px;height:42px;background:var(--orange-light);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">'+
           '<i data-lucide="wrench" style="width:18px;height:18px;color:var(--orange);"></i>'+
         '</div>'+
-        '<div style="flex:1;min-width:0;">'+
-          '<div style="font-size:13px;font-weight:800;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+esc2(r.title||'-')+'</div>'+
-          '<div style="font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+esc2(r.location||'-')+(dateStr?' &nbsp;·&nbsp; '+dateStr:'')+'</div>'+
+        '<div class="flex-fill">'+
+          '<div class="fs-md fw-800 c-text-dark nowrap ov-hidden ellipsis">'+esc2(r.title||'-')+'</div>'+
+          '<div class="fs-xs c-text2 nowrap ov-hidden ellipsis">'+esc2(r.location||'-')+(dateStr?' &nbsp;·&nbsp; '+dateStr:'')+'</div>'+
         '</div>'+
         '<span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;flex-shrink:0;white-space:nowrap;background:'+st.bg+';color:'+st.color+';">'+st.label+'</span>'+
       '</div>';
@@ -519,7 +519,7 @@
       if(!b.date||b.date.indexOf(prefix)!==0)return;
       if(!counts[b.room])counts[b.room]=0;counts[b.room]++;
     });
-    if(!pubRooms.length){wrap.innerHTML='<div style="font-size:11px;color:var(--text3);text-align:center;padding:10px;">ยังไม่มีข้อมูล</div>';return;}
+    if(!pubRooms.length){wrap.innerHTML='<div class="fs-xs c-text3 ta-center p-10">ยังไม่มีข้อมูล</div>';return;}
     var max=0;pubRooms.forEach(function(r){if((counts[r.name]||0)>max)max=(counts[r.name]||0);});
     if(max===0){wrap.innerHTML='<div style="font-size:11px;color:var(--text3);text-align:center;padding:6px;">ไม่มีการจองในเดือนนี้</div>';return;}
     wrap.innerHTML=pubRooms.map(function(r){
@@ -676,9 +676,9 @@
           '<div style="width:32px;height:32px;border-radius:9px;background:' + dt.bg + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
             '<i data-lucide="' + dt.icon + '" style="width:15px;height:15px;color:' + dt.color + ';"></i>' +
           '</div>' +
-          '<div style="flex:1;min-width:0;">' +
+          '<div class="flex-fill">' +
             '<div style="font-size:11px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + dt.label + '</div>' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">' +
+            '<div class="d-flex ai-center jc-between gap-4">' +
               '<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:' + bg + ';color:' + color + ';white-space:nowrap;">' +
                 '<span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:' + dot + ';margin-right:3px;vertical-align:middle;"></span>' +
                 label +
@@ -797,8 +797,8 @@
       var purposeBg=isDone?'#94a3b822':p.accent+'18';
       var badgeBg=isDone?'var(--text3)':p.accent;
       return '<div style="padding:14px 16px;background:'+cardBg+';border-radius:14px;margin-bottom:10px;border:1.5px solid '+cardBorder+';">'+
-        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">'+
-          '<div style="flex:1;min-width:0;">'+
+        '<div class="d-flex ai-start jc-between gap-8">'+
+          '<div class="flex-fill">'+
             '<div style="font-weight:800;font-size:14px;color:'+cardText+';margin-bottom:5px;">'+b.room+'</div>'+
             '<div style="font-size:11px;color:'+cardText+'99;margin-bottom:4px;">⏰ '+(b.startTime||'?')+' – '+(b.endTime||'?')+' &nbsp;·&nbsp; 👤 '+(b.fullName||b.userName||'-')+'</div>'+
             '<div style="font-size:11px;color:'+cardText+';background:'+purposeBg+';padding:4px 9px;border-radius:6px;margin-top:6px;">📌 '+(b.purpose||'-')+'</div>'+

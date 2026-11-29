@@ -588,7 +588,7 @@ function buildSemTabs(data){
       '<div style="text-align:center;padding:56px 20px;background:white;border-radius:18px;border:1.5px solid var(--border);">' +
       '<div style="font-size:38px;margin-bottom:14px;">📂</div>' +
       '<div style="font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">ยังไม่มีข้อมูลการส่งงาน</div>' +
-      '<div style="font-size:13px;color:var(--text3);">ข้อมูลจะแสดงเมื่อมีการส่งงานในระบบ</div></div>';
+      '<div class="fs-md c-text3">ข้อมูลจะแสดงเมื่อมีการส่งงานในระบบ</div></div>';
     return;
   }
   /* data is sorted newest first — index 0 = current */
@@ -909,9 +909,9 @@ function renderSarMedia(){
     mediaItems.map(function(item){
       return '<div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:flex-start;gap:9px;">' +
         '<div class="sar-media-icon"><i data-lucide="'+(item.icon||'layout-grid')+'" style="width:15px;height:15px;color:var(--cyan);"></i></div>' +
-        '<div style="min-width:0;"><div class="sar-media-name">'+esc2(item.name||'')+'</div>' +
+        '<div class="minw-0"><div class="sar-media-name">'+esc2(item.name||'')+'</div>' +
           (item.subject?'<div class="sar-media-sub">'+esc2(item.subject)+'</div>':'') +
-          (item.url?'<a href="'+esc2(item.url)+'" target="_blank" style="font-size:10px;color:var(--accent);font-weight:700;">เปิดลิงก์</a>':'') +
+          (item.url?'<a class="fs-2xs c-accent fw-700" href="'+esc2(item.url)+'" target="_blank">เปิดลิงก์</a>':'') +
         '</div></div>';
     }).join('') + '</div>';
   lucide.createIcons();
@@ -922,7 +922,7 @@ function renderEducation(){
   if(!el) return;
   if(!educationItems.length){
     el.innerHTML = '<div class="empty-block" style="padding:24px 16px;">' +
-      '<div style="font-size:28px;margin-bottom:8px;">🎓</div>' +
+      '<div class="fs-2xl mb-8">🎓</div>' +
       '<div class="u-fs13px-fw700-ctext-dark-mb3px">ยังไม่มีข้อมูลการศึกษา</div>' +
       '<div class="u-fs12px-ctext3">กด "+ เพิ่ม" เพื่อบันทึกประวัติการศึกษา</div>' +
     '</div>';
@@ -930,21 +930,21 @@ function renderEducation(){
   }
   var levelOrder = {'ต่ำกว่าปริญญาตรี':0,'ปริญญาตรี':1,'ปริญญาโท':2,'ปริญญาเอก':3};
   var sorted = educationItems.slice().sort(function(a,b){ return (levelOrder[a.level]||0)-(levelOrder[b.level]||0); });
-  el.innerHTML = '<div style="display:grid;gap:10px;">' +
+  el.innerHTML = '<div class="d-grid gap-10">' +
     sorted.map(function(item){
       var col = EDU_COLORS[item.level] || '#64748b';
       var bg  = EDU_BG[item.level]    || 'var(--bg)';
       return '<div style="background:'+bg+';border:1.5px solid '+col+'22;border-left:4px solid '+col+';border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;">' +
         '<div class="u-fx1-minw0">' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+          '<div class="d-flex ai-center gap-8 wrap mb-6">' +
             '<span style="font-size:10px;font-weight:800;color:'+col+';background:white;border:1px solid '+col+'44;padding:2px 9px;border-radius:20px;">'+esc2(item.level||'')+'</span>' +
             (item.degree ? '<span class="u-fs12px-fw700-ctext-dark">'+esc2(item.degree)+'</span>' : '') +
           '</div>' +
           (item.institution ? '<div class="u-fs13px-fw700-ctext-dark-mb3px">'+esc2(item.institution)+'</div>' : '') +
-          (item.major ? '<div style="font-size:11px;font-weight:600;color:var(--text2);">วิชาเอก: '+esc2(item.major)+'</div>' : '') +
+          (item.major ? '<div class="fs-xs fw-600 c-text2">วิชาเอก: '+esc2(item.major)+'</div>' : '') +
           (item.grad_year ? '<div style="font-size:11px;font-weight:600;color:var(--text3);margin-top:3px;">ปีที่สำเร็จการศึกษา: '+esc2(item.grad_year)+'</div>' : '') +
         '</div>' +
-        '<div style="display:flex;gap:5px;flex-shrink:0;">' +
+        '<div class="d-flex gap-5 shrink-0">' +
           '<button class="u-bgaccent-tint del-btn" onclick="editEducationItem(\''+item._id+'\')" title="แก้ไข">' +
             '<i data-lucide="pencil" class="u-w13px-h13px-caccent"></i></button>' +
           '<button class="del-btn" onclick="deleteEducationItem(\''+item._id+'\')" title="ลบ">' +
@@ -1141,7 +1141,7 @@ function renderCareerHistory(){
   if(!careerHistoryItems.length){
     el.innerHTML = '<div class="empty-block" style="padding:32px 20px;">' +
       '<div style="font-size:32px;margin-bottom:10px;">🏫</div>' +
-      '<div style="font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:4px;">ยังไม่มีข้อมูลโรงเรียน</div>' +
+      '<div class="fs-base fw-700 c-text-dark mb-4">ยังไม่มีข้อมูลโรงเรียน</div>' +
       '<div class="u-fs12px-ctext3">กด "+ เพิ่มโรงเรียน" เพื่อบันทึกทุกโรงเรียนตั้งแต่แรกบรรจุจนถึงปัจจุบัน</div>' +
     '</div>';
     return;
@@ -1191,7 +1191,7 @@ function renderCareerHistory(){
             (item.academic_rank?'<span class="u-bgamber-light-crole-director-color ct-chip">'+esc2(item.academic_rank)+'</span>':'') +
           '</div>' +
           (durStr?'<div class="u-mt8px ct-service-bar"></div><div class="ct-service-lbl">ระยะเวลา '+durStr+'</div>':'') +
-          '<div style="display:flex;justify-content:flex-end;margin-top:10px;gap:6px;">' +
+          '<div class="d-flex jc-end mt-10 gap-6">' +
             '<button class="u-bgaccent-tint del-btn" onclick="editCareerHistoryItem(\''+item._id+'\')" title="แก้ไข">' +
               '<i data-lucide="pencil" class="u-w13px-h13px-caccent"></i></button>' +
             '<button class="del-btn" onclick="deleteCareerHistoryItem(\''+item._id+'\')" title="ลบ">' +
@@ -1329,7 +1329,7 @@ function renderPortfolioSummary(subs, portYear, portSem) {
     /* course chips */
     var chipsHtml = '';
     if (hasAny) {
-      chipsHtml = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">';
+      chipsHtml = '<div class="d-flex wrap gap-4 mt-6">';
       courses.forEach(function(subKey) {
         var sub    = subs[subKey];
         var status = sub.status || 'submitted';
@@ -1364,7 +1364,7 @@ function renderPortfolioSummary(subs, portYear, portSem) {
           '<i data-lucide="' + dt.icon + '" style="width:16px;height:16px;color:' + dt.color + ';"></i>' +
         '</div>' +
         '<div class="port-doc-info">' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<div class="d-flex ai-center gap-8 wrap">' +
             '<span class="port-doc-title">' + esc2(dt.label) + '</span>' +
             overallBadge +
           '</div>' +

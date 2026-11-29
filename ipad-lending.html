@@ -136,12 +136,12 @@
       </div>
       <div id="newStudentHint" style="display:none;margin-top:8px;padding:10px 12px;background:var(--accent-tint);border-radius:10px;font-size:12.5px;color:var(--accent-dark);">
         ไม่พบข้อมูลนี้ในระบบ — กรอกข้อมูลเพื่อเพิ่มนักเรียนใหม่
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <div class="d-flex gap-8 mt-8 wrap">
           <input type="text" id="newStudentId" placeholder="เลขประจำตัว" style="width:auto;flex:1;min-width:100px;">
           <input type="text" id="newStudentFirstName" placeholder="ชื่อ" style="width:auto;flex:1;min-width:100px;">
           <input type="text" id="newStudentLastName" placeholder="นามสกุล" style="width:auto;flex:1;min-width:100px;">
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <div class="d-flex gap-8 mt-8 wrap">
           <select id="newStudentGrade" style="width:auto;flex:1;min-width:90px;">
             <option value="ม.4">ม.4</option><option value="ม.5">ม.5</option><option value="ม.6">ม.6</option>
           </select>
@@ -168,7 +168,7 @@
         <label><input type="checkbox" id="accPen"><i data-lucide="pen-line"></i> ปากกา</label>
         <label><input type="checkbox" id="accCase"><i data-lucide="briefcase"></i> เคส</label>
       </div>
-      <input type="text" id="accOther" placeholder="อื่นๆ (ระบุ ถ้ามี)" style="margin-top:10px;">
+      <input class="mt-10" type="text" id="accOther" placeholder="อื่นๆ (ระบุ ถ้ามี)">
     </div>
 
     <div class="form-group">
@@ -227,7 +227,7 @@
       <input type="text" id="stuId" placeholder="เช่น 12345">
       <p id="stuIdLockHint" style="display:none;font-size:11.5px;color:var(--text3);margin-top:6px;">แก้ไขเลขประจำตัวไม่ได้ (ใช้เป็นรหัสอ้างอิงในระบบ)</p>
     </div>
-    <div style="display:flex;gap:10px;">
+    <div class="d-flex gap-10">
       <div class="form-group flex-1">
         <label class="form-label">ชื่อ</label>
         <input type="text" id="stuFirstName" placeholder="เช่น สมชาย">
@@ -237,7 +237,7 @@
         <input type="text" id="stuLastName" placeholder="เช่น ใจดี">
       </div>
     </div>
-    <div style="display:flex;gap:10px;">
+    <div class="d-flex gap-10">
       <div class="form-group flex-1">
         <label class="form-label">ชั้น</label>
         <select id="stuGrade"><option value="ม.4">ม.4</option><option value="ม.5">ม.5</option><option value="ม.6">ม.6</option></select>
@@ -405,7 +405,7 @@
       <input type="file" id="csvFileInput" accept=".csv" onchange="handleCsvFile(event)">
     </div>
     <div id="importPreview" style="font-size:13px;color:var(--text2);"></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+    <div class="d-flex gap-10 jc-end mt-16">
       <button class="btn-secondary" onclick="closeModal('modalImport')">ยกเลิก</button>
       <button class="btn-primary" id="importConfirmBtn" onclick="confirmImport()" disabled>นำเข้าข้อมูล</button>
     </div>
@@ -428,8 +428,8 @@
     <div class="form-group">
       <input type="file" id="csvStudentFileInput" accept=".csv" onchange="handleStudentCsvFile(event)">
     </div>
-    <div id="importStudentPreview" style="font-size:13px;color:var(--text2);"></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+    <div class="fs-md c-text2" id="importStudentPreview"></div>
+    <div class="d-flex gap-10 jc-end mt-16">
       <button class="btn-secondary" onclick="closeModal('modalImportStudents')">ยกเลิก</button>
       <button class="btn-primary" id="importStudentConfirmBtn" onclick="confirmStudentImport()" disabled>นำเข้าข้อมูล</button>
     </div>

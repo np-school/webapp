@@ -177,14 +177,14 @@ function renderPage() {
 
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--gap-card);margin-bottom:var(--gap-section);" id="repStatGrid"></div>' +
 
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;" id="repFilterBar">' +
+    '<div class="d-flex gap-8 wrap mb-10" id="repFilterBar">' +
       '<button class="filter-pill active" data-f="all" onclick="setFilter(\'all\')">ทั้งหมด</button>' +
       '<button class="filter-pill" data-f="open" onclick="setFilter(\'open\')">กำลังดำเนินการ</button>' +
       '<button class="filter-pill" data-f="done" onclick="setFilter(\'done\')">รอตรวจสอบ</button>' +
       '<button class="filter-pill" data-f="closed" onclick="setFilter(\'closed\')">ปิดงานแล้ว</button>' +
     '</div>' +
 
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="repCatFilterBar"></div>' +
+    '<div class="d-flex gap-8 wrap mb-16" id="repCatFilterBar"></div>' +
 
     '<div id="repairListWrap">' +
       '<div class="empty-state"><i data-lucide="loader" style="width:26px;height:26px;"></i><p style="margin-top:8px;">กำลังโหลด...</p></div>' +
@@ -206,7 +206,7 @@ function renderStats() {
         '</div>' +
         '<div>' +
           '<div style="font-size:20px;font-weight:800;color:var(--text);">' + val + '</div>' +
-          '<div style="font-size:11px;color:var(--text2);font-weight:600;">' + label + '</div>' +
+          '<div class="fs-xs c-text2 fw-600">' + label + '</div>' +
         '</div>' +
       '</div>'
     );
@@ -277,9 +277,9 @@ function renderRepairCard(r) {
 
   return (
     '<div class="card rp-card" style="background:' + col.bg + ';border-color:' + col.border + ';border-left:4px solid ' + col.text + ';" onclick="openDetail(\'' + r.id + '\')">' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">' +
-        '<div style="min-width:0;flex:1;">' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+      '<div class="d-flex jc-between ai-start gap-10 wrap">' +
+        '<div class="flex-fill">' +
+          '<div class="d-flex ai-center gap-8 wrap mb-6">' +
             (r.priority === 'urgent' ? '<span class="rp-urgent"><i data-lucide="alert-triangle" style="width:11px;height:11px;"></i> เร่งด่วน</span>' : '') +
             '<span class="rp-cat-chip" style="background:rgba(255,255,255,.6);color:' + col.text + ';"><i data-lucide="' + cat.icon + '" style="width:11px;height:11px;"></i> ' + cat.label + '</span>' +
           '</div>' +
@@ -291,7 +291,7 @@ function renderRepairCard(r) {
         '<span class="rp-status c-' + meta.color + '">' + meta.label + '</span>' +
       '</div>' +
       '<div class="rp-mini-wf">' + stepDots + '</div>' +
-      '<div style="font-size:11px;color:var(--text3);margin-top:8px;">แจ้งเมื่อ ' + fmtDate(r.createdAt) + '</div>' +
+      '<div class="fs-xs c-text3 mt-8">แจ้งเมื่อ ' + fmtDate(r.createdAt) + '</div>' +
     '</div>'
   );
 }
@@ -407,7 +407,7 @@ function renderDetailBody(r) {
 
   var photosHtml = '';
   if (r.photos && r.photos.length) {
-    photosHtml = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">' +
+    photosHtml = '<div class="d-flex gap-8 wrap mt-6">' +
       r.photos.map(function(p, i) {
         return '<a href="' + p.url + '" target="_blank" rel="noopener" class="rp-photo-thumb"><img src="' + p.url + '" alt="รูปแนบแจ้งซ่อม ' + (i + 1) + '"></a>';
       }).join('') + '</div>';
@@ -415,13 +415,13 @@ function renderDetailBody(r) {
 
   var logsHtml = '';
   if (r.logs && r.logs.length) {
-    logsHtml = '<div style="margin-top:8px;">' + r.logs.slice().reverse().map(function(l) {
+    logsHtml = '<div class="mt-8">' + r.logs.slice().reverse().map(function(l) {
       return (
         '<div class="rp-log-item">' +
           '<div class="rp-log-dot"></div>' +
           '<div>' +
             '<div style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc2(l.note || '') + '</div>' +
-            '<div style="font-size:11px;color:var(--text3);">' + esc2(l.byName || '') + ' · ' + fmtDate(l.at) + '</div>' +
+            '<div class="fs-xs c-text3">' + esc2(l.byName || '') + ' · ' + fmtDate(l.at) + '</div>' +
           '</div>' +
         '</div>'
       );
@@ -435,7 +435,7 @@ function renderDetailBody(r) {
       '<p style="font-size:12.5px;color:var(--text2);margin-bottom:12px;">ช่างแจ้งว่าดำเนินการซ่อมเสร็จแล้ว กรุณาตรวจสอบและยืนยันผล</p>' +
       (r.repairNote ? '<div class="card" style="background:var(--bg-alt);padding:12px;margin-bottom:12px;"><b style="font-size:12px;">บันทึกจากช่าง:</b><p style="font-size:12.5px;color:var(--text2);margin-top:4px;">' + esc2(r.repairNote) + '</p></div>' : '') +
       '<textarea id="reviewNoteInput" rows="2" placeholder="หมายเหตุ (ถ้ามี)"></textarea>' +
-      '<div style="display:flex;gap:10px;margin-top:10px;">' +
+      '<div class="d-flex gap-10 mt-10">' +
         '<button class="btn-reject" style="flex:1;justify-content:center;" onclick="submitReview(\'' + r.id + '\',\'fail\')"><i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> ยังไม่เรียบร้อย</button>' +
         '<button class="btn-approve" style="flex:1;justify-content:center;" onclick="submitReview(\'' + r.id + '\',\'pass\')"><i data-lucide="check" style="width:14px;height:14px;"></i> เรียบร้อยแล้ว ปิดงาน</button>' +
       '</div>';
@@ -444,9 +444,9 @@ function renderDetailBody(r) {
   var editDeleteActions = '';
   if (r.status === 'reported') {
     editDeleteActions =
-      '<div class="section-divider" style="margin-top:18px;"><i data-lucide="settings-2" style="width:14px;height:14px;"></i> จัดการคำขอ</div>' +
+      '<div class="mt-18 section-divider"><i data-lucide="settings-2" style="width:14px;height:14px;"></i> จัดการคำขอ</div>' +
       '<p style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">แก้ไขหรือลบคำขอนี้ได้ ตราบใดที่เจ้าหน้าที่ยังไม่พิจารณา (อนุมัติ/ไม่อนุมัติ)</p>' +
-      '<div style="display:flex;gap:10px;">' +
+      '<div class="d-flex gap-10">' +
         '<button class="btn-secondary" style="flex:1;justify-content:center;" onclick="openEditModal(\'' + r.id + '\')"><i data-lucide="pencil" style="width:14px;height:14px;"></i> แก้ไขคำขอ</button>' +
         '<button class="btn-reject" style="flex:1;justify-content:center;" onclick="deleteMyRepair(\'' + r.id + '\')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i> ลบคำขอ</button>' +
       '</div>';
@@ -455,7 +455,7 @@ function renderDetailBody(r) {
   return (
     '<div class="modal-header">' +
       '<div class="modal-title-group">' +
-        '<div class="modal-title-icon" style="background:var(--amber-light);"><i data-lucide="' + cat.icon + '" style="color:var(--amber);"></i></div>' +
+        '<div class="bg-amber-light modal-title-icon"><i data-lucide="' + cat.icon + '" style="color:var(--amber);"></i></div>' +
         '<div><h3>' + esc2(r.title || '') + '</h3><p>' + cat.label + ' · ' + esc2(r.location || '') + '</p></div>' +
       '</div>' +
       '<button class="modal-close" onclick="closeModal(\'detailModal\')" aria-label="ปิด"><i data-lucide="x"></i></button>' +
@@ -464,14 +464,14 @@ function renderDetailBody(r) {
     '<span class="rp-status c-' + meta.color + '">' + meta.label + '</span>' +
     buildWorkflowBar(meta.steps) +
 
-    '<div class="section-divider" style="margin-top:18px;"><i data-lucide="file-text" style="width:14px;height:14px;"></i> รายละเอียด</div>' +
+    '<div class="mt-18 section-divider"><i data-lucide="file-text" style="width:14px;height:14px;"></i> รายละเอียด</div>' +
     '<p style="font-size:13px;color:var(--text2);line-height:1.6;">' + esc2(r.description || '') + '</p>' +
     photosHtml +
 
     reviewActions +
     editDeleteActions +
 
-    '<div class="section-divider" style="margin-top:18px;"><i data-lucide="history" style="width:14px;height:14px;"></i> ประวัติดำเนินการ</div>' +
+    '<div class="mt-18 section-divider"><i data-lucide="history" style="width:14px;height:14px;"></i> ประวัติดำเนินการ</div>' +
     logsHtml
   );
 }

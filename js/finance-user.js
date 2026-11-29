@@ -15,7 +15,7 @@ function renderPage() {
         '</div>' +
         '<p class="page-sub">กรอกรายการแล้วนำเอกสารตัวจริงไปส่งที่ฝ่ายการเงินหรือฝ่ายพัสดุตามประเภทเอกสาร ติดตามสถานะแต่ละขั้นได้ที่นี่</p>' +
       '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<div class="d-flex gap-8 wrap">' +
         '<button class="btn-primary" onclick="openForm()"><i data-lucide="plus" style="width:14px;height:14px;"></i> ส่งเอกสารใหม่</button>' +
       '</div>' +
     '</div>' +

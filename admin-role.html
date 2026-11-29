@@ -57,18 +57,18 @@
 <template id="adminRoleContent">
 
       <!-- Page header -->
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--gap-card);margin-bottom:var(--gap-section);">
+      <div class="d-flex ai-start jc-between wrap gap-card mb-section">
         <div>
-          <div style="display:flex;align-items:center;gap:var(--gap-item);margin-bottom:4px;">
+          <div class="d-flex ai-center gap-item mb-4">
             <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--role-super-color),var(--role-super-border));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <i data-lucide="shield-check" style="width:20px;height:20px;color:white;"></i>
+              <i class="ico-lg c-white" data-lucide="shield-check"></i>
             </div>
-            <h1 style="font-size:22px;font-weight:800;color:var(--text);">จัดการสิทธิ์ Admin</h1>
+            <h1 class="fs-xl fw-800 c-text">จัดการสิทธิ์ Admin</h1>
           </div>
           <p style="font-size:13px;color:var(--text2);padding-left:50px;">กำหนดสิทธิ์การเข้าถึงระบบแต่ละกลุ่มงานให้ Admin แต่ละคน</p>
         </div>
         <button class="btn-primary purple" onclick="openAddModal()">
-          <i data-lucide="user-plus" style="width:15px;height:15px;"></i>
+          <i class="ico-15" data-lucide="user-plus"></i>
           เพิ่ม Admin ใหม่
         </button>
       </div>
@@ -77,7 +77,7 @@
       <div id="statsRow" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--gap-card);margin-bottom:var(--gap-section);"></div>
 
       <!-- Main card -->
-      <div class="card" style="overflow:hidden;">
+      <div class="ov-hidden card">
 
         <!-- Toolbar -->
         <div style="padding:16px 20px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:var(--gap-card);flex-wrap:wrap;">
@@ -105,7 +105,7 @@
 
         <!-- View: List -->
         <div id="view-list" style="display:none;padding:20px;">
-          <div id="adminListEl" style="display:flex;flex-direction:column;gap:var(--gap-item);"></div>
+          <div class="d-flex flex-col gap-item" id="adminListEl"></div>
         </div>
 
         <!-- View: Matrix -->
@@ -160,9 +160,9 @@
 
     <!-- Staff Picker (เลือกจากรายชื่อบุคลากร) -->
     <div style="margin-bottom:13px;" id="staffPickerWrap">
-      <label style="font-size:13px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:5px;">เลือกบุคลากร</label>
+      <label class="t-field-label-md5">เลือกบุคลากร</label>
       <div class="staff-picker-wrap" id="staffPickerWrap2">
-        <div style="position:relative;">
+        <div class="pos-rel">
           <input type="text" id="staffPickerDisplay" class="staff-picker-input" placeholder="🔍 พิมพ์หรือเลือกชื่อบุคลากร..." readonly onclick="toggleStaffDropdown()" autocomplete="off">
           <i data-lucide="chevron-down" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text3);pointer-events:none;"></i>
         </div>
@@ -180,31 +180,31 @@
 
     <!-- Name (manual fallback) -->
     <div style="margin-bottom:13px;">
-      <label style="font-size:13px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:5px;">ชื่อ-นามสกุล <span style="color:var(--text3);font-weight:400;">(หรือกรอกเอง)</span></label>
+      <label class="t-field-label-md5">ชื่อ-นามสกุล <span style="color:var(--text3);font-weight:400;">(หรือกรอกเอง)</span></label>
       <input type="text" id="fName" placeholder="เช่น นายสมชาย ใจดี">
     </div>
 
     <!-- Email (add only) -->
     <div style="margin-bottom:var(--gap-section);" id="emailWrap">
-      <label style="font-size:13px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:5px;">Email (Google) <span style="color:var(--red);">*</span></label>
+      <label class="t-field-label-md5">Email (Google) <span class="c-red">*</span></label>
       <input type="text" id="fEmail" placeholder="example@nongki.ac.th">
     </div>
 
     <!-- Permissions — จัดตามกลุ่มงาน -->
     <div class="mb-section">
       <label style="font-size:13px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:10px;">สิทธิ์ตามกลุ่มงาน</label>
-      <div style="display:flex;flex-direction:column;gap:6px;">
+      <div class="d-flex flex-col gap-6">
 
         <!-- กลุ่มบริหารงบประมาณ -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--role-budget-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="banknote" style="width:13px;height:13px;color:var(--role-budget-color);"></i>
             </div>
             <span class="t-heading-sm">กลุ่มบริหารงบประมาณ</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-ipad" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-ipad">
               <input type="checkbox" id="perm-ipad" style="width:15px;height:15px;accent-color:var(--role-budget-color);flex-shrink:0;" onchange="onPermChange('ipad')">
               <div class="flex-1">
                 <div class="t-label">ระบบยืม-คืนไอแพด</div>
@@ -212,7 +212,7 @@
               </div>
               <i data-lucide="tablet-smartphone" style="width:13px;height:13px;color:var(--role-budget-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-financeCheck" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-financeCheck">
               <input type="checkbox" id="perm-financeCheck" style="width:15px;height:15px;accent-color:var(--role-budget-color);flex-shrink:0;" onchange="onPermChange('financeCheck')">
               <div class="flex-1">
                 <div class="t-label">เอกสารการเงิน/พัสดุ: ผู้ตรวจเอกสาร</div>
@@ -220,7 +220,7 @@
               </div>
               <i data-lucide="file-check" style="width:13px;height:13px;color:var(--role-budget-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-financeCheque" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-financeCheque">
               <input type="checkbox" id="perm-financeCheque" style="width:15px;height:15px;accent-color:var(--role-budget-color);flex-shrink:0;" onchange="onPermChange('financeCheque')">
               <div class="flex-1">
                 <div class="t-label">เอกสารการเงิน/พัสดุ: ใบปะหน้า/เสนอผู้บริหาร</div>
@@ -228,7 +228,7 @@
               </div>
               <i data-lucide="file-text" style="width:13px;height:13px;color:var(--role-budget-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-financeLoan" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-financeLoan">
               <input type="checkbox" id="perm-financeLoan" style="width:15px;height:15px;accent-color:var(--role-budget-color);flex-shrink:0;" onchange="onPermChange('financeLoan')">
               <div class="flex-1">
                 <div class="t-label">เอกสารการเงิน/พัสดุ: อนุมัติขอเบิกเงิน</div>
@@ -240,15 +240,15 @@
         </div>
 
         <!-- กลุ่มบริหารทั่วไป -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--role-general-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="building-2" style="width:13px;height:13px;color:var(--blue-accent);"></i>
             </div>
             <span class="t-heading-sm">กลุ่มบริหารทั่วไป</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-bookings" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-bookings">
               <input type="checkbox" id="perm-bookings" style="width:15px;height:15px;accent-color:var(--blue-accent);flex-shrink:0;" onchange="onPermChange('bookings')">
               <div class="flex-1">
                 <div class="t-label">จัดการระบบขอใช้ห้อง/สถานที่</div>
@@ -256,7 +256,7 @@
               </div>
               <i data-lucide="calendar-cog" style="width:13px;height:13px;color:var(--accent-light);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-foodcourt" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-foodcourt">
               <input type="checkbox" id="perm-foodcourt" style="width:15px;height:15px;accent-color:var(--blue-accent);flex-shrink:0;" onchange="onPermChange('foodcourt')">
               <div class="flex-1">
                 <div class="t-label">บัญชีรายได้ Food Court</div>
@@ -264,7 +264,7 @@
               </div>
               <i data-lucide="utensils" style="width:13px;height:13px;color:var(--accent-light);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-repair" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-repair">
               <input type="checkbox" id="perm-repair" style="width:15px;height:15px;accent-color:var(--blue-accent);flex-shrink:0;" onchange="onPermChange('repair')">
               <div class="flex-1">
                 <div class="t-label">จัดการระบบแจ้งซ่อม</div>
@@ -276,15 +276,15 @@
         </div>
 
         <!-- กลุ่มวิชาการ -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--role-academic-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="graduation-cap" style="width:13px;height:13px;color:var(--green);"></i>
             </div>
             <span class="t-heading-sm">กลุ่มวิชาการ</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-portfolio" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-portfolio">
               <input type="checkbox" id="perm-portfolio" style="width:15px;height:15px;accent-color:var(--green);flex-shrink:0;" onchange="onPermChange('portfolio')">
               <div class="flex-1">
                 <div class="t-label">ติดตามส่งงานครู (ฝ่ายวิชาการ — ดูภาพรวมได้อย่างเดียว)</div>
@@ -296,15 +296,15 @@
         </div>
 
         <!-- กลุ่มบริหารงานบุคคล -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--sky-light);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="users" style="width:13px;height:13px;color:var(--role-hr-color);"></i>
             </div>
             <span class="t-heading-sm">กลุ่มบริหารงานบุคคล</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-staff" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-staff">
               <input type="checkbox" id="perm-staff" style="width:15px;height:15px;accent-color:var(--role-hr-color);flex-shrink:0;" onchange="onPermChange('staff')">
               <div class="flex-1">
                 <div class="t-label">จัดการข้อมูลบุคลากร</div>
@@ -316,15 +316,15 @@
         </div>
 
         <!-- หัวหน้ากลุ่มสาระ -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--role-hog-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="star" style="width:13px;height:13px;color:var(--amber);"></i>
             </div>
             <span class="t-heading-sm">หัวหน้ากลุ่มสาระ</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-headOfGroup" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-headOfGroup">
               <input type="checkbox" id="perm-headOfGroup" style="width:15px;height:15px;accent-color:var(--amber);flex-shrink:0;" onchange="onPermChange('headOfGroup')">
               <div class="flex-1">
                 <div class="t-label">ติดตามส่งงานครู (เฉพาะกลุ่มสาระตน)</div>
@@ -337,7 +337,7 @@
             <div id="headOfGroupPanel">
               <label class="t-field-label">เลือกบุคลากรที่ได้รับสิทธิ์หัวหน้ากลุ่มสาระ</label>
               <div class="staff-picker-wrap" id="hogPickerWrap">
-                <div style="position:relative;">
+                <div class="pos-rel">
                   <input type="text" id="hogPickerDisplay" class="staff-picker-input" placeholder="🔍 พิมพ์หรือเลือกบุคลากร..." readonly onclick="toggleHogDropdown()" autocomplete="off" style="border-color:var(--amber-mid);">
                   <i data-lucide="chevron-down" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text3);pointer-events:none;"></i>
                 </div>
@@ -357,15 +357,15 @@
         </div>
 
         <!-- ผู้ช่วยผู้อำนวยการ -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--role-asst-academic-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="medal" style="width:13px;height:13px;color:var(--role-asst-academic-color);"></i>
             </div>
             <span class="t-heading-sm">ผู้ช่วยผู้อำนวยการ</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-assistantDirectorAcademic" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-assistantDirectorAcademic">
               <input type="checkbox" id="perm-assistantDirectorAcademic" style="width:15px;height:15px;accent-color:var(--role-asst-academic-color);flex-shrink:0;" onchange="onPermChange('assistantDirectorAcademic')">
               <div class="flex-1">
                 <div class="t-label">ผู้ช่วยผู้อำนวยการฝ่ายวิชาการ</div>
@@ -373,7 +373,7 @@
               </div>
               <i data-lucide="medal" style="width:13px;height:13px;color:var(--role-asst-academic-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-assistantDirectorBudget" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-assistantDirectorBudget">
               <input type="checkbox" id="perm-assistantDirectorBudget" style="width:15px;height:15px;accent-color:var(--role-asst-budget-color);flex-shrink:0;" onchange="onPermChange('assistantDirectorBudget')">
               <div class="flex-1">
                 <div class="t-label">ผู้ช่วยผู้อำนวยการฝ่ายบริหารงบประมาณ</div>
@@ -381,7 +381,7 @@
               </div>
               <i data-lucide="medal" style="width:13px;height:13px;color:var(--role-asst-academic-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-assistantDirectorGeneral" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-assistantDirectorGeneral">
               <input type="checkbox" id="perm-assistantDirectorGeneral" style="width:15px;height:15px;accent-color:var(--role-hr-color);flex-shrink:0;" onchange="onPermChange('assistantDirectorGeneral')">
               <div class="flex-1">
                 <div class="t-label">ผู้ช่วยผู้อำนวยการฝ่ายบริหารทั่วไป</div>
@@ -389,7 +389,7 @@
               </div>
               <i data-lucide="medal" style="width:13px;height:13px;color:var(--sky-mid);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-assistantDirectorPersonnel" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-assistantDirectorPersonnel">
               <input type="checkbox" id="perm-assistantDirectorPersonnel" style="width:15px;height:15px;accent-color:var(--accent);flex-shrink:0;" onchange="onPermChange('assistantDirectorPersonnel')">
               <div class="flex-1">
                 <div class="t-label">ผู้ช่วยผู้อำนวยการฝ่ายบริหารงานบุคคล</div>
@@ -397,7 +397,7 @@
               </div>
               <i data-lucide="medal" style="width:13px;height:13px;color:var(--accent-light);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-assistantDirectorStudent" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-assistantDirectorStudent">
               <input type="checkbox" id="perm-assistantDirectorStudent" style="width:15px;height:15px;accent-color:var(--accent);flex-shrink:0;" onchange="onPermChange('assistantDirectorStudent')">
               <div class="flex-1">
                 <div class="t-label">ผู้ช่วยผู้อำนวยการฝ่ายกิจการนักเรียน</div>
@@ -409,15 +409,15 @@
         </div>
 
         <!-- รองผู้อำนวยการ -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--accent-tint);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="crown" style="width:13px;height:13px;color:var(--role-dep-academic-color);"></i>
             </div>
             <span class="t-heading-sm">รองผู้อำนวยการ</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-deputyDirectorAcademic" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-deputyDirectorAcademic">
               <input type="checkbox" id="perm-deputyDirectorAcademic" style="width:15px;height:15px;accent-color:var(--role-dep-academic-color);flex-shrink:0;" onchange="onPermChange('deputyDirectorAcademic')">
               <div class="flex-1">
                 <div class="t-label">รองผู้อำนวยการฝ่ายวิชาการ</div>
@@ -425,7 +425,7 @@
               </div>
               <i data-lucide="crown" style="width:13px;height:13px;color:var(--accent-light);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-deputyDirectorBudget" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-deputyDirectorBudget">
               <input type="checkbox" id="perm-deputyDirectorBudget" style="width:15px;height:15px;accent-color:var(--accent-dark);flex-shrink:0;" onchange="onPermChange('deputyDirectorBudget')">
               <div class="flex-1">
                 <div class="t-label">รองผู้อำนวยการฝ่ายบริหารงบประมาณ</div>
@@ -433,7 +433,7 @@
               </div>
               <i data-lucide="crown" style="width:13px;height:13px;color:var(--role-dep-budget-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-deputyDirectorGeneral" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-deputyDirectorGeneral">
               <input type="checkbox" id="perm-deputyDirectorGeneral" style="width:15px;height:15px;accent-color:var(--accent);flex-shrink:0;" onchange="onPermChange('deputyDirectorGeneral')">
               <div class="flex-1">
                 <div class="t-label">รองผู้อำนวยการฝ่ายบริหารทั่วไป</div>
@@ -441,7 +441,7 @@
               </div>
               <i data-lucide="crown" style="width:13px;height:13px;color:var(--role-dep-general-border);flex-shrink:0;"></i>
             </label>
-            <label class="perm-row" id="wrap-deputyDirectorPersonnel" style="border-radius:8px;">
+            <label class="r-md perm-row" id="wrap-deputyDirectorPersonnel">
               <input type="checkbox" id="perm-deputyDirectorPersonnel" style="width:15px;height:15px;accent-color:var(--role-dep-personnel-color);flex-shrink:0;" onchange="onPermChange('deputyDirectorPersonnel')">
               <div class="flex-1">
                 <div class="t-label">รองผู้อำนวยการฝ่ายบริหารงานบุคคล</div>
@@ -453,19 +453,19 @@
         </div>
 
         <!-- ผู้อำนวยการ -->
-        <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div class="box-outline">
           <div style="background:var(--bg);padding:9px 14px;display:flex;align-items:center;gap:var(--gap-tight);border-bottom:1px solid var(--border);">
             <div style="width:26px;height:26px;background:var(--role-hog-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i data-lucide="gem" style="width:13px;height:13px;color:var(--role-director-color);"></i>
             </div>
             <span class="t-heading-sm">ผู้อำนวยการ</span>
           </div>
-          <div style="padding:8px;display:flex;flex-direction:column;gap:5px;">
-            <label class="perm-row" id="wrap-director" style="border-radius:8px;">
+          <div class="col-list">
+            <label class="r-md perm-row" id="wrap-director">
               <input type="checkbox" id="perm-director" style="width:15px;height:15px;accent-color:var(--role-director-color);flex-shrink:0;" onchange="onPermChange('director')">
               <div class="flex-1">
                 <div class="t-label">ผู้อำนวยการ</div>
-                <div class="t-hint">เข้าถึงข้อมูลทุกส่วนของระบบ มีสิทธิ์สูงสุดระดับบริหาร · <strong style="color:var(--role-director-color);">อนุมัติงานครูขั้นสุดท้ายได้ (หลัง รอง ผอ.ตรวจแล้ว)</strong></div>
+                <div class="t-hint">เข้าถึงข้อมูลทุกส่วนของระบบ มีสิทธิ์สูงสุดระดับบริหาร · <strong class="c-director">อนุมัติงานครูขั้นสุดท้ายได้ (หลัง รอง ผอ.ตรวจแล้ว)</strong></div>
               </div>
               <i data-lucide="gem" style="width:13px;height:13px;color:var(--role-hog-border);flex-shrink:0;"></i>
             </label>
@@ -480,7 +480,7 @@
             </div>
             <div class="flex-1">
               <span class="t-heading-sm">จัดการสิทธิ์ Admin</span>
-              <div style="font-size:10px;color:var(--text3);">เฉพาะ SuperAdmin · ไม่สามารถมอบสิทธิ์นี้ได้</div>
+              <div class="t-faint">เฉพาะ SuperAdmin · ไม่สามารถมอบสิทธิ์นี้ได้</div>
             </div>
             <i data-lucide="lock" style="width:13px;height:13px;color:var(--accent-light);flex-shrink:0;"></i>
           </div>
@@ -502,7 +502,7 @@
 <!-- ══════════════ Modal: Confirm Delete ══════════════ -->
 <div id="deleteModal" class="modal-bg">
   <div class="modal-box" style="max-width:420px;">
-    <div style="display:flex;align-items:center;gap:var(--gap-card);margin-bottom:var(--gap-card);">
+    <div class="d-flex ai-center gap-card mb-card">
       <div style="width:40px;height:40px;background:var(--red-light);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <i data-lucide="trash-2" style="width:18px;height:18px;color:var(--red);"></i>
       </div>
@@ -524,7 +524,7 @@
 <!-- ══════════════ Modal: Quick Permission Toggle ══════════════ -->
 <div id="quickPermModal" class="modal-bg">
   <div class="modal-box" style="max-width:420px;">
-    <div style="display:flex;align-items:center;gap:var(--gap-card);margin-bottom:var(--gap-section);">
+    <div class="d-flex ai-center gap-card mb-section">
       <div style="width:40px;height:40px;background:var(--role-super-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <i data-lucide="toggle-right" style="width:18px;height:18px;color:var(--role-super-color);"></i>
       </div>

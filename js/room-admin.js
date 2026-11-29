@@ -74,20 +74,20 @@
       var sCls='badge-'+(b.status||'pending');
       var equip=(b.equipment&&b.equipment.length)?b.equipment.join(' · '):null;
       return '<div class="booking-card status-'+(b.status||'pending')+'">' +
-        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--gap-card);flex-wrap:wrap;">' +
-          '<div style="flex:1;min-width:0;">' +
+        '<div class="d-flex ai-start jc-between gap-card wrap">' +
+          '<div class="flex-fill">' +
             '<div style="display:flex;align-items:center;gap:var(--gap-tight);margin-bottom:9px;flex-wrap:wrap;">' +
               '<span style="font-size:15px;font-weight:800;color:var(--text);">'+b.room+'</span><span class="'+sCls+'">'+sLabel+'</span>' +
               (b.hasLayout?'<span style="font-size:10px;font-weight:700;background:var(--purple-light);color:var(--purple);padding:2px 8px;border-radius:20px;cursor:pointer;" onclick="openFileViewAdmin(\''+b.id+'\')">📎 ดูไฟล์แนบ</span>':'')+
             '</div>' +
             '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 14px;font-size:12px;color:var(--text-mid);margin-bottom:7px;">' +
-              '<span><b style="color:var(--text);">วันที่:</b> '+b.date+'</span>' +
-              '<span><b style="color:var(--text);">เวลา:</b> '+(b.startTime||'-')+' – '+(b.endTime||'-')+'</span>' +
-              '<span><b style="color:var(--text);">ผู้จอง:</b> '+(b.fullName||b.userName||'-')+'</span>' +
-              '<span><b style="color:var(--text);">ตำแหน่ง:</b> '+(b.position||'-')+'</span>' +
-              '<span><b style="color:var(--text);">เบอร์โทร:</b> '+(b.phone?'<a href="tel:'+b.phone+'" style="color:var(--blue);font-weight:700;text-decoration:none;">'+b.phone+'</a>':'-')+'</span>' +
-              '<span><b style="color:var(--text);">ผู้เข้าร่วม:</b> '+(b.attendees||'-')+' คน</span>' +
-              '<span><b style="color:var(--text);">วัตถุประสงค์:</b> '+b.purpose+'</span>' +
+              '<span><b class="c-text">วันที่:</b> '+b.date+'</span>' +
+              '<span><b class="c-text">เวลา:</b> '+(b.startTime||'-')+' – '+(b.endTime||'-')+'</span>' +
+              '<span><b class="c-text">ผู้จอง:</b> '+(b.fullName||b.userName||'-')+'</span>' +
+              '<span><b class="c-text">ตำแหน่ง:</b> '+(b.position||'-')+'</span>' +
+              '<span><b class="c-text">เบอร์โทร:</b> '+(b.phone?'<a class="c-blue fw-700 no-underline" href="tel:'+b.phone+'">'+b.phone+'</a>':'-')+'</span>' +
+              '<span><b class="c-text">ผู้เข้าร่วม:</b> '+(b.attendees||'-')+' คน</span>' +
+              '<span><b class="c-text">วัตถุประสงค์:</b> '+b.purpose+'</span>' +
             '</div>' +
             (equip?'<div style="font-size:11px;color:var(--text-mid);background:var(--bg);padding:5px 10px;border-radius:8px;margin-bottom:5px;">🔧 '+equip+'</div>':'')+
             (b.approveNote&&b.status==='approved'?'<div style="font-size:12px;background:var(--role-academic-bg);color:var(--c-green-deep);padding:6px 12px;border-radius:8px;font-weight:600;margin-top:4px;">💬 '+b.approveNote+'</div>':'')+
@@ -95,7 +95,7 @@
             (b.rejectReason?'<div style="font-size:12px;background:var(--red-light);color:var(--red-dark);padding:6px 12px;border-radius:8px;font-weight:600;margin-top:4px;">❌ เหตุผล: '+b.rejectReason+'</div>':'')+
             (b.rejectedBy&&b.status==='rejected'?'<div style="font-size:11px;color:var(--red-dark);margin-top:3px;opacity:.8;">❌ ไม่อนุมัติโดย: '+b.rejectedBy+'</div>':'')+
           '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0;">' +
+          '<div class="d-flex flex-col gap-5 shrink-0">' +
             (b.status==='pending'?
               '<button class="btn-approve" onclick="openApprove(\''+b.id+'\',\''+esc(b.room)+'\',\''+esc(b.date)+'\')"><i data-lucide="check" style="width:11px;height:11px;"></i>อนุมัติ</button>' +
               '<button class="btn-reject" onclick="openReject(\''+b.id+'\',\''+esc(b.room)+'\',\''+esc(b.date)+'\')"><i data-lucide="x" style="width:11px;height:11px;"></i>ไม่อนุมัติ</button>'
@@ -130,7 +130,7 @@
     if(!allRooms.length){c.innerHTML='<div style="text-align:center;padding:48px;color:var(--text3);font-style:italic;">ยังไม่มีห้อง</div>';return;}
     c.innerHTML=allRooms.map(function(r){
       var imgThumb=r.imageUrl?'<img src="'+r.imageUrl+'" alt="รูปห้อง '+esc2(r.name)+'" style="width:44px;height:36px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid var(--border);">':'<div style="width:44px;height:36px;background:var(--purple-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;" role="img" aria-label="ไม่มีรูปห้อง"><i data-lucide="image" style="width:16px;height:16px;color:var(--purple-accent);" aria-hidden="true"></i></div>';
-      return'<div class="list-item"><div style="display:flex;align-items:center;gap:var(--gap-item);flex:1;min-width:0;">'+imgThumb+'<div style="min-width:0;"><p style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+r.name+'</p><p style="font-size:12px;color:var(--text2);">'+(r.capacity?'ความจุ '+r.capacity+' คน':'')+' '+(r.detail?'· '+r.detail:'')+'</p></div></div><div style="display:flex;gap:var(--gap-tight);flex-shrink:0;"><button class="btn-secondary" style="font-size:12px;padding:6px 12px;" onclick="openRoomEdit(\''+r.id+'\')"><i data-lucide="pencil" style="width:12px;height:12px;display:inline;margin-right:2px;vertical-align:-1px;"></i>แก้ไข</button><button class="btn-delete" onclick="deleteRoom(\''+r.id+'\',\''+esc(r.name)+'\')" aria-label="ลบ"><i data-lucide="trash-2" style="width:12px;height:12px;"></i></button></div></div>';
+      return'<div class="list-item"><div class="d-flex ai-center gap-item flex-1 minw-0">'+imgThumb+'<div class="minw-0"><p style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+r.name+'</p><p style="font-size:12px;color:var(--text2);">'+(r.capacity?'ความจุ '+r.capacity+' คน':'')+' '+(r.detail?'· '+r.detail:'')+'</p></div></div><div class="d-flex gap-tight shrink-0"><button class="btn-secondary" style="font-size:12px;padding:6px 12px;" onclick="openRoomEdit(\''+r.id+'\')"><i data-lucide="pencil" style="width:12px;height:12px;display:inline;margin-right:2px;vertical-align:-1px;"></i>แก้ไข</button><button class="btn-delete" onclick="deleteRoom(\''+r.id+'\',\''+esc(r.name)+'\')" aria-label="ลบ"><i data-lucide="trash-2" style="width:12px;height:12px;"></i></button></div></div>';
     }).join('');
     lucide.createIcons();
     renderRptRoomSelect();
@@ -465,7 +465,7 @@
       var moreNote=d.items.length>5?'<p style="font-size:10px;color:var(--text3);text-align:right;margin-top:6px;">+ อีก '+(d.items.length-5)+' รายการ</p>':'';
       return '<div class="sum-room-card" id="'+cardId+'">'+
         '<div class="sum-room-header" onclick="toggleSumDetail(\''+cardId+'\',\''+room.replace(/'/g,'\\\'')+'\')" >'+
-          '<div style="flex:1;min-width:0;">'+
+          '<div class="flex-fill">'+
             '<p class="sum-room-title">'+room+'</p>'+
             '<div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;">'+
               '<span class="sum-badge sum-badge-total">ทั้งหมด '+d.total+'</span>'+
@@ -587,7 +587,7 @@
     var max=Math.max.apply(null,months.map(function(m){return m.count;}))||1;
     container.innerHTML=months.map(function(m){
       var pct=Math.round((m.count/max)*100);
-      return '<div class="tbar-row" style="display:flex;align-items:center;gap:var(--gap-tight);margin-bottom:10px;">'+
+      return '<div class="d-flex ai-center gap-tight mb-10 tbar-row">'+
         '<span style="font-size:10px;font-weight:700;color:var(--text2);min-width:44px;flex-shrink:0;">'+m.label+'</span>'+
         '<div style="flex:1;background:var(--bg-alt);border-radius:4px;height:8px;overflow:hidden;">'+
           '<div style="height:100%;border-radius:4px;width:'+pct+'%;background:linear-gradient(90deg,var(--c-ink),var(--c-ink-mid));transition:width .5s ease;"></div>'+

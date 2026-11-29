@@ -64,14 +64,14 @@
     <div>
       <div class="page-title-row">
         <div class="page-icon blue">
-          <i data-lucide="calendar" style="width:20px;height:20px;color:white;"></i>
+          <i class="ico-lg c-white" data-lucide="calendar"></i>
         </div>
         <h1 class="page-title">ระบบขอใช้ห้อง/สถานที่</h1>
       </div>
       <p class="page-sub">ตรวจสอบตารางการจองและยื่นคำขอใช้สถานที่ภายในโรงเรียน</p>
     </div>
     <button onclick="toggleModal()" class="btn-primary" style="padding:11px 22px;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(29,78,216,.35);">
-      <i data-lucide="plus-circle" style="width:18px;height:18px;"></i> จองห้อง / สถานที่
+      <i class="ico-18" data-lucide="plus-circle"></i> จองห้อง / สถานที่
     </button>
   </div>
 
@@ -79,9 +79,9 @@
   <div class="card" id="roomBanner" style="padding:0;overflow:hidden;margin-bottom:4px;"></div>
 
   <!-- Room tabs -->
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+  <div class="d-flex ai-center gap-8 wrap">
     <span style="font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;flex-shrink:0;">ห้อง:</span>
-    <div id="roomTabsWrap" style="display:flex;gap:6px;flex-wrap:wrap;">
+    <div class="d-flex gap-6 wrap" id="roomTabsWrap">
       <button class="room-tab active" onclick="selectRoomFilter('all',this)">ทุกห้อง</button>
     </div>
   </div>
@@ -95,10 +95,10 @@
       <!-- Calendar card -->
       <div class="card" style="padding:0;overflow:hidden;">
         <div style="padding:13px 15px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;">
-          <span style="display:flex;align-items:center;gap:7px;color:var(--blue);font-weight:700;font-size:13px;"><i data-lucide="calendar" style="width:15px;height:15px;"></i> ปฏิทิน</span>
+          <span style="display:flex;align-items:center;gap:7px;color:var(--blue);font-weight:700;font-size:13px;"><i class="ico-15" data-lucide="calendar"></i> ปฏิทิน</span>
           <div style="display:flex;gap:2px;">
-            <button onclick="changeMonth(-1)" style="padding:4px;background:none;border:none;cursor:pointer;color:var(--blue);display:flex;border-radius:5px;" aria-label="เดือนก่อนหน้า"><i data-lucide="chevron-left" style="width:15px;height:15px;"></i></button>
-            <button onclick="changeMonth(1)"  style="padding:4px;background:none;border:none;cursor:pointer;color:var(--blue);display:flex;border-radius:5px;" aria-label="เดือนถัดไป"><i data-lucide="chevron-right" style="width:15px;height:15px;"></i></button>
+            <button onclick="changeMonth(-1)" style="padding:4px;background:none;border:none;cursor:pointer;color:var(--blue);display:flex;border-radius:5px;" aria-label="เดือนก่อนหน้า"><i class="ico-15" data-lucide="chevron-left"></i></button>
+            <button onclick="changeMonth(1)"  style="padding:4px;background:none;border:none;cursor:pointer;color:var(--blue);display:flex;border-radius:5px;" aria-label="เดือนถัดไป"><i class="ico-15" data-lucide="chevron-right"></i></button>
           </div>
         </div>
         <div class="cal-card-body">
@@ -108,9 +108,9 @@
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-content:start;" id="calendarDaysGrid"></div>
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:9px;font-weight:700;color:var(--text3);border-top:1px solid var(--border-soft);padding-top:10px;">
-            <span style="display:flex;align-items:center;gap:3px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block;"></span>วันนี้</span>
-            <span style="display:flex;align-items:center;gap:3px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--yellow);display:inline-block;"></span>มีจอง</span>
-            <span style="display:flex;align-items:center;gap:3px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--red-mid);border:1px solid var(--red-mid);display:inline-block;"></span>จองเต็ม</span>
+            <span class="row-center-3"><span style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block;"></span>วันนี้</span>
+            <span class="row-center-3"><span style="width:7px;height:7px;border-radius:50%;background:var(--yellow);display:inline-block;"></span>มีจอง</span>
+            <span class="row-center-3"><span style="width:7px;height:7px;border-radius:50%;background:var(--red-mid);border:1px solid var(--red-mid);display:inline-block;"></span>จองเต็ม</span>
           </div>
         </div>
       </div>
@@ -119,19 +119,19 @@
       <div class="card">
         <div style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">สรุปวันนี้</div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;">
-          <div style="width:36px;height:36px;background:var(--role-academic-bg);color:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i data-lucide="check" style="width:18px;height:18px;"></i></div>
+          <div style="width:36px;height:36px;background:var(--role-academic-bg);color:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ico-18" data-lucide="check"></i></div>
           <div><div class="t-hint">อนุมัติ</div><div style="font-size:18px;font-weight:800;" id="approvedToday">0</div></div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:36px;height:36px;background:var(--yellow-light);color:var(--amber);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i data-lucide="clock" style="width:18px;height:18px;"></i></div>
+        <div class="row-center-item">
+          <div style="width:36px;height:36px;background:var(--yellow-light);color:var(--amber);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ico-18" data-lucide="clock"></i></div>
           <div><div class="t-hint">รอตรวจ</div><div style="font-size:18px;font-weight:800;" id="pendingToday">0</div></div>
         </div>
       </div>
 
       <!-- Monthly room stats -->
       <div class="card">
-        <div style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><i data-lucide="bar-chart-2" style="width:13px;height:13px;color:var(--blue);"></i> สถิติการจองรายเดือน</div>
-        <div style="font-size:11px;color:var(--blue);font-weight:700;margin-bottom:10px;" id="statsMonthLabel"></div>
+        <div style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><i class="ico-13 c-blue" data-lucide="bar-chart-2"></i> สถิติการจองรายเดือน</div>
+        <div class="fs-xs c-blue fw-700 mb-10" id="statsMonthLabel"></div>
         <div id="roomStatsWrap" style="display:flex;flex-direction:column;gap:9px;"></div>
       </div>
 
@@ -140,8 +140,8 @@
     <!-- Right column — Day detail -->
     <div class="card" style="padding:0;display:flex;flex-direction:column;min-height:280px;">
       <div style="padding:13px 15px;border-bottom:1px solid var(--role-general-bg);display:flex;align-items:center;justify-content:space-between;">
-        <span style="display:flex;align-items:center;gap:7px;color:var(--blue);font-weight:700;font-size:13px;"><i data-lucide="info" style="width:15px;height:15px;"></i> รายละเอียดการจองในวันที่เลือก</span>
-        <span id="selectedDateLabel" style="font-size:10px;color:var(--text3);font-weight:700;"></span>
+        <span style="display:flex;align-items:center;gap:7px;color:var(--blue);font-weight:700;font-size:13px;"><i class="ico-15" data-lucide="info"></i> รายละเอียดการจองในวันที่เลือก</span>
+        <span class="fs-2xs c-text3 fw-700" id="selectedDateLabel"></span>
       </div>
       <div id="todayBookingsList" style="flex:1;padding:20px;overflow-y:auto;max-height:520px;"><div style="text-align:center;padding:60px 0;color:var(--border-mid);font-style:italic;font-size:14px;">เลือกวันที่ในปฏิทินเพื่อดูรายการจอง</div></div>
     </div>
@@ -151,11 +151,11 @@
   <!-- History table -->
   <div class="card" style="padding:0;overflow:hidden;">
     <div style="padding:13px 15px;border-bottom:1px solid var(--border-soft);">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-        <span style="display:flex;align-items:center;gap:7px;color:var(--blue);font-weight:700;font-size:13px;"><i data-lucide="layout-list" style="width:15px;height:15px;"></i> ประวัติการขอใช้บริการทั้งหมด</span>
+      <div class="d-flex ai-center jc-between wrap gap-10 mb-10">
+        <span style="display:flex;align-items:center;gap:7px;color:var(--blue);font-weight:700;font-size:13px;"><i class="ico-15" data-lucide="layout-list"></i> ประวัติการขอใช้บริการทั้งหมด</span>
         <button onclick="toggleModal()" class="btn-primary btn-sm"><i class="ico-xs" data-lucide="plus"></i> จองใหม่</button>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div class="d-flex gap-8 wrap ai-center">
         <div style="position:relative;flex:1;min-width:160px;">
           <i data-lucide="search" style="width:13px;height:13px;position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;"></i>
           <input type="text" id="historySearch" placeholder="ค้นหาห้อง, ชื่อ, วัตถุประสงค์..." onkeyup="filterHistoryTable()" style="padding:8px 10px 8px 30px;font-size:12px;">
@@ -184,7 +184,7 @@
             <th style="padding:11px 14px;text-align:center;">จัดการ</th>
           </tr>
         </thead>
-        <tbody id="mainBookingTableBody"><tr><td colspan="10" style="text-align:center;color:var(--text3);padding:40px;">กำลังเชื่อมต่อข้อมูล...</td></tr></tbody>
+        <tbody id="mainBookingTableBody"><tr><td class="empty-pad-lg" colspan="10">กำลังเชื่อมต่อข้อมูล...</td></tr></tbody>
       </table>
     </div>
     <div id="bookingPagination"></div>
@@ -221,7 +221,7 @@
         <div id="mdpWrap" style="border:1.5px solid var(--border);border-radius:10px;overflow:hidden;background:white;">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);">
             <button type="button" onclick="mdpChangeMonth(-1)" style="background:none;border:none;cursor:pointer;color:var(--accent);padding:4px 8px;border-radius:6px;font-size:16px;font-weight:700;line-height:1;">‹</button>
-            <span id="mdpMonthLabel" style="font-size:13px;font-weight:700;color:var(--text);"></span>
+            <span class="t-field" id="mdpMonthLabel"></span>
             <button type="button" onclick="mdpChangeMonth(1)"  style="background:none;border:none;cursor:pointer;color:var(--accent);padding:4px 8px;border-radius:6px;font-size:16px;font-weight:700;line-height:1;">›</button>
           </div>
           <div style="padding:8px 8px 0;">
@@ -230,7 +230,7 @@
             </div>
             <div id="mdpDays" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;"></div>
           </div>
-          <div id="mdpTags" style="display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 8px;border-top:1px solid var(--border-soft);min-height:32px;margin-top:6px;"><span style="font-size:11px;color:var(--text3);font-style:italic;">ยังไม่ได้เลือกวันที่</span></div>
+          <div id="mdpTags" style="display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 8px;border-top:1px solid var(--border-soft);min-height:32px;margin-top:6px;"><span class="fs-xs c-text3 italic">ยังไม่ได้เลือกวันที่</span></div>
         </div>
       </div>
 
@@ -279,7 +279,7 @@
         <div class="equip-row" id="eq-sofa" onclick="toggleEquip('sofa',this)"><input type="checkbox" id="cb-sofa" class="equip-cb" onclick="event.stopPropagation();toggleEquip('sofa',document.getElementById('eq-sofa'))"><span class="equip-label">ชุดโซฟารับแขกและโต๊ะกลาง</span><div id="wrap-sofa" style="display:none;align-items:center;gap:6px;"><input type="number" id="qty-sofa" class="equip-qty" placeholder="จำนวน" min="1" onclick="event.stopPropagation()"><span class="t-caption">ชุด</span></div></div>
         <div class="equip-row" id="eq-table" onclick="toggleEquip('table',this)"><input type="checkbox" id="cb-table" class="equip-cb" onclick="event.stopPropagation();toggleEquip('table',document.getElementById('eq-table'))"><span class="equip-label">โต๊ะ (ระบุจำนวน)</span><div id="wrap-table" style="display:none;align-items:center;gap:6px;"><input type="number" id="qty-table" class="equip-qty" placeholder="จำนวน" min="1" onclick="event.stopPropagation()"><span class="t-caption">ตัว</span></div></div>
         <div class="equip-row" id="eq-chair" onclick="toggleEquip('chair',this)"><input type="checkbox" id="cb-chair" class="equip-cb" onclick="event.stopPropagation();toggleEquip('chair',document.getElementById('eq-chair'))"><span class="equip-label">เก้าอี้ (ระบุจำนวน)</span><div id="wrap-chair" style="display:none;align-items:center;gap:6px;"><input type="number" id="qty-chair" class="equip-qty" placeholder="จำนวน" min="1" onclick="event.stopPropagation()"><span class="t-caption">ตัว</span></div></div>
-        <div class="equip-row" id="eq-other" onclick="toggleEquip('other',this)" style="grid-column:span 2;"><input type="checkbox" id="cb-other" class="equip-cb" onclick="event.stopPropagation();toggleEquip('other',document.getElementById('eq-other'))"><span class="equip-label" style="flex-shrink:0;">อื่นๆ</span><div id="wrap-other" style="display:none;flex:1;"><input type="text" id="qty-other" placeholder="โปรดระบุ" onclick="event.stopPropagation()" style="font-size:12px;padding:4px 10px;border-radius:7px;"></div></div>
+        <div class="equip-row" id="eq-other" onclick="toggleEquip('other',this)" style="grid-column:span 2;"><input type="checkbox" id="cb-other" class="equip-cb" onclick="event.stopPropagation();toggleEquip('other',document.getElementById('eq-other'))"><span class="shrink-0 equip-label">อื่นๆ</span><div id="wrap-other" style="display:none;flex:1;"><input type="text" id="qty-other" placeholder="โปรดระบุ" onclick="event.stopPropagation()" style="font-size:12px;padding:4px 10px;border-radius:7px;"></div></div>
       </div>
 
       <!-- 5. ผังโต๊ะ -->
@@ -288,14 +288,14 @@
         <input type="file" id="layoutFile" accept="image/*" style="display:none;" onchange="handleFile(this)">
         <div class="upload-area" id="uploadArea" onclick="document.getElementById('layoutFile').click()">
           <div id="uploadDefault"><i data-lucide="upload-cloud" style="width:30px;height:30px;color:var(--accent-light);margin:0 auto 7px;display:block;"></i><p style="font-size:13px;font-weight:700;color:var(--blue);">คลิกเพื่อแนบรูปภาพ / ถ่ายจากกล้อง</p><p style="font-size:11px;color:var(--text3);margin-top:3px;">JPG, PNG — รองรับมือถือ ขนาดสูงสุด 15MB (ระบบจะบีบอัดให้อัตโนมัติ)</p></div>
-          <div id="uploadPreview" style="display:none;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:10px;"><img id="previewImg" src="" alt="ตัวอย่างรูปผังโต๊ะที่แนบ" onclick="openFileView(null)" title="คลิกเพื่อขยาย" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--blue-mid);flex-shrink:0;cursor:zoom-in;"><div style="text-align:left;"><p id="fileName" style="font-size:13px;font-weight:700;color:var(--text);word-break:break-all;"></p><p id="fileSize" style="font-size:11px;color:var(--text2);"></p></div></div><button type="button" onclick="clearFile(event)" style="background:var(--red-light);border:none;color:var(--red-dark);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px;font-weight:700;flex-shrink:0;">ลบ</button></div></div>
+          <div id="uploadPreview" style="display:none;"><div class="d-flex ai-center jc-between gap-12"><div class="row-center-item"><img id="previewImg" src="" alt="ตัวอย่างรูปผังโต๊ะที่แนบ" onclick="openFileView(null)" title="คลิกเพื่อขยาย" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--blue-mid);flex-shrink:0;cursor:zoom-in;"><div class="ta-left"><p id="fileName" style="font-size:13px;font-weight:700;color:var(--text);word-break:break-all;"></p><p id="fileSize" style="font-size:11px;color:var(--text2);"></p></div></div><button type="button" onclick="clearFile(event)" style="background:var(--red-light);border:none;color:var(--red-dark);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px;font-weight:700;flex-shrink:0;">ลบ</button></div></div>
         </div>
         <p id="fileError" style="display:none;font-size:12px;color:var(--red-bright);margin-top:5px;font-weight:600;"></p>
       </div>
 
       <!-- ข้อกำหนด -->
       <div style="margin-top:16px;padding:14px 16px;background:var(--amber-light);border:1.5px solid var(--amber-mid);border-radius:12px;">
-        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+        <label class="d-flex ai-start gap-10 pointer">
           <input type="checkbox" id="termsCheck" style="width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:var(--blue);">
           <span style="font-size:12px;color:#78350f;line-height:1.7;">ข้าพเจ้าจะปฏิบัติให้ถูกต้องตามระเบียบและดูแลรักษาทรัพย์สินของทางราชการ ไม่ให้เกิดความเสียหาย และจะรักษาความสะอาดเรียบร้อยของอาคารสถานที่ ดังกล่าว</span>
         </label>

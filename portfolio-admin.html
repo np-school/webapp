@@ -301,10 +301,10 @@
 <div id="notesModal" class="modal-bg" onclick="if(event.target===this)closeModal('notesModal')">
   <div class="modal-box" style="max-width:540px;">
     <div style="padding:22px 24px;">
-      <div class="modal-header" style="margin-bottom:6px;">
+      <div class="mb-6 modal-header">
         <div class="modal-title-group">
           <div class="modal-title-icon" style="width:34px;height:34px;border-radius:10px;background:var(--purple-light);">
-            <i data-lucide="message-square" style="color:var(--purple);"></i>
+            <i class="c-ink" data-lucide="message-square"></i>
           </div>
           <div>
             <h3 id="notesModalTitle" style="font-size:15px;font-weight:800;color:var(--text-dark);"></h3>
@@ -334,7 +334,7 @@
         </div>
         <button class="modal-close" onclick="closeModal('docTypeModal')" aria-label="ปิด"><i data-lucide="x"></i></button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:var(--gap-card);">
+      <div class="d-flex flex-col gap-card">
         <div>
           <label class="t-field-label-md">ชื่อหัวข้อ <span class="c-danger">*</span></label>
           <input type="text" id="dtLabel" placeholder="เช่น แผนการจัดการเรียนรู้" maxlength="80">
@@ -345,7 +345,7 @@
         </div>
         <div>
           <label class="t-field-label-md">ฝ่ายที่รับผิดชอบ <span class="c-danger">*</span></label>
-          <select id="dtDepartment" style="width:100%;">
+          <select class="w-full" id="dtDepartment">
             <option value="academic">ฝ่ายวิชาการ</option>
             <option value="budget">ฝ่ายงบประมาณ</option>
             <option value="personnel">ฝ่ายบริหารงานบุคคล</option>
@@ -360,31 +360,31 @@
         </div>
         <div>
           <label class="t-field-label-md">ไอคอน (Lucide icon name)</label>
-          <div style="display:flex;gap:var(--gap-tight);align-items:center;">
+          <div class="row-center-tight">
             <input class="flex-1" type="text" id="dtIcon" placeholder="เช่น file-text, book-open, star" oninput="previewDtIcon()">
             <div id="dtIconPreview" style="width:36px;height:36px;background:var(--border-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i id="dtIconPreviewIcon" data-lucide="file" style="width:18px;height:18px;color:var(--purple);"></i>
             </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+          <div class="d-flex wrap gap-6 mt-8">
             <p style="font-size:11px;color:var(--text3);width:100%;">ไอคอนที่นิยมใช้:</p>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('file-text')">file-text</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('book-open')">book-open</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('leaf')">leaf</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('crown')">crown</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('zap')">zap</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('microscope')">microscope</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('users')">users</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('library')">library</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('star')">star</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('clipboard')">clipboard</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('folder')">folder</button>
-            <button class="filter-pill" style="font-size:11px;padding:4px 10px;" onclick="setDtIcon('award')">award</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('file-text')">file-text</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('book-open')">book-open</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('leaf')">leaf</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('crown')">crown</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('zap')">zap</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('microscope')">microscope</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('users')">users</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('library')">library</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('star')">star</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('clipboard')">clipboard</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('folder')">folder</button>
+            <button class="btn-xs filter-pill" onclick="setDtIcon('award')">award</button>
           </div>
         </div>
         <div>
           <label style="font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:var(--gap-tight);">สี</label>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--gap-tight);" id="dtColorPicker">
+          <div class="d-flex wrap gap-tight" id="dtColorPicker">
             <div class="color-swatch selected" style="background:var(--blue-bright);" data-color="var(--c-sky)" onclick="selectDtColor('var(--c-sky)',this)"></div>
             <div class="color-swatch" style="background:var(--c-violet);" data-color="var(--c-violet)" onclick="selectDtColor('var(--c-violet)',this)"></div>
             <div class="color-swatch" style="background:var(--emerald);" data-color="var(--emerald)" onclick="selectDtColor('var(--emerald)',this)"></div>
@@ -424,7 +424,7 @@
 <div id="reviewModal" class="modal-bg" onclick="if(event.target===this)closeModal('reviewModal')">
   <div class="modal-box" style="max-width:640px;">
     <div style="padding:24px;">
-      <div class="modal-header" style="margin-bottom:var(--gap-section);">
+      <div class="mb-section modal-header">
         <div class="modal-title-group">
           <div class="modal-title-icon" style="width:34px;height:34px;border-radius:10px;background:var(--purple-light);">
             <i data-lucide="eye" style="width:18px;height:18px;color:var(--purple);"></i>
@@ -434,7 +434,7 @@
             <p id="reviewModalSub" style="font-size:12px;color:var(--text2);margin-top:2px;"></p>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:var(--gap-tight);">
+        <div class="row-center-tight">
           <span id="reviewRoleBadge" style="font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;"></span>
           <button class="modal-close" onclick="closeModal('reviewModal')" aria-label="ปิด"><i data-lucide="x"></i></button>
         </div>
@@ -443,18 +443,18 @@
         <p style="font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--gap-tight);">รายวิชาที่ส่งมา — เลือกรายวิชาเพื่อตรวจ</p>
         <div id="multiFileList"></div>
       </div>
-      <div id="reviewWorkflowBar" style="margin-bottom:var(--gap-card);"></div>
-      <div id="reviewFileInfo" style="margin-bottom:var(--gap-card);padding:12px 14px;background:var(--bg);border-radius:12px;border:1px solid var(--border);">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);">
-          <div style="display:flex;align-items:center;gap:var(--gap-tight);min-width:0;">
+      <div class="mb-card" id="reviewWorkflowBar"></div>
+      <div class="mb-card p-12-14 bg-page r-lg b-line" id="reviewFileInfo">
+        <div class="d-flex ai-center jc-between gap-tight">
+          <div class="d-flex ai-center gap-tight minw-0">
             <i data-lucide="file" style="width:16px;height:16px;color:var(--text2);flex-shrink:0;"></i>
-            <span style="font-size:13px;font-weight:700;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="reviewFileName">-</span>
+            <span class="fs-md fw-700 c-text-dark ov-hidden ellipsis nowrap" id="reviewFileName">-</span>
           </div>
           <a id="reviewFileLink" href="#" target="_blank" style="font-size:12px;color:var(--purple);font-weight:700;display:flex;align-items:center;gap:4px;text-decoration:none;padding:5px 10px;background:var(--purple-light);border-radius:8px;border:1px solid var(--purple-mid);flex-shrink:0;">
             <i class="ico-xs" data-lucide="external-link"></i> เปิดไฟล์
           </a>
         </div>
-        <div style="margin-top:8px;font-size:11px;color:var(--text3);" id="reviewFileMeta"></div>
+        <div class="mt-8 fs-xs c-text3" id="reviewFileMeta"></div>
         <div id="reviewCourseInfo" style="display:none;margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
         <div id="reviewNoteBox" style="display:none;margin-top:8px;padding:8px 10px;background:var(--amber-light);border-radius:8px;border:1px solid var(--amber-mid);">
           <p style="font-size:12px;color:var(--amber-dark);font-weight:600;" id="reviewNoteText"></p>
@@ -466,7 +466,7 @@
           <span style="color:var(--red-bright);margin-left:4px;">* จำเป็นต้องกรอกก่อนกดยืนยัน</span>
         </label>
         <textarea id="adminNote" rows="2" placeholder="กรอกความคิดเห็นหรือหมายเหตุก่อนกดยืนยัน..." style="resize:none;"></textarea>
-        <div style="margin-top:12px;" id="adminSigPadWrap">
+        <div class="mt-12" id="adminSigPadWrap">
           <label class="t-field-label-md">
             ลายมือชื่อผู้ตรวจ
             <span style="color:var(--red-bright);margin-left:4px;">* จำเป็นต้องเซ็นก่อนกดยืนยัน</span>
@@ -474,7 +474,7 @@
           <div id="existingSigPreview" style="display:none;margin-bottom:var(--gap-tight);padding:8px 12px;background:var(--green-light);border:1.5px solid var(--green-mid);border-radius:10px;">
             <p style="font-size:11px;font-weight:700;color:var(--green-dark);margin-bottom:6px;">✓ ลายเซ็นของคุณที่เคยใช้ล่าสุด</p>
             <img id="existingSigImg" src="" alt="ลายเซ็นของคุณที่เคยใช้ล่าสุด" style="max-height:52px;object-fit:contain;display:block;">
-            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <div class="d-flex ai-center gap-8 mt-8 wrap">
               <button type="button" id="useExistingSigBtn" class="sigpad-mode-btn" style="font-size:11px;padding:5px 10px;" onclick="useMyExistingSignature()">
                 <i class="ico-xs" data-lucide="check"></i> ใช้ลายเซ็นนี้
               </button>
@@ -495,7 +495,7 @@
           <!-- โหมดวาดเอง -->
           <div id="adminSigDrawPane">
             <canvas id="adminSigCanvas" class="admin-sig-canvas" width="420" height="90" style="height:90px;"></canvas>
-            <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+            <div class="d-flex jc-end mt-4">
               <button type="button" onclick="clearAdminSignature()" style="padding:4px 12px;background:var(--border-soft);color:var(--text2);border:1px solid var(--border);border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">ล้างลายเซ็น</button>
             </div>
           </div>
@@ -538,7 +538,7 @@
       <p class="page-sub">ภาพรวมการส่งเอกสารประจำภาคเรียน</p>
     </div>
     <!-- Year & Sem -->
-    <div style="display:flex;align-items:center;gap:var(--gap-item);flex-wrap:wrap;">
+    <div class="d-flex ai-center gap-item wrap">
       <div style="display:flex;align-items:center;gap:6px;background:white;border:1.5px solid var(--border);border-radius:12px;padding:6px 10px;">
         <button onclick="changeYear(-1)" style="background:none;border:none;cursor:pointer;color:var(--purple);display:flex;padding:2px;" aria-label="ปีก่อนหน้า"><i class="ico-sm" data-lucide="chevron-left"></i></button>
         <span id="yearLabel" style="font-size:14px;font-weight:800;color:var(--text-dark);min-width:40px;text-align:center;"></span>
@@ -554,7 +554,7 @@
        (sub-tab-bar ถูกห่อด้วย div เพิ่มอีกชั้นเพื่อจัดวางคู่กับ subTabBadge ทำให้ root.parentElement
         ไม่ครอบคลุมถึง .tab-pane panels ด้านล่างอีกต่อไป ต้องระบุ scope ตรงๆ) -->
   <div data-subtab-scope>
-  <div style="display:flex;align-items:center;gap:var(--gap-card);flex-wrap:wrap;margin-bottom:var(--gap-section);">
+  <div class="d-flex ai-center gap-card wrap mb-section">
     <div class="sub-tab-bar purple scroll" id="portfolioSubtabBar">
       <button class="sub-tab active" data-tab="overview">
         <i class="ico-sm" data-lucide="layout-dashboard"></i> ภาพรวม
@@ -569,16 +569,16 @@
         <i class="ico-sm" data-lucide="list-checks"></i> จัดการหัวข้องาน
       </button>
     </div>
-    <span id="subTabBadge" style="font-size:11px;color:var(--text3);font-weight:600;"></span>
+    <span class="fs-xs c-text3 fw-600" id="subTabBadge"></span>
   </div>
 
   <!-- ══ SUB TAB: OVERVIEW ══ -->
-  <div id="panelOverview" class="tab-pane flex active" data-panel="overview" style="flex-direction:column;gap:var(--gap-section);">
+  <div id="panelOverview" class="flex-col gap-section tab-pane flex active" data-panel="overview">
 
     <!-- Charts Panel -->
     <div id="chartsPanel">
       <div style="display:grid;grid-template-columns:280px 1fr 1fr;gap:var(--gap-card);align-items:start;" class="charts-section-grid">
-        <div class="chart-card" style="display:flex;flex-direction:column;">
+        <div class="d-flex flex-col chart-card">
           <p class="chart-title">สถานะงานทั้งหมด</p>
           <p class="chart-sub">สัดส่วนสถานะเอกสารทุกประเภท</p>
           <div class="donut-wrap" style="height:220px;width:220px;margin:16px auto 4px;">
@@ -598,7 +598,7 @@
         <div class="chart-card">
           <p class="chart-title">ความครบถ้วนแต่ละประเภทงาน</p>
           <p class="chart-sub">จำนวนครูที่ส่งงานแต่ละประเภท</p>
-          <div id="docTypeBars" style="margin-top:4px;"></div>
+          <div class="mt-4" id="docTypeBars"></div>
         </div>
       </div>
       <style>
@@ -658,14 +658,14 @@
 
     <!-- Controls -->
     <div class="card" style="padding:16px 18px;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-item);justify-content:space-between;">
-        <div style="display:flex;gap:var(--gap-tight);flex-wrap:wrap;">
+      <div class="d-flex wrap ai-center gap-item jc-between">
+        <div class="d-flex gap-tight wrap">
           <button class="filter-pill active" id="filterAll" onclick="setFilter('all')">ทั้งหมด</button>
           <button class="filter-pill" id="filterIncomplete" onclick="setFilter('incomplete')">ยังไม่ครบ</button>
           <button class="filter-pill" id="filterComplete" onclick="setFilter('complete')">ส่งครบแล้ว</button>
           <button class="filter-pill" id="filterPending" onclick="setFilter('pending')">รอตรวจ</button>
         </div>
-        <div style="display:flex;gap:var(--gap-tight);">
+        <div class="d-flex gap-tight">
           <button class="view-btn active" id="viewList" onclick="setView('list')">
             <i class="ico-sm" data-lucide="layout-list"></i> รายครู
           </button>
@@ -678,15 +678,15 @@
         <span style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-right:4px;">กลุ่มสาระ:</span>
         <button class="filter-pill active" id="grpAll" onclick="setGroup('all')">ทั้งหมด</button>
       </div>
-      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;" id="docFilterBar">
+      <div class="mt-10 d-flex wrap gap-6 ai-center" id="docFilterBar">
         <span style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-right:4px;">รายการงาน:</span>
         <button class="filter-pill active" id="docAll" onclick="setDocFilter('all')">ทั้งหมด</button>
       </div>
-      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;" id="reviewStatusFilterBar">
+      <div class="mt-10 d-flex wrap gap-6 ai-center" id="reviewStatusFilterBar">
         <span style="font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-right:4px;">สถานะการตรวจ:</span>
         <button class="filter-pill active" id="rsAll" onclick="setReviewStatusFilter('all')">ทั้งหมด</button>
       </div>
-      <div style="margin-top:10px;">
+      <div class="mt-10">
         <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อครู หรืออีเมล..." style="max-width:360px;" oninput="renderView()">
       </div>
     </div>
@@ -703,27 +703,27 @@
   <!-- ══ SUB TAB: GROUP SUMMARY ══ -->
   <div id="panelGroup" class="tab-pane flex" data-panel="group" style="flex-direction:column;gap:16px;">
     <div class="card" style="padding:20px 22px;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--gap-item);margin-bottom:var(--gap-section);">
+      <div class="d-flex ai-start jc-between wrap gap-item mb-section">
         <div>
           <h2 style="font-size:17px;font-weight:800;color:var(--text-dark);margin-bottom:2px;">เปรียบเทียบรายกลุ่มสาระ</h2>
           <p class="t-caption">จำนวนงานที่ส่ง แยกตามสถานะ</p>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:var(--gap-tight);align-items:center;" id="groupChartLegend"></div>
+        <div class="d-flex wrap gap-tight ai-center" id="groupChartLegend"></div>
       </div>
       <div id="groupBarChart" style="overflow-x:auto;"></div>
     </div>
     <div class="card" style="padding:20px 22px;">
-      <div style="display:flex;align-items:center;gap:var(--gap-card);flex-wrap:wrap;margin-bottom:var(--gap-section);">
-        <div style="display:flex;align-items:center;gap:var(--gap-tight);">
+      <div class="d-flex ai-center gap-card wrap mb-section">
+        <div class="row-center-tight">
           <i data-lucide="layers" style="width:16px;height:16px;color:var(--purple);flex-shrink:0;"></i>
-          <label style="font-size:13px;font-weight:700;color:var(--text-dark);white-space:nowrap;">เลือกกลุ่มสาระ:</label>
+          <label class="fs-md fw-700 c-text-dark nowrap">เลือกกลุ่มสาระ:</label>
         </div>
         <select id="groupSelectDropdown" onchange="renderGroupDetail()" style="font-family:'Sarabun',sans-serif;border:1.5px solid var(--border);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;color:var(--text);background:white;cursor:pointer;min-width:220px;">
           <option value="">-- เลือกกลุ่มสาระ --</option>
         </select>
       </div>
       <div id="groupDetailContent">
-        <div style="text-align:center;padding:40px;color:var(--text3);">
+        <div class="empty-pad-lg">
           <i data-lucide="mouse-pointer-click" style="width:32px;height:32px;margin-bottom:10px;display:block;margin-left:auto;margin-right:auto;"></i>
           <p style="font-size:13px;font-weight:700;">เลือกกลุ่มสาระด้านบนเพื่อดูรายละเอียด</p>
         </div>
@@ -734,7 +734,7 @@
   <!-- ══ SUB TAB: DOC TYPE MANAGER ══ -->
   <div id="panelDocTypes" class="tab-pane flex" data-panel="doctypes" style="flex-direction:column;gap:16px;">
     <div class="card" style="padding:20px 22px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--gap-card);flex-wrap:wrap;margin-bottom:var(--gap-section);">
+      <div class="d-flex ai-center jc-between gap-card wrap mb-section">
         <div>
           <h2 style="font-size:17px;font-weight:800;color:var(--text-dark);">จัดการหัวข้อการส่งงาน</h2>
           <p style="font-size:12px;color:var(--text2);margin-top:2px;">เพิ่ม / แก้ไข / ลบ หัวข้องานที่ครูต้องส่งในแต่ละภาคเรียน · ลากเพื่อเรียงลำดับ</p>
@@ -743,8 +743,8 @@
           <i class="ico-md" data-lucide="plus"></i> เพิ่มหัวข้องาน
         </button>
       </div>
-      <div id="docTypeList" style="display:flex;flex-direction:column;gap:var(--gap-tight);">
-        <div style="text-align:center;padding:40px;color:var(--text3);">
+      <div class="d-flex flex-col gap-tight" id="docTypeList">
+        <div class="empty-pad-lg">
           <i data-lucide="loader" style="width:24px;height:24px;animation:spin .8s linear infinite;margin-bottom:var(--gap-tight);"></i>
           <p style="font-size:13px;">กำลังโหลด...</p>
         </div>
@@ -762,7 +762,7 @@
   <!-- ══ SUB TAB: INDIVIDUAL TEACHER ══ -->
   <div id="panelTeacher" class="tab-pane flex" data-panel="teacher" style="flex-direction:column;gap:16px;">
     <div class="card" style="padding:18px 20px;">
-      <div style="display:flex;align-items:center;gap:var(--gap-card);flex-wrap:wrap;">
+      <div class="d-flex ai-center gap-card wrap">
         <div style="flex:1;min-width:220px;position:relative;">
           <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text3);pointer-events:none;"></i>
           <input type="text" id="teacherSearchInput" placeholder="พิมพ์ชื่อครู หรืออีเมล เพื่อค้นหา..." style="padding-left:36px;width:100%;" oninput="renderTeacherDropdown()">
@@ -823,11 +823,11 @@
         <div class="chart-card">
           <p class="chart-title">สถานะแต่ละประเภทงาน</p>
           <p class="chart-sub">ความคืบหน้าการตรวจสอบแต่ละหัวข้อ</p>
-          <div id="teacherDocBars" style="margin-top:4px;"></div>
+          <div class="mt-4" id="teacherDocBars"></div>
         </div>
       </div>
       <div class="card" style="padding:18px 20px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--gap-card);flex-wrap:wrap;gap:var(--gap-tight);">
+        <div class="d-flex ai-center jc-between mb-card wrap gap-tight">
           <h3 style="font-size:15px;font-weight:800;color:var(--text-dark);">รายละเอียดการส่งงาน & บันทึกข้อความ</h3>
           <span id="teacherSubCount" style="font-size:12px;color:var(--purple);font-weight:700;background:var(--purple-light);padding:3px 12px;border-radius:20px;"></span>
         </div>
@@ -855,11 +855,11 @@
 
     <!-- Toolbar -->
     <div class="memo-no-print" style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg);border-radius:4px 4px 0 0;">
-      <div style="display:flex;align-items:center;gap:var(--gap-tight);">
+      <div class="row-center-tight">
         <i data-lucide="file-signature" style="width:15px;height:15px;color:var(--purple);"></i>
-        <span style="font-size:13px;font-weight:800;color:var(--text);">บันทึกข้อความราชการ</span>
+        <span class="fs-md fw-800 c-text">บันทึกข้อความราชการ</span>
       </div>
-      <div style="display:flex;gap:var(--gap-tight);align-items:center;">
+      <div class="row-center-tight">
         <button onclick="window.print()" style="padding:8px 18px;background:var(--purple);color:white;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'Sarabun',sans-serif;">
           <i data-lucide="printer" style="width:13px;height:13px;"></i> พิมพ์
         </button>
@@ -882,17 +882,17 @@
       text-justify:inter-character;
     ">
       <!-- ตราครุฑ + บันทึกข้อความ -->
-      <div style="display:flex;align-items:center;justify-content:center;margin-bottom:4px;position:relative;">
+      <div class="d-flex ai-center jc-center mb-4 pos-rel">
         <img src="https://firebasestorage.googleapis.com/v0/b/np-webapp-74616.firebasestorage.app/o/img%2Fkrut.jpeg?alt=media&token=dd3ea7ba-a2b6-478c-a516-418fbab4584b" style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:75px;height:75px;object-fit:contain;" alt="ตราครุฑ"/>
         <span style="font-size:20pt;font-weight:800;letter-spacing:2px;line-height:75px;">บันทึกข้อความ</span>
       </div>
 
-      <div style="margin-top:6px;text-align:left;">
+      <div class="mt-6 ta-left">
         <span style="font-size:16pt;font-weight:800;">ส่วนราชการ</span>
         <span style="font-size:12pt;margin-left:6px;">โรงเรียนหนองกี่พิทยาคม&nbsp;&nbsp;อำเภอหนองกี่&nbsp;&nbsp;จังหวัดบุรีรัมย์</span>
       </div>
 
-      <div style="display:flex;text-align:left;">
+      <div class="d-flex ta-left">
         <div style="flex:0 0 80mm;">
           <span style="font-size:16pt;font-weight:800;">ที่</span>
           <span style="font-size:12pt;margin-left:6px;" id="adminMemoPrintRef"></span>
@@ -903,12 +903,12 @@
         </div>
       </div>
 
-      <div style="text-align:left;">
+      <div class="ta-left">
         <span style="font-size:16pt;font-weight:800;">เรื่อง</span>
         <span style="font-size:12pt;margin-left:6px;" id="adminMemoPrintSubject"></span>
       </div>
 
-      <div style="margin-top:4px;text-align:left;">
+      <div class="mt-4 ta-left">
         <span style="font-size:16pt;font-weight:800;">เรียน</span>
         <span style="font-size:12pt;margin-left:6px;" id="adminMemoPrintTo"></span>
       </div>
@@ -944,10 +944,10 @@
       <div class="mb-section">
         <p style="font-size:14pt;font-weight:800;margin-bottom:var(--gap-tight);">ความเห็นหัวหน้ากลุ่มสาระการเรียนรู้</p>
         <div id="adminPage2HeadNote" style="min-height:60px;padding-bottom:4px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="adminPage2HeadSigImg" src="" alt="ลายเซ็นหัวหน้ากลุ่มสาระการเรียนรู้" style="display:none;max-height:44px;object-fit:contain;">
             </div>
             <p id="adminPage2HeadSign" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -959,10 +959,10 @@
       <div class="mb-section">
         <p style="font-size:14pt;font-weight:800;margin-bottom:var(--gap-tight);">ความคิดเห็นของกลุ่มวิชาการ</p>
         <div id="adminPage2AssistantNote" style="min-height:60px;padding-bottom:4px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="adminPage2AssistantSigImg" src="" alt="ลายเซ็นผู้ช่วยผู้อำนวยการกลุ่มวิชาการ" style="display:none;max-height:44px;object-fit:contain;">
             </div>
             <p id="adminPage2AssistantSign" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -970,10 +970,10 @@
           </div>
         </div>
         <div id="adminPage2DeputyNote" style="min-height:60px;padding-bottom:4px;margin-top:20px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="adminPage2DeputySigImg" src="" alt="ลายเซ็นรองผู้อำนวยการกลุ่มวิชาการ" style="display:none;max-height:44px;object-fit:contain;">
             </div>
             <p id="adminPage2DeputySign" style="font-size:12pt;margin:0;line-height:1.6;"></p>
@@ -985,10 +985,10 @@
       <div>
         <p style="font-size:14pt;font-weight:800;margin-bottom:var(--gap-tight);">ความคิดเห็นผู้อำนวยการโรงเรียน</p>
         <div id="adminPage2DirectorNote" style="min-height:60px;padding-bottom:4px;font-size:12pt;white-space:pre-wrap;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-          <div style="text-align:center;min-width:240px;">
+        <div class="row-end-mt">
+          <div class="minw-240-center">
             <div style="font-size:12pt;">ลงชื่อ</div>
-            <div style="height:40px;display:flex;align-items:center;justify-content:center;">
+            <div class="box-center-40">
               <img id="adminPage2DirectorSigImg" src="" alt="ลายเซ็นผู้อำนวยการโรงเรียน" style="display:none;max-height:44px;object-fit:contain;">
             </div>
             <p id="adminPage2DirectorSign" style="font-size:12pt;margin:0;line-height:1.6;"></p>

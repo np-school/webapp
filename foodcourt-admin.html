@@ -202,25 +202,25 @@
         <div class="u-camber rec-entry-headcol" title="หักเข้าบัญชีร้านน้ำโรงเรียน">หักเข้าบัญชี<br>ร้านน้ำโรงเรียน</div>
                 <div class="u-cfc-orange rec-entry-headcol" title="หักเข้าบัญชี Food Court">หักเข้าบัญชี<br>Food Court</div>
       </div>
-      <div id="modalEntryRecAll" style="display:flex;flex-direction:column;gap:var(--gap-tight);margin-bottom:var(--gap-section)"></div>
+      <div class="d-flex flex-col gap-tight mb-section" id="modalEntryRecAll"></div>
     </div>
 
     <div class="u-dflex-aicenter-ggap-tight-mb10px">
       <span class="u-bggreen-lt-cgreen badge">อื่นๆ</span>
       <span class="u-fs13px-fw800-ctext">รายรับอื่นๆ</span>
     </div>
-    <div id="modalExtraIncome" class="u-fdcolumn-mbgap-tight" style="display:flex;gap:var(--gap-tight);"></div>
+    <div id="modalExtraIncome" class="d-flex gap-tight u-fdcolumn-mbgap-tight"></div>
     <button class="u-b2025b3 upload-area" onclick="addModalExtraRow('income')">+ เพิ่มรายรับอื่นๆ</button>
 
     <div class="u-dflex-aicenter-ggap-tight-mb10px">
       <span class="u-bgred-lt-cred badge">อื่นๆ</span>
       <span class="u-fs13px-fw800-ctext">รายจ่ายอื่นๆ</span>
     </div>
-    <div id="modalExtraExpense" class="u-fdcolumn-mbgap-tight" style="display:flex;gap:var(--gap-tight);"></div>
+    <div id="modalExtraExpense" class="d-flex gap-tight u-fdcolumn-mbgap-tight"></div>
     <button class="u-b2025b3 upload-area" onclick="addModalExtraRow('expense')">+ เพิ่มรายจ่ายอื่นๆ</button>
 
     <div class="u-mb0 sum-bar" id="modalSumBar"></div>
-    <div style="display:flex;gap:var(--gap-tight);justify-content:flex-end;margin-top:16px">
+    <div class="d-flex gap-tight jc-end mt-16">
       <button class="btn btn-ghost" onclick="closeAddModal()">ยกเลิก</button>
       <button class="btn btn-primary" onclick="saveModalEntry()">บันทึก</button>
     </div>
@@ -240,7 +240,7 @@
       <button class="modal-close" onclick="closeShopCountModal()" aria-label="ปิด"><i data-lucide="x"></i></button>
     </div>
     <div style="background:var(--bg);border-radius:12px;padding:14px;margin-bottom:var(--gap-section);font-size:13px;color:var(--text2)">
-      คำนวณจากจำนวนร้านค้า × <strong style="color:var(--text)">50 บาท/ร้าน</strong>
+      คำนวณจากจำนวนร้านค้า × <strong class="c-text">50 บาท/ร้าน</strong>
     </div>
     <div class="u-mbgap-card form-group">
       <label>วันที่</label>
@@ -275,7 +275,7 @@
         </div>
         <div>
           <div class="modal-title" id="quickLogTitle">บันทึกรายการ</div>
-          <div id="quickLogTypeBadge" style="margin-top:4px"></div>
+          <div class="mt-4" id="quickLogTypeBadge"></div>
         </div>
       </div>
       <button class="modal-close" onclick="closeQuickLogModal()" aria-label="ปิด"><i data-lucide="x"></i></button>
@@ -344,7 +344,7 @@
               <div id="lastUpdatedChip" class="chip" style="display:none;">บันทึกล่าสุด: <span id="lastUpdated"></span></div>
             </div>
           </div>
-          <div style="display:flex;gap:var(--gap-tight);flex-wrap:wrap">
+          <div class="d-flex gap-tight wrap">
             <button class="btn btn-ghost" onclick="exportCSV()">ส่งออก CSV</button>
             <button class="btn btn-primary" onclick="openAddModal()">+ เพิ่มรายการ</button>
           </div>
@@ -356,7 +356,7 @@
         <!-- Charts -->
         <div class="u-mbgap-section">
           <div class="card">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--gap-tight);margin-bottom:var(--gap-card)">
+            <div class="d-flex ai-center jc-between wrap gap-tight mb-card">
               <div class="u-mb0 card-title">กราฟรายรับ – รายจ่ายรายวัน</div>
               <div class="period-tabs">
                 <button class="ptab active" onclick="setPeriod('week',this)">สัปดาห์นี้</button>
@@ -384,12 +384,12 @@
 
         <!-- RECURRING SUMMARY SECTION ON DASHBOARD -->
         <div class="u-mbgap-section card">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--gap-item);margin-bottom:var(--gap-section)">
+          <div class="d-flex ai-center jc-between wrap gap-item mb-section">
             <div>
               <div class="u-mb2px card-title">สรุปรายการประจำ</div>
-              <div style="font-size:11px;color:var(--text2)">รายรับ – รายจ่ายจากรายการประจำตามช่วงเวลา</div>
+              <div class="t-meta-plain">รายรับ – รายจ่ายจากรายการประจำตามช่วงเวลา</div>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <div class="d-flex gap-6 ai-center wrap">
               <div class="period-tabs" id="recPeriodTabs">
                 <button class="ptab active" onclick="setRecPeriod('day',this)">วันนี้</button>
                 <button class="ptab" onclick="setRecPeriod('week',this)">สัปดาห์นี้</button>
@@ -406,15 +406,15 @@
           <!-- Income list -->
           <div class="rec-section-grid">
             <div>
-              <div class="rec-col-label" style="color:var(--green);margin-bottom:10px">
+              <div class="c-green mb-10 rec-col-label">
                 <div class="rec-col-ico" style="background:var(--green-light);font-size:13px">+</div>
                 รายรับประจำ
               </div>
               <div id="dashRecIncome"></div>
             </div>
             <div>
-              <div class="rec-col-label" style="color:var(--red);margin-bottom:10px">
-                <div class="rec-col-ico" style="background:var(--red-light);font-size:13px">−</div>
+              <div class="c-red mb-10 rec-col-label">
+                <div class="bg-red-light fs-md rec-col-ico">−</div>
                 รายจ่ายประจำ
               </div>
               <div id="dashRecExpense"></div>
@@ -463,7 +463,7 @@
         <!-- Monthly Chart (แสดงเมื่อเลือกเดือน) -->
         <div id="monthlyChartWrap" class="u-mbgap-section" style="display:none;">
           <div class="card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--gap-card);flex-wrap:wrap;gap:var(--gap-tight)">
+            <div class="d-flex ai-center jc-between mb-card wrap gap-tight">
               <div class="u-mb0 card-title" id="monthlyChartTitle">สรุปรายได้เดือนนี้</div>
               <div id="monthlyChartKpi" style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px"></div>
             </div>
@@ -646,7 +646,7 @@
             <button class="u-f72b19a upload-area" onclick="addExtraEntryRow('expense')">+ เพิ่มรายจ่ายอื่นๆ</button>
 
             <div class="u-mb0 sum-bar" id="entrySumBar"></div>
-            <div style="display:flex;justify-content:flex-end;margin-top:18px">
+            <div class="d-flex jc-end mt-18">
               <button class="btn btn-primary" onclick="saveDailyEntry()">บันทึกรายวัน</button>
             </div>
           </div>
@@ -654,10 +654,10 @@
 
         <!-- Panel: Recurring -->
         <div class="tab-pane" data-panel="recurring" id="panelMgmtRecurring">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--gap-section);flex-wrap:wrap;gap:var(--gap-item)">
+          <div class="d-flex ai-center jc-between mb-section wrap gap-item">
             <div>
               <div style="font-size:15px;font-weight:800;color:var(--text)">รายการประจำทั้งหมด</div>
-              <div style="font-size:12px;color:var(--text2);margin-top:2px">คลิกที่รายการเพื่อแก้ไขหรือลบ</div>
+              <div class="fs-sm c-text2 mt-2">คลิกที่รายการเพื่อแก้ไขหรือลบ</div>
             </div>
             <button class="btn btn-primary btn-sm" onclick="fcManageSubtabs.activate('addnew')">+ เพิ่มรายการประจำ</button>
           </div>
@@ -732,7 +732,7 @@
               <label>คำอธิบาย</label>
               <input type="text" id="recDesc" placeholder="รายละเอียดเพิ่มเติม...">
             </div>
-            <div style="display:flex;justify-content:flex-end;gap:var(--gap-item)">
+            <div class="d-flex jc-end gap-item">
               <button class="btn btn-ghost" id="recCancelBtn" style="display:none" onclick="cancelRecEdit()">ยกเลิก</button>
               <button class="btn btn-primary" id="recSaveBtn" onclick="saveRecurring()">บันทึก</button>
             </div>

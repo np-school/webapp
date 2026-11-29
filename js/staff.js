@@ -80,7 +80,7 @@ function renderStaff() {
     return '<tr>' +
       '<td style="color:var(--text3);font-size:12px;">' + (idx + 1) + '</td>' +
       '<td>' +
-        '<div style="display:flex;align-items:center;gap:var(--gap-item);">' +
+        '<div class="d-flex ai-center gap-item">' +
           '<div class="avatar-initials" style="background:' + avatarColor + ';">' + initials + '</div>' +
           '<div>' +
             '<a href="javascript:void(0)" onclick="openSarModal(\'' + s.id + '\',\'' + esc(s.email||'') + '\')" ' +
@@ -97,13 +97,13 @@ function renderStaff() {
       '</td>' +
       '<td><span class="group-badge" data-group="' + esc2(s.group||'') + '">' + esc2(groupLabel) + '</span></td>' +
       '<td class="hide-mobile">' +
-        (s.email ? '<a href="mailto:' + esc2(s.email) + '" style="color:var(--accent);font-weight:600;font-size:12px;text-decoration:none;">' + esc2(s.email) + '</a>' : '<span style="color:var(--border-mid);">-</span>') +
+        (s.email ? '<a class="c-accent fw-600 fs-sm no-underline" href="mailto:' + esc2(s.email) + '">' + esc2(s.email) + '</a>' : '<span style="color:var(--border-mid);">-</span>') +
       '</td>' +
       '<td class="hide-mobile" style="font-size:12px;">' +
-        (s.phone ? '<a href="tel:' + esc2(s.phone) + '" style="color:var(--accent);text-decoration:none;font-weight:600;">' + esc2(s.phone) + '</a>' : '<span style="color:var(--border-mid);">-</span>') +
+        (s.phone ? '<a class="c-accent no-underline fw-600" href="tel:' + esc2(s.phone) + '">' + esc2(s.phone) + '</a>' : '<span style="color:var(--border-mid);">-</span>') +
       '</td>' +
       '<td>' +
-        '<div style="display:flex;gap:5px;justify-content:center;">' +
+        '<div class="d-flex gap-5 jc-center">' +
           (canWrite ? '<button class="btn-icon" onclick="openEditModal(\'' + s.id + '\')" title="แก้ไข"><i data-lucide="pencil" style="width:13px;height:13px;"></i></button>' : '') +
           (canWrite ? '<button class="btn-icon red" onclick="openDeleteModal(\'' + s.id + '\',\'' + esc(s.name) + '\')" title="ลบ"><i data-lucide="trash-2" style="width:13px;height:13px;"></i></button>' : '<span style="font-size:11px;color:var(--border-mid);">-</span>') +
         '</div>' +

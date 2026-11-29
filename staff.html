@@ -75,17 +75,17 @@
         <div>
           <div class="page-title-row">
             <div class="page-icon" style="background:linear-gradient(135deg,var(--purple),var(--purple-mid));">
-              <i data-lucide="users" style="width:20px;height:20px;color:white;"></i>
+              <i class="ico-lg c-white" data-lucide="users"></i>
             </div>
             <h1 class="page-title">จัดการข้อมูลบุคลากร</h1>
           </div>
           <p class="page-sub">รายชื่อครูและบุคลากรโรงเรียนหนองกี่พิทยาคม</p>
         </div>
-        <div style="display:flex;gap:var(--gap-item);flex-wrap:wrap;">
-          <button class="btn-secondary write-gated" onclick="downloadTemplate()" style="display:flex;align-items:center;gap:6px;" title="ดาวน์โหลดไฟล์ตัวอย่าง CSV">
+        <div class="d-flex gap-item wrap">
+          <button class="d-flex ai-center gap-6 btn-secondary write-gated" onclick="downloadTemplate()" title="ดาวน์โหลดไฟล์ตัวอย่าง CSV">
             <i class="ico-sm" data-lucide="file-down"></i> <span class="hide-mobile">Template</span> CSV
           </button>
-          <button class="btn-secondary write-gated" onclick="openImportModal()" style="display:flex;align-items:center;gap:6px;">
+          <button class="d-flex ai-center gap-6 btn-secondary write-gated" onclick="openImportModal()">
             <i class="ico-sm" data-lucide="upload"></i> นำเข้าจาก CSV
           </button>
           <button class="btn-primary write-gated" onclick="openAddModal()">
@@ -98,33 +98,33 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--gap-card);margin-bottom:var(--gap-section);" class="stat-grid">
         <div class="stat-card">
           <div style="width:42px;height:42px;background:var(--accent-tint);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i data-lucide="users" style="width:20px;height:20px;color:var(--accent);"></i>
+            <i class="ico-lg c-accent" data-lucide="users"></i>
           </div>
-          <div><p style="font-size:10px;color:var(--text2);font-weight:700;">บุคลากรทั้งหมด</p><p id="statTotal" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
+          <div><p class="t-hint-bold">บุคลากรทั้งหมด</p><p id="statTotal" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
         </div>
         <div class="stat-card">
           <div style="width:42px;height:42px;background:var(--role-academic-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i data-lucide="graduation-cap" style="width:20px;height:20px;color:var(--c-green-deep);"></i>
+            <i class="ico-lg c-green-deep" data-lucide="graduation-cap"></i>
           </div>
-          <div><p style="font-size:10px;color:var(--text2);font-weight:700;">กลุ่มสาระฯ</p><p id="statAcademic" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
+          <div><p class="t-hint-bold">กลุ่มสาระฯ</p><p id="statAcademic" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
         </div>
         <div class="stat-card">
           <div style="width:42px;height:42px;background:var(--yellow-light);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i data-lucide="banknote" style="width:20px;height:20px;color:var(--amber);"></i>
           </div>
-          <div><p style="font-size:10px;color:var(--text2);font-weight:700;">เจ้าหน้าที่</p><p id="statBudget" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
+          <div><p class="t-hint-bold">เจ้าหน้าที่</p><p id="statBudget" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
         </div>
         <div class="stat-card">
           <div style="width:42px;height:42px;background:#fce7f3;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i data-lucide="crown" style="width:20px;height:20px;color:#be185d;"></i>
           </div>
-          <div><p style="font-size:10px;color:var(--text2);font-weight:700;">ผู้บริหาร</p><p id="statAdmin" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
+          <div><p class="t-hint-bold">ผู้บริหาร</p><p id="statAdmin" style="font-size:24px;font-weight:800;line-height:1;color:var(--text-dark);">0</p></div>
         </div>
       </div>
 
       <!-- Search & Filter -->
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--gap-card);margin-bottom:var(--gap-section);">
-        <div style="display:flex;gap:var(--gap-tight);flex-wrap:wrap;">
+      <div class="d-flex ai-center jc-between wrap gap-card mb-section">
+        <div class="d-flex gap-tight wrap">
           <button class="filter-pill active" onclick="setFilter('all',this)">ทั้งหมด</button>
           <button class="filter-pill" onclick="setFilter('วิทยาศาสตร์',this)">วิทยาศาสตร์</button>
           <button class="filter-pill" onclick="setFilter('เทคโนโลยี',this)">เทคโนโลยี</button>
@@ -139,8 +139,8 @@
           <button class="filter-pill" onclick="setFilter('ผู้บริหาร',this)">ผู้บริหาร</button>
           <button class="filter-pill" onclick="setFilter('เจ้าหน้าที่',this)">เจ้าหน้าที่</button>
         </div>
-        <div style="display:flex;gap:var(--gap-tight);align-items:center;">
-          <div style="position:relative;">
+        <div class="row-center-tight">
+          <div class="pos-rel">
             <i data-lucide="search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text3);"></i>
             <input type="text" id="searchInput" placeholder="ค้นหาชื่อ อีเมล ตำแหน่ง..." oninput="renderStaff()"
               style="padding-left:32px;max-width:260px;padding-top:9px;padding-bottom:9px;font-size:13px;">
@@ -153,7 +153,7 @@
       </div>
 
       <!-- Table -->
-      <div class="card" style="overflow:hidden;">
+      <div class="ov-hidden card">
         <div style="overflow-x:auto;">
           <table class="data-table">
             <thead>
@@ -177,7 +177,7 @@
             <i data-lucide="users" style="width:28px;height:28px;color:var(--text3);"></i>
           </div>
           <p style="font-weight:700;color:var(--text-mid);font-size:15px;margin-bottom:6px;">ยังไม่มีข้อมูลบุคลากร</p>
-          <p style="font-size:13px;color:var(--text3);">เพิ่มบุคลากรด้วยตนเอง หรือนำเข้าจากไฟล์ CSV</p>
+          <p class="fs-md c-text3">เพิ่มบุคลากรด้วยตนเอง หรือนำเข้าจากไฟล์ CSV</p>
         </div>
       </div>
       <div id="staffCountLabel" style="font-size:12px;color:var(--text3);text-align:right;margin-top:-10px;"></div>
@@ -189,8 +189,8 @@
   <div class="modal-box">
     <div class="modal-header" style="margin-bottom:22px;">
       <div class="modal-title-group">
-        <div class="modal-title-icon" style="background:var(--accent-tint);">
-          <i data-lucide="user-cog" style="color:var(--accent);"></i>
+        <div class="bg-accent-tint modal-title-icon">
+          <i class="c-accent" data-lucide="user-cog"></i>
         </div>
         <div>
           <h3 id="staffModalTitle" style="font-size:16px;font-weight:800;color:var(--text);">เพิ่มบุคลากร</h3>
@@ -201,11 +201,11 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-card);">
       <div style="grid-column:1/-1;">
-        <label class="t-field-label">ชื่อ-นามสกุล <span style="color:var(--red);">*</span></label>
+        <label class="t-field-label">ชื่อ-นามสกุล <span class="c-red">*</span></label>
         <input type="text" id="fName" placeholder="นาย/นาง/นางสาว ชื่อ นามสกุล">
       </div>
       <div>
-        <label class="t-field-label">ตำแหน่ง <span style="color:var(--red);">*</span></label>
+        <label class="t-field-label">ตำแหน่ง <span class="c-red">*</span></label>
         <input type="text" id="fPosition" placeholder="เช่น ครู, ครูชำนาญการ, ครูชำนาญการพิเศษ">
       </div>
       <div>
@@ -221,7 +221,7 @@
         </select>
       </div>
       <div>
-        <label class="t-field-label">กลุ่มสาระ / กลุ่มงาน <span style="color:var(--red);">*</span></label>
+        <label class="t-field-label">กลุ่มสาระ / กลุ่มงาน <span class="c-red">*</span></label>
         <select id="fGroup">
           <option value="">-- เลือกกลุ่มสาระ / กลุ่มงาน --</option>
           <option value="วิทยาศาสตร์">วิทยาศาสตร์</option>
@@ -278,10 +278,10 @@
 <!-- ══ Modal: Import CSV ══ -->
 <div id="importModal" class="modal-bg" onclick="if(event.target===this)closeModal('importModal')">
   <div class="modal-box wide">
-    <div class="modal-header" style="margin-bottom:var(--gap-section);">
+    <div class="mb-section modal-header">
       <div class="modal-title-group">
-        <div class="modal-title-icon" style="background:var(--accent-tint);">
-          <i data-lucide="file-spreadsheet" style="color:var(--accent);"></i>
+        <div class="bg-accent-tint modal-title-icon">
+          <i class="c-accent" data-lucide="file-spreadsheet"></i>
         </div>
         <div>
           <h3 style="font-size:16px;font-weight:800;color:var(--text);">นำเข้าข้อมูลจาก CSV / Google Sheets</h3>
@@ -340,7 +340,7 @@
 
     <!-- Preview -->
     <div id="importPreview" style="display:none;margin-top:16px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="d-flex ai-center jc-between mb-10">
         <p style="font-size:13px;font-weight:700;color:var(--text);">ตัวอย่างข้อมูล (<span id="previewCount">0</span> รายการ)</p>
         <button onclick="clearImport()" style="background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer;text-decoration:underline;">ล้างข้อมูล</button>
       </div>
@@ -367,7 +367,7 @@
 <!-- ══ Modal: Delete ══ -->
 <div id="deleteModal" class="modal-bg" onclick="if(event.target===this)closeModal('deleteModal')">
   <div class="modal-box" style="max-width:400px;">
-    <div style="display:flex;align-items:center;gap:var(--gap-card);margin-bottom:var(--gap-section);">
+    <div class="d-flex ai-center gap-card mb-section">
       <div style="width:40px;height:40px;background:var(--red-light);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <i data-lucide="trash-2" style="width:18px;height:18px;color:var(--red);"></i>
       </div>
@@ -401,7 +401,7 @@
       <!-- name + tags -->
       <div class="flex-fill">
         <div id="sarModalName" style="font-size:15px;font-weight:800;color:white;line-height:1.2;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        <div class="d-flex wrap gap-4">
           <span id="sarModalPosition" style="font-size:10px;font-weight:700;color:rgba(255,255,255,.75);background:rgba(255,255,255,.14);padding:1px 8px;border-radius:20px;"></span>
           <span id="sarModalGroup"    style="font-size:10px;font-weight:700;color:rgba(255,255,255,.75);background:rgba(255,255,255,.14);padding:1px 8px;border-radius:20px;"></span>
         </div>

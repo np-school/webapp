@@ -669,7 +669,7 @@ function renderGroupView(){
     html+='<div style="background:'+g.bg+';padding:14px 18px;border-bottom:1px solid '+g.border+';display:flex;align-items:center;gap:var(--gap-item);">';
     html+='<div style="width:34px;height:34px;background:'+g.color+'22;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">';
     html+='<i data-lucide="'+g.icon+'" style="width:16px;height:16px;color:'+g.color+';"></i></div>';
-    html+='<div style="flex:1;min-width:0;">';
+    html+='<div class="flex-fill">';
     html+='<p style="font-weight:800;font-size:14px;color:'+g.color+';">'+g.label+'</p>';
     html+='<p style="font-size:11px;color:var(--text2);">'+g.subtitle+'</p></div>';
     html+='<span style="font-size:11px;font-weight:800;background:'+g.color+';color:white;padding:2px 9px;border-radius:20px;flex-shrink:0;">'+members.length+' คน</span>';
@@ -705,7 +705,7 @@ function renderAdminMiniCard(a, isSuperCard){
 
   var actions='';
   if(!isSA){
-    actions='<div style="display:flex;gap:5px;flex-shrink:0;">' +
+    actions='<div class="d-flex gap-5 shrink-0">' +
       '<button class="btn-icon" onclick="openEditModal(\''+esc(a.email)+'\')" title="แก้ไขสิทธิ์"><i data-lucide="settings-2" style="width:13px;height:13px;"></i></button>' +
       '<button class="btn-icon danger" onclick="openDeleteModal(\''+esc(a.email)+'\')" title="ลบ Admin"><i data-lucide="trash-2" style="width:13px;height:13px;"></i></button>' +
       '</div>';
@@ -713,13 +713,13 @@ function renderAdminMiniCard(a, isSuperCard){
 
   return '<div style="display:flex;align-items:flex-start;gap:var(--gap-item);padding:10px;border:1px solid var(--bg-alt);border-radius:10px;background:white;transition:border-color .15s;" onmouseenter="this.style.borderColor=\'var(--accent-light)\'" onmouseleave="this.style.borderColor=\'var(--bg-alt)\'">' +
     '<img src="'+ph+'" alt="'+esc2(a.data.name||a.email)+'" style="width:38px;height:38px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;" onerror="this.src=\'https://ui-avatars.com/api/?name=A&background=7c3aed&color=fff&size=64\'">' +
-    '<div style="flex:1;min-width:0;">' +
+    '<div class="flex-fill">' +
       '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:3px;">' +
         '<p style="font-size:13px;font-weight:700;color:var(--text);">'+esc2(a.data.name||a.email)+'</p>' +
         superBadge +
       '</div>' +
       '<p style="font-size:11px;color:var(--text3);margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+esc2(a.email)+'</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:4px;">'+permBadges+'</div>' +
+      '<div class="d-flex wrap gap-4">'+permBadges+'</div>' +
     '</div>' +
     actions +
   '</div>';
@@ -744,19 +744,19 @@ function renderListView(){
 
     var superBadge=isSA?'<span style="font-size:9px;background:linear-gradient(135deg,var(--purple),var(--purple-mid));color:white;padding:2px 8px;border-radius:8px;font-weight:800;">⭐ SuperAdmin</span>':'';
     var actions=isSA?'':
-      '<div style="display:flex;gap:6px;flex-shrink:0;align-items:center;">' +
+      '<div class="d-flex gap-6 shrink-0 ai-center">' +
         '<button class="btn-icon" onclick="openEditModal(\''+esc(a.email)+'\')" style="background:var(--accent-tint);color:var(--accent);"><i data-lucide="settings-2" style="width:13px;height:13px;"></i><span style="font-size:11px;font-weight:700;margin-left:3px;">แก้ไขสิทธิ์</span></button>' +
         '<button class="btn-icon danger" onclick="openDeleteModal(\''+esc(a.email)+'\')" aria-label="ลบ"><i data-lucide="trash-2" style="width:13px;height:13px;"></i></button>' +
       '</div>';
 
     return '<div style="display:flex;align-items:center;gap:var(--gap-card);padding:14px 16px;border:1.5px solid '+(isSA?'var(--accent-light)':'var(--border)')+';border-radius:14px;background:'+(isSA?'var(--accent-tint)':'white')+';transition:border-color .15s;" onmouseenter="this.style.borderColor=\'var(--accent-light)\'" onmouseleave="this.style.borderColor=\''+(isSA?'var(--accent-light)':'var(--border)')+'\'">'+
       '<img src="'+ph+'" alt="'+esc2(a.data.name||a.email)+'" style="width:44px;height:44px;border-radius:50%;border:2px solid '+(isSA?'var(--accent-light)':'var(--border)')+';flex-shrink:0;" onerror="this.src=\'https://ui-avatars.com/api/?name=A&background=7c3aed&color=fff&size=64\'">'+
-      '<div style="flex:1;min-width:0;">'+
+      '<div class="flex-fill">'+
         '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:3px;">'+
           '<p style="font-weight:700;font-size:14px;color:var(--text);">'+esc2(a.data.name||a.email)+'</p>'+superBadge+
         '</div>'+
         '<p style="font-size:11px;color:var(--text3);margin-bottom:6px;">'+esc2(a.email)+'</p>'+
-        '<div style="display:flex;flex-wrap:wrap;gap:5px;">'+permBadges+'</div>'+
+        '<div class="d-flex wrap gap-5">'+permBadges+'</div>'+
       '</div>'+
       actions+
     '</div>';
@@ -808,7 +808,7 @@ function renderMatrix(){
     var actionCell=isSA
       ? '<td style="text-align:center;padding:10px 14px;border-bottom:1px solid var(--bg-alt);">–</td>'
       : '<td style="text-align:center;padding:10px 14px;border-bottom:1px solid var(--bg-alt);">' +
-          '<div style="display:flex;align-items:center;justify-content:center;gap:5px;">' +
+          '<div class="d-flex ai-center jc-center gap-5">' +
             '<button class="btn-icon" onclick="openEditModal(\''+esc(a.email)+'\')" title="แก้ไข"><i data-lucide="settings-2" style="width:12px;height:12px;"></i></button>' +
             '<button class="btn-icon danger" onclick="openDeleteModal(\''+esc(a.email)+'\')" title="ลบ"><i data-lucide="trash-2" style="width:12px;height:12px;"></i></button>' +
           '</div></td>';

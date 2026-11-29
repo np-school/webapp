@@ -122,6 +122,21 @@
 | `.mb-section` | ระยะล่างระหว่างส่วน |
 | `.row-gap-item` | แถว flex ระยะห่างรายการ |
 | `.row-end` | แถวปุ่มชิดขวา |
+| `.fs-3xs` `.fs-2xs` `.fs-xs` `.fs-sm` `.fs-md` `.fs-base` `.fs-lg` `.fs-xl` `.fs-2xl` | ขนาดตัวอักษรตาม token `--fs-*` |
+| `.r-xs` `.r-sm` `.r-md` `.r-lg` `.r-xl` `.r-2xl` `.r-round` `.r-pill` | มุมโค้งตาม token `--r-*` |
+| `.fw-600` `.fw-700` `.fw-800` | น้ำหนักตัวอักษร |
+| `.c-text` `.c-text2` `.c-text3` `.c-text-mid` `.c-text-dark` `.c-white` `.c-accent` `.c-accent-light` `.c-ink` `.c-violet` `.c-green` `.c-green-deep` `.c-amber-dark` `.c-blue` `.c-red` `.c-director` | สีตัวอักษรจาก token (ชื่อ = ชื่อ token) |
+| `.bg-page` `.bg-white` `.bg-alt` `.bg-accent-tint` `.bg-red-light` `.bg-amber-light` `.bg-ink-light` | สีพื้นหลังจาก token |
+| `.tone-accent` `.tone-violet` | พื้นหลังอ่อน + ตัวอักษรเข้ม (ป้าย/ชิป) |
+| `.d-flex` `.d-grid` `.d-block` `.d-inline-block` | display |
+| `.ai-center` `.ai-start` `.ai-end` · `.jc-center` `.jc-between` `.jc-end` | align-items / justify-content |
+| `.flex-col` `.wrap` `.shrink-0` `.minw-0` `.nowrap` `.ellipsis` `.ov-hidden` `.pos-rel` | flex / overflow / position |
+| `.gap-tight` `.gap-item` `.gap-card` `.gap-section` | gap ตาม token `--gap-*` |
+| `.gap-3` ถึง `.gap-12` · `.mt-1` ถึง `.mt-18` · `.mb-2` ถึง `.mb-18` · `.mb-card` | gap/margin เป็น px ที่ไม่มี token |
+| `.row-center-tight` `.row-center-item` `.row-center-3` `.row-gap-tight` `.row-end-mt` | แถว flex สำเร็จรูป |
+| `.t-body` `.t-strong` `.t-faint` `.t-field` `.t-hint-bold` `.t-meta-plain` | ชุดข้อความ (ขนาด+น้ำหนัก+สี) |
+| `.ico-11` `.ico-13` `.ico-15` `.ico-18` | ไอคอน 11/13/15/18px (นอก scale หลัก คงค่าเดิมไม่ปัดเศษ) |
+| `.pointer` `.italic` `.no-underline` `.w-full` `.m-0` `.b-line` `.b-line-lg` `.p-10` `.p-12-14` `.lh-body` `.ta-left` `.ta-right` | อื่นๆ ที่ใช้บ่อย |
 
 **ข้อยกเว้น: element ที่ JS สลับ `display` เอง** — เช่น `#myApp` ที่ `buildPage()` เรียก `style.removeProperty('display')` ต้องคง `style="display:none;"` ไว้ inline (ถ้าย้ายเป็นคลาส จะเปิดไม่ขึ้น) ให้ใส่ `data-inline-ok` กำกับ ตัวตรวจจะไม่นับ ส่วน element ที่ JS แค่ตั้ง `style.display='flex'` (เช่น `.access-denied`) ใช้คลาสได้
 
@@ -132,9 +147,10 @@
 node tools/check-css-vars.js     # var(--x) ที่ไม่มีนิยาม
 node tools/check-css-guard.js    # inline เพิ่มจาก baseline / คลาส utility ไม่มีนิยาม / คอมเมนต์ CSS ปิดผิด
 node tools/check-css-guard.js --update   # หลังลด inline ได้ ให้ล็อก baseline ใหม่ (ปฏิเสธถ้ามีไฟล์ที่ inline เพิ่ม)
+NODE_PATH=<ที่ติดตั้ง postcss>/node_modules node tools/inline2cls-v2.js          # dry-run: แปลง inline ที่ซ้ำเป็นคลาสกลาง (เพิ่ม --write เพื่อแก้จริง, ต้องมี postcss — ไม่อยู่ใน repo)
 sh tools/install-hooks.sh        # (ทางเลือก) ติดตั้ง pre-commit hook ในเครื่องนี้
 ```
-- baseline อยู่ที่ `tools/style-baseline.json` (ตอนนี้ 3,070 จุด) — ของเก่ายังอยู่ได้ แต่ห้ามเพิ่ม ลดลงเมื่อไหร่ให้ `--update`
+- baseline อยู่ที่ `tools/style-baseline.json` (ตอนนี้ 2,332 จุด) — ของเก่ายังอยู่ได้ แต่ห้ามเพิ่ม ลดลงเมื่อไหร่ให้ `--update`
 - เจอ `✗` ให้แก้ที่ต้นเหตุ **ห้ามแก้ baseline ด้วยมือเพื่อให้ผ่าน**
 - ในคอมเมนต์ CSS ห้ามมีเครื่องหมายดาวตามด้วยสแลชแฝงในข้อความ (เช่น ชื่อ token ที่ลงท้ายด้วย `-*`) มันปิดคอมเมนต์ก่อนเวลา แล้วเบราว์เซอร์จะกลืนตัวแปรบรรทัดถัดไปทิ้งเงียบๆ (เคยทำให้ `--c-green-pale` ไม่มีผล)
 
@@ -193,6 +209,7 @@ sh tools/install-hooks.sh        # (ทางเลือก) ติดตั้
 
 > สรุปสั้นๆ เรียงใหม่สุดก่อน — รายละเอียดเชิงลึก/ขั้นตอนแก้แบบเต็มดูได้จาก commit message หรือถามได้ถ้าต้องการบริบทเพิ่ม
 
+- ✅ **[2026-11] จัดระเบียบ CSS เฟส 4 — ลด inline ที่ซ้ำด้วยคลาสกลาง**: `tools/inline2cls-v2.js` แปลง inline style แบบ static เป็นคลาสกลางทั้งใน `.html` และสตริง HTML ใน `js/*.js` รวม 738 จุด (3,070 → 2,332) ใน 28 ไฟล์ เพิ่มคลาสท้าย `styles-new.css` (ชื่ออ่านออก อ้าง token ไม่ใช้ !important) แปลงเฉพาะ style ที่ทุก declaration มีคลาสรองรับ และข้ามถ้ากฎ CSS อื่นอาจชนะคลาสใหม่ (เช็คทั้ง ancestor/attribute/specificity), ข้าม element ที่ JS แตะ style, `display:none`, หน่วย `pt` และโค้ดที่สร้างหน้าต่างพิมพ์ (`common.js` printReport*, `repair-admin.js`, `room-admin.js`) เพราะหน้าต่างพิมพ์ไม่โหลด CSS กลาง — รายละเอียดที่ต้องตรวจด้วยตาดู `REVIEW-css-phase4.md`
 - ✅ **[2026-11] จัดระเบียบ CSS เฟส 2–3 + ระบบกัน CSS รก**: (1) เพิ่ม token scale ใน `:root` (`--r-*` radius, `--fs-*` ขนาดตัวอักษร, `--ico-*` ขนาดไอคอน) และ `--ink*` เป็นชื่อจริง (`--purple*` คงเป็น alias, นิยามซ้ำใน `body.theme-staff` เพราะ `var()` resolve ที่ element ที่ประกาศ) (2) แทนค่า px ที่ตรง scale ใน `styles-new.css`/`finance.css` (3) แปลง inline → คลาส ~340 จุดใน 16 หน้า ด้วย `tools/inline2cls.js` (ข้าม element ที่กฎ CSS ชนะ inline อยู่, ที่ JS แตะ `.style`, และไอคอน Lucide ที่ถูกแทนด้วย svg) (4) 🐛 **บั๊กเดิม**: คอมเมนต์ใน `styles-new.css` มี `--navbar-*` + สแลช ปิดคอมเมนต์ก่อนเวลา กลืน `--c-green-pale` ทิ้งเงียบๆ → `--green-light`, `--role-*-bg`, `--status-success-bg` ไม่เคยมีผล แก้แล้ว (สีเขียวอ่อนจะโผล่ตามที่ออกแบบ) (5) เพิ่ม `tools/check-css-guard.js` + `.github/workflows/css-guard.yml` + หัวข้อ "วิธีเขียน CSS" + ทำ `page-template.html` ให้สะอาด
 - ✅ **[2026-11] จัดระเบียบ CSS เฟส 1**: (1) แก้ `var(--x)` ที่ไม่มีนิยาม **25 ตัว / 91 จุด** ใน 16 ไฟล์ (เช่น `--green-deep`, `--indigo-light`, `--teal-dark`, `--rose-light-3`) — เดิมค่าไม่มีผลเงียบๆ ตอนนี้ชี้ไป token จริงตามบริบทที่ใช้ (2) `finance.css` ไม่มี hex ตรงๆ แล้ว (`#fff` → `var(--white)`, teal → `--fd-teal*` ที่ประกาศไว้ในไฟล์เดียวกัน) (3) ค้นพบว่า `tailwind-built.css` คือ **CSS reset ของทั้งเว็บ** ไม่ใช่ utility ที่ไม่ได้ใช้ → ย้ายสำเนา reset เข้า `styles-new.css` หัวข้อ 2a (ยังไม่ถอด `<link>` Tailwind ออกจากหน้าไหน) (4) เพิ่ม `tools/check-css-vars.js` ตรวจตัวแปรที่ไม่มีนิยาม
 - ✅ **`styles-new.css` — รวม token สี (ต่อยอดจากงาน "สีทั้งเว็บ" ด้านล่าง)**: alias `--blue`/`--blue-dark`/`--blue-light` ให้ชี้ไปที่ `--accent`* ใน default `:root` (แก้บั๊กจุดที่อ้าง `var(--blue)` ไม่ตามสีธีมที่แอดมินตั้ง), แทนที่ hex ซ้ำกับ token เดิม 55 จุดในไฟล์นี้, เพิ่ม `--line-green`/`--line-green-dark`, และรวม `--matrix-*` (18 ตัว) ให้ชี้ไปที่ `var(--role-*-color)` แทนการ hardcode ซ้ำ (ดูรายละเอียด/ของค้างในหัวข้อ "ต้องทำต่อ" ข้อ 4)

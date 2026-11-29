@@ -252,7 +252,7 @@ function loadAllSubmissions() {
 function loadDocTypeList() {
   var list = document.getElementById('docTypeList');
   if (!list) return;
-  list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text3);"><i data-lucide="loader" style="width:24px;height:24px;animation:spin .8s linear infinite;"></i></div>';
+  list.innerHTML = '<div class="empty-pad-lg"><i data-lucide="loader" style="width:24px;height:24px;animation:spin .8s linear infinite;"></i></div>';
   lucide.createIcons();
 
   db.collection('portfolio_doc_types').orderBy('order').get().then(function(snap) {
@@ -646,7 +646,7 @@ function renderListView() {
   var wfLegend =
     '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:8px 14px;background:var(--bg-alt);border-radius:10px;font-size:11px;color:var(--text2);">' +
       '<span style="font-weight:800;color:var(--text);flex-shrink:0;">ลำดับการตรวจ:</span>' +
-      '<span style="white-space:nowrap;">① ครูส่งงาน → ② หัวหน้ากลุ่มสาระ → ③ ผช.ผอ.วิชาการ → ④ รอง ผอ.วิชาการ → ⑤ ผู้อำนวยการ</span>' +
+      '<span class="nowrap">① ครูส่งงาน → ② หัวหน้ากลุ่มสาระ → ③ ผช.ผอ.วิชาการ → ④ รอง ผอ.วิชาการ → ⑤ ผู้อำนวยการ</span>' +
       '<span style="display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;">' +
         '<span style="display:flex;align-items:center;gap:3px;"><span style="width:10px;height:10px;border-radius:3px;background:var(--c-green);display:inline-block;"></span>ผ่านแล้ว</span>' +
         '<span style="display:flex;align-items:center;gap:3px;"><span style="width:10px;height:10px;border-radius:3px;background:var(--yellow);display:inline-block;"></span>กำลังรอ</span>' +
@@ -656,7 +656,7 @@ function renderListView() {
       '</span>' +
     '</div>';
 
-  var html = wfLegend + summaryHtml + '<div style="display:flex;flex-direction:column;gap:var(--gap-item);">';
+  var html = wfLegend + summaryHtml + '<div class="d-flex flex-col gap-item">';
   teachers.forEach(function(t) {
     var subCount = Object.keys(t.subs).length;
     var pct = Math.round((subCount / DOCUMENT_TYPES.length) * 100);
@@ -691,8 +691,8 @@ function renderListView() {
       '<div class="' + rowClass + '">' +
         '<div class="teacher-header" onclick="toggleTeacher(\'' + t.uid + '\')">' +
           '<img src="https://ui-avatars.com/api/?name=' + encodeURIComponent(t.staffName||t.displayName) + '&background=7c3aed&color=fff&size=40" alt="' + esc2(t.staffName||t.displayName) + '" style="width:40px;height:40px;border-radius:50%;flex-shrink:0;">' +
-          '<div style="flex:1;min-width:0;">' +
-            '<div style="display:flex;align-items:center;gap:var(--gap-tight);flex-wrap:wrap;">' +
+          '<div class="flex-fill">' +
+            '<div class="d-flex ai-center gap-tight wrap">' +
               '<p style="font-size:14px;font-weight:800;color:var(--text-dark);">' + esc2(t.staffName || t.displayName) + '</p>' +
               (t.position ? '<span style="font-size:10px;font-weight:700;background:var(--bg-alt);color:var(--text-mid);padding:1px 8px;border-radius:8px;">' + esc2(t.position) + '</span>' : '') +
               (isMyTurn ? '<span class="my-turn-badge">🔔 ถึงคิวคุณตรวจ</span>' : '') +
@@ -703,12 +703,12 @@ function renderListView() {
               (revisionCount  ? '<span style="background:var(--amber-light);color:var(--amber-dark);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">ให้แก้ไข ' + revisionCount + '</span>' : '') +
               (finalCount     ? '<span style="background:var(--role-budget-bg);color:var(--c-green-deep);padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;">ผอ.อนุมัติ ✓ ' + finalCount + '</span>' : '') +
             '</div>' +
-            '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap;">' +
+            '<div class="d-flex ai-center gap-6 mt-2 wrap">' +
               (t.staffGroup ? '<span style="font-size:9px;font-weight:800;padding:2px 8px;background:var(--purple-light);color:var(--c-ink);border-radius:8px;">' + esc2(t.staffGroup) + '</span>' : '') +
               '<p style="font-size:11px;color:var(--text3);">' + esc2(t.email) + '</p>' +
               latestLabel +
             '</div>' +
-            '<div style="display:flex;align-items:center;gap:var(--gap-tight);margin-top:6px;">' +
+            '<div class="d-flex ai-center gap-tight mt-6">' +
               '<div class="pbar-bg" style="flex:1;max-width:200px;"><div class="pbar-fill" style="width:' + pct + '%;"></div></div>' +
               '<span style="font-size:11px;font-weight:700;color:var(--purple);">' + subCount + '/' + DOCUMENT_TYPES.length + '</span>' +
               '<span style="font-size:10px;color:var(--text3);">(' + (currentYear===2568 ? subCount : finalCount) + ' ผอ.อนุมัติ)</span>' +
@@ -766,7 +766,7 @@ function renderListView() {
 
               if (isMulti) {
                 /* แสดงแถวแยกทุก course พร้อม workflow bar ของแต่ละ course */
-                courseBreakdown = '<div style="margin-top:4px;display:flex;flex-direction:column;gap:4px;">' +
+                courseBreakdown = '<div class="mt-4 d-flex flex-col gap-4">' +
                   courseKeys.map(function(cKey) {
                     var cFiles  = courseMap[cKey];
                     var cStatus = getCourseDocStatus(cKey);
@@ -778,7 +778,7 @@ function renderListView() {
                     var cBorder = { none:'var(--border)', submitted:'var(--c-green-mid)', head_reviewed:'var(--c-sky-mid)', reviewed:'var(--c-sky-mid)', assistant_reviewed:'var(--c-amber-mid)', deputy_reviewed:'var(--c-violet-mid)', final_approved:'var(--c-green-mid)', revision:'var(--c-red-mid)' }[cStatus] || 'var(--border)';
                     var cDocIdForClick = cFiles[0]._docId || subDocId;
                     return '<div style="border:1.5px solid ' + cBorder + ';background:' + cBg + ';border-radius:8px;padding:4px 6px;cursor:pointer;" onclick="event.stopPropagation();openReviewCourse(\'' + cDocIdForClick + '\',\'' + t.uid + '\',\'' + dt.id + '\',\'' + esc(cKey) + '\')">' +
-                      '<div style="display:flex;align-items:center;gap:4px;">' +
+                      '<div class="d-flex ai-center gap-4">' +
                         '<span style="font-size:10px;font-weight:800;color:' + cColor + ';">' + cIcon + '</span>' +
                         '<span style="font-size:9px;font-weight:800;color:var(--accent);background:var(--accent-tint);padding:1px 5px;border-radius:4px;">' + esc2(cCode) + '</span>' +
                         (cName ? '<span style="font-size:9px;color:var(--text-mid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70px;">' + esc2(cName) + '</span>' : '') +
@@ -814,10 +814,10 @@ function renderListView() {
                 '</button>';
               }
 
-              return '<div style="display:flex;flex-direction:column;gap:4px;">' +
+              return '<div class="d-flex flex-col gap-4">' +
                 '<button class="' + chipCls + '" onclick="openReview(\'' + subDocId + '\',\'' + t.uid + '\',\'' + dt.id + '\')" ' + (!sub?'disabled style="cursor:default;opacity:.6;"':'') + (chipNeedsReview?' style="box-shadow:0 0 0 2px var(--amber);"':'') + '>' +
                   '<i data-lucide="' + icon + '" style="width:12px;height:12px;flex-shrink:0;"></i>' +
-                  '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">' + dt.label + '</span>' +
+                  '<span class="ov-hidden ellipsis nowrap flex-1">' + dt.label + '</span>' +
                   courseCountBadge +
                 '</button>' +
                 notesBtn +
@@ -925,9 +925,9 @@ function renderMatrixView() {
     var reviewPriority = getNeedsReviewPriority(t);
     var isMyTurn = hasItemForMeToReview(t);
     var rowStyle = isMyTurn ? 'background:var(--violet-light);box-shadow:inset 3px 0 0 var(--violet);' : reviewPriority === 2 ? 'background:var(--sky-light);' : reviewPriority === 1 ? 'background:var(--yellow-light);' : '';
-    html += '<tr style="' + rowStyle + '"><td style="padding:8px 8px;"><div style="display:flex;align-items:center;gap:var(--gap-tight);">' +
+    html += '<tr style="' + rowStyle + '"><td style="padding:8px 8px;"><div class="row-center-tight">' +
       '<img src="https://ui-avatars.com/api/?name=' + encodeURIComponent(t.staffName||t.displayName) + '&background=7c3aed&color=fff&size=28" alt="' + esc2(t.staffName||t.displayName) + '" style="width:28px;height:28px;border-radius:50%;flex-shrink:0;">' +
-      '<div style="overflow:hidden;">' +
+      '<div class="ov-hidden">' +
         '<p style="font-size:12px;font-weight:700;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;">' + esc2(t.staffName || t.displayName) + '</p>' +
         (t.staffGroup ? '<p style="font-size:9px;color:var(--purple);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;">' + esc2(t.staffGroup) + '</p>' : '') +
       '</div>' +
@@ -1054,8 +1054,8 @@ function renderCourseFileList(sub, courseMap, activeCourseKey) {
     var courseName   = files[0].courseName || sub.courseName || '';
     return '<div class="file-item fi-' + courseStatus + (isSelected?' selected':'') + '" onclick="selectCourse(\'' + esc(cKey) + '\')">' +
       '<i data-lucide="book-open" style="width:16px;height:16px;color:var(--purple);flex-shrink:0;"></i>' +
-      '<div style="flex:1;min-width:0;">' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+      '<div class="flex-fill">' +
+        '<div class="d-flex ai-center gap-6 wrap">' +
           '<span style="font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-tint);padding:2px 8px;border-radius:6px;">' + esc2(courseCode) + '</span>' +
           '<span style="font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px;">' + esc2(courseName) + '</span>' +
         '</div>' +
@@ -1094,7 +1094,7 @@ function renderMultiFileList(sub, files, idx) {
     var isSelected = i === idx;
     return '<div class="file-item fi-' + fStatus + (isSelected?' selected':'') + '" onclick="selectFile(' + i + ')">' +
       '<i data-lucide="file-text" style="width:16px;height:16px;color:var(--purple);flex-shrink:0;"></i>' +
-      '<div style="flex:1;min-width:0;">' +
+      '<div class="flex-fill">' +
         '<p style="font-size:13px;font-weight:700;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc2(f.name || 'ไฟล์ที่ ' + (i+1)) + '</p>' +
         '<p style="font-size:10px;color:var(--text3);">' + (f.submittedAt ? formatDate(f.submittedAt) : '-') + '</p>' +
       '</div>' +
@@ -1201,7 +1201,7 @@ function fillSingleFileInfo(sub) {
       'ส่งเมื่อ: ' + formatDate(displayFile.submittedAt || sub.submittedAt) +
       ' · <strong>' + courseFiles.length + ' ไฟล์</strong>' +
       ' · สถานะ: ' + (statusLabels[curStatus] || curStatus) +
-      '<div style="margin-top:6px;">' + fileListHtml + '</div>';
+      '<div class="mt-6">' + fileListHtml + '</div>';
   } else {
     /* ไฟล์เดียว */
     var fUrl  = displayFile.url || displayFile.fileUrl || sub.fileUrl || '';
@@ -1764,7 +1764,7 @@ function renderDonutChart() {
 
     var pct = total > 0 ? Math.round((counts[s.key] / total) * 100) : 0;
     var isZero = counts[s.key] === 0;
-    return '<div style="display:flex;align-items:center;gap:var(--gap-item);">' +
+    return '<div class="d-flex ai-center gap-item">' +
       '<div style="width:12px;height:12px;border-radius:50%;background:' + s.color + ';flex-shrink:0;' + (isZero?'opacity:.45;':'') + '"></div>' +
       '<span style="font-size:13px;font-weight:600;color:' + (isZero?'var(--text3)':'var(--text-mid)') + ';flex:1;">' + s.label + '</span>' +
       '<span style="font-size:13px;font-weight:800;color:' + (isZero?'var(--text3)':'var(--text-dark)') + ';">' + counts[s.key] +
@@ -1821,7 +1821,7 @@ function renderGroupBars() {
       '<div class="hbar-track">' +
         '<div class="hbar-fill" style="width:' + pct + '%;background:' + (pct >= 80 ? 'linear-gradient(90deg,var(--emerald),var(--green-mid))' : pct >= 50 ? 'linear-gradient(90deg,var(--accent-warn),var(--role-hog-border))' : 'linear-gradient(90deg,var(--red-bright),var(--red-pale))') + ';"></div>' +
       '</div>' +
-      '<div style="font-size:9px;color:var(--text3);font-weight:600;margin-top:1px;">' + d.approved + '/' + d.total + ' รายการ</div>' +
+      '<div class="fs-3xs c-text3 fw-600 mt-1">' + d.approved + '/' + d.total + ' รายการ</div>' +
     '</div>';
   }).join('');
 }
@@ -1917,7 +1917,7 @@ function renderGroupBarChart(groups) {
   /* legend */
   if (legendEl) {
     legendEl.innerHTML = SEG_KEYS.map(function(k) {
-      return '<div style="display:flex;align-items:center;gap:4px;">' +
+      return '<div class="d-flex ai-center gap-4">' +
         '<div style="width:10px;height:10px;border-radius:3px;background:' + SEG_COLORS[k] + ';flex-shrink:0;"></div>' +
         '<span style="font-size:10px;font-weight:700;color:var(--text-mid);">' + SEG_LABELS[k] + '</span>' +
       '</div>';
@@ -1934,7 +1934,7 @@ function renderGroupBarChart(groups) {
   var numW   = 52;
   var chartW = 'calc(100% - ' + (labelW + numW) + 'px)';
 
-  var html = '<div style="display:flex;flex-direction:column;gap:var(--gap-tight);">';
+  var html = '<div class="d-flex flex-col gap-tight">';
 
   /* header row */
   html += '<div style="display:flex;align-items:center;gap:0;padding-bottom:6px;border-bottom:1px solid var(--bg-alt);">' +
@@ -2000,7 +2000,7 @@ function renderGroupDetail() {
   if (!sel || !det) return;
   var grp = sel.value;
   if (!grp || !_groupData[grp]) {
-    det.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text3);">' +
+    det.innerHTML = '<div class="empty-pad-lg">' +
       '<i data-lucide="mouse-pointer-click" style="width:32px;height:32px;margin-bottom:10px;display:block;margin-left:auto;margin-right:auto;"></i>' +
       '<p style="font-size:13px;font-weight:700;">เลือกกลุ่มสาระด้านบนเพื่อดูรายละเอียด</p>' +
     '</div>';
@@ -2023,7 +2023,7 @@ function renderGroupDetail() {
     { label:'รอตรวจ/รอแก้ไข', val:d.submitted + d.revision, color:'var(--c-sky)', bg:'var(--sky-light)', icon:'clock' },
     { label:'ยังไม่ผ่านหัวหน้า', val:notYetHead, color:'var(--c-red-mid)', bg:'var(--red-pale)', icon:'alert-circle' },
   ].map(function(s) {
-    return '<div class="stat-card" style="flex-direction:column;gap:4px;padding:12px 14px;">' +
+    return '<div class="flex-col gap-4 p-12-14 stat-card">' +
       '<div style="width:32px;height:32px;border-radius:10px;background:' + s.bg + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
         '<i data-lucide="' + s.icon + '" style="width:15px;height:15px;color:' + s.color + ';"></i>' +
       '</div>' +
@@ -2092,7 +2092,7 @@ function renderGroupDetail() {
 
     return '<div style="display:flex;align-items:center;gap:var(--gap-item);padding:8px 0;border-bottom:1px solid var(--bg);">' +
       '<img src="https://ui-avatars.com/api/?name=' + encodeURIComponent(t.staffName||t.email) + '&background=7c3aed&color=fff&size=28" alt="' + esc2(t.staffName||t.email) + '" style="width:30px;height:30px;border-radius:50%;flex-shrink:0;">' +
-      '<div style="flex:1;min-width:0;">' +
+      '<div class="flex-fill">' +
         '<p style="font-size:12px;font-weight:700;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc2(t.staffName||t.email) + '</p>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-top:3px;">' +
           '<div style="flex:1;height:4px;background:var(--bg-alt);border-radius:4px;overflow:hidden;">' +
@@ -2110,7 +2110,7 @@ function renderGroupDetail() {
     '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap-item);margin-bottom:var(--gap-section);" class="group-stat-cards">' + statCards + '</div>' +
     /* .group-stat-cards responsive rule ย้ายไป styles-new.css แล้ว (section 32) — ไม่ inject <style> ซ้ำทุกครั้งที่ render อีกต่อไป */
     /* doc bars */
-    '<div style="margin-bottom:var(--gap-section);">' +
+    '<div class="mb-section">' +
       '<p style="font-size:13px;font-weight:800;color:var(--text-dark);margin-bottom:12px;">การส่งงานแยกตามประเภท</p>' +
       docBars +
     '</div>' +
@@ -2149,7 +2149,7 @@ function renderTeacherDropdown() {
     var avatar = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name) + '&background=7c3aed&color=fff&size=40';
     return '<div class="teacher-search-item" onclick="selectTeacher(\'' + esc(t.email) + '\')">' +
       '<img src="' + avatar + '" alt="' + esc2(name) + '" style="width:36px;height:36px;border-radius:50%;flex-shrink:0;">' +
-      '<div style="min-width:0;">' +
+      '<div class="minw-0">' +
         '<p style="font-size:13px;font-weight:700;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc2(name) + '</p>' +
         '<p style="font-size:11px;color:var(--purple);font-weight:600;">' + esc2(t.staffGroup || '') + (t.position ? ' · ' + esc2(t.position) : '') + '</p>' +
       '</div>' +
@@ -2332,7 +2332,7 @@ function renderTeacherSubTable(t) {
       '<div style="width:32px;height:32px;border-radius:10px;background:color-mix(in srgb, ' + dt.color + ' 9%, transparent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
         '<i data-lucide="' + dt.icon + '" style="width:15px;height:15px;color:' + dt.color + ';"></i>' +
       '</div>' +
-      '<div style="flex:1;min-width:0;">' +
+      '<div class="flex-fill">' +
         '<p style="font-size:13px;font-weight:700;color:var(--text-dark);">' + esc2(dt.label) + '</p>';
 
     if (sub && sub._courses) {
@@ -2365,7 +2365,7 @@ function renderTeacherSubTable(t) {
         var dLbl = STATUS_LABEL[dSt] || dSt;
 
         html += '<div class="course-sub-row">' +
-          '<div style="display:flex;align-items:center;gap:var(--gap-tight);flex-wrap:wrap;">';
+          '<div class="d-flex ai-center gap-tight wrap">';
 
         if (doc.courseCode) {
           html += '<span style="font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-tint);padding:2px 8px;border-radius:6px;">' + esc2(doc.courseCode) + '</span>';
@@ -2383,14 +2383,14 @@ function renderTeacherSubTable(t) {
         if (doc.fileUrl || (doc.files && doc.files.length)) {
           var url = doc.fileUrl || (doc.files[0].url || doc.files[0].fileUrl);
           var fname = doc.fileName || (doc.files && doc.files[0].fileName) || 'เปิดไฟล์';
-          html += '</div><div style="margin-top:6px;display:flex;align-items:center;gap:6px;">' +
+          html += '</div><div class="mt-6 d-flex ai-center gap-6">' +
             '<i data-lucide="file" style="width:13px;height:13px;color:var(--text3);flex-shrink:0;"></i>' +
-            '<a href="' + esc2(url) + '" target="_blank" style="font-size:12px;color:var(--purple);font-weight:700;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">' + esc2(fname) + '</a>' +
+            '<a class="fs-sm c-ink fw-700 no-underline ov-hidden ellipsis nowrap flex-1" href="' + esc2(url) + '" target="_blank">' + esc2(fname) + '</a>' +
             '<a href="' + esc2(url) + '" target="_blank" style="font-size:11px;color:var(--purple);font-weight:700;display:flex;align-items:center;gap:3px;text-decoration:none;padding:3px 8px;background:var(--purple-light);border-radius:6px;border:1px solid var(--role-dep-general-border);flex-shrink:0;">' +
               '<i data-lucide="external-link" style="width:11px;height:11px;"></i> เปิด' +
             '</a>';
         } else {
-          html += '</div><div style="margin-top:6px;">';
+          html += '</div><div class="mt-6">';
         }
 
         /* submitted at */
@@ -2451,8 +2451,8 @@ function renderDocTypeRows(docs) {
       '<div class="dt-icon-preview" style="background:' + (dt.color||'var(--purple)') + '18;">' +
         '<i data-lucide="' + (dt.icon||'file') + '" style="width:18px;height:18px;color:' + (dt.color||'var(--purple)') + ';"></i>' +
       '</div>' +
-      '<div style="flex:1;min-width:0;">' +
-        '<div style="display:flex;align-items:center;gap:var(--gap-tight);flex-wrap:wrap;">' +
+      '<div class="flex-fill">' +
+        '<div class="d-flex ai-center gap-tight wrap">' +
           '<p style="font-size:14px;font-weight:800;color:var(--text-dark);">' + esc2(dt.label) + '</p>' +
           (dt.short ? '<span style="font-size:10px;font-weight:700;background:var(--bg-alt);color:var(--text-mid);padding:1px 8px;border-radius:8px;">ย่อ: ' + esc2(dt.short) + '</span>' : '') +
           deptBadge +
@@ -2460,7 +2460,7 @@ function renderDocTypeRows(docs) {
         '</div>' +
         '<p style="font-size:11px;color:var(--text3);margin-top:2px;">id: ' + esc2(dt.id||dt._id) + ' · ไอคอน: ' + esc2(dt.icon||'-') + '</p>' +
       '</div>' +
-      '<div style="display:flex;align-items:center;gap:var(--gap-tight);flex-shrink:0;">' +
+      '<div class="d-flex ai-center gap-tight shrink-0">' +
         '<button onclick="openDocTypeModal(\'' + esc(dt._id) + '\')" style="padding:7px 14px;border:1.5px solid var(--border);background:white;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;color:var(--purple);display:flex;align-items:center;gap:5px;">' +
           '<i data-lucide="pencil" style="width:13px;height:13px;"></i> แก้ไข' +
         '</button>' +
@@ -2893,7 +2893,7 @@ function openNotesModal(uid, docTypeId) {
   var body = document.getElementById('notesModalBody');
 
   if (!sub) {
-    body.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text3);"><i data-lucide="inbox" style="width:32px;height:32px;margin-bottom:10px;"></i><p style="font-size:13px;font-weight:700;">ยังไม่มีการส่งงาน</p></div>';
+    body.innerHTML = '<div class="empty-pad-lg"><i data-lucide="inbox" style="width:32px;height:32px;margin-bottom:10px;"></i><p style="font-size:13px;font-weight:700;">ยังไม่มีการส่งงาน</p></div>';
     document.getElementById('notesModal').classList.add('open');
     document.body.style.overflow = 'hidden';
     lucide.createIcons();
@@ -2911,7 +2911,7 @@ function openNotesModal(uid, docTypeId) {
       ? '<span style="font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-tint);padding:2px 8px;border-radius:6px;">' + esc2(doc.courseCode) + '</span>' + (doc.courseName ? ' <span style="font-size:11px;color:var(--text-slate);font-weight:600;">' + esc2(doc.courseName) + '</span>' : '')
       : '<span style="font-size:11px;color:var(--text2);font-weight:600;">รายการเดียว</span>';
 
-    html += '<div style="margin-bottom:var(--gap-section);">';
+    html += '<div class="mb-section">';
     html += '<div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bg-alt);">' +
       courseLabel + '</div>';
 
