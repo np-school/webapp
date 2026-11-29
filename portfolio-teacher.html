@@ -177,7 +177,7 @@
 <!-- Loading -->
 <div id="loadingOverlay">
   <div class="spinner"></div>
-  <p style="color:var(--text2);font-size:14px;font-weight:700;">กำลังตรวจสอบสิทธิ์...</p>
+  <p class="t-sub">กำลังตรวจสอบสิทธิ์...</p>
 </div>
 
 <!-- Sidebar overlay (mobile) -->
@@ -211,7 +211,7 @@
 
 <!-- ปุ่มย้อนกลับไปด้านบน -->
 <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTopContent()" title="ย้อนกลับด้านบน">
-  <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+  <i class="ico-lg" data-lucide="arrow-up"></i>
 </button>
 
 <!-- ─── Page Content (inject เข้า contentEl ใน onAuth) ─────────────────── -->
@@ -231,11 +231,11 @@
               <!-- Year Picker -->
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
                 <button onclick="changeYear(-1)" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:white;width:28px;height:28px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;" aria-label="ปีก่อนหน้า">
-                  <i data-lucide="chevron-left" style="width:14px;height:14px;"></i>
+                  <i class="ico-sm" data-lucide="chevron-left"></i>
                 </button>
                 <span id="yearLabel" style="font-size:15px;font-weight:800;color:white;min-width:44px;text-align:center;"></span>
                 <button onclick="changeYear(1)" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:white;width:28px;height:28px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;" aria-label="ปีถัดไป">
-                  <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+                  <i class="ico-sm" data-lucide="chevron-right"></i>
                 </button>
               </div>
               <!-- Semester Pills -->
@@ -265,9 +265,9 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
           <h2 style="font-size:16px;font-weight:800;color:var(--text-dark);">รายการงานที่ต้องส่ง</h2>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span style="width:8px;height:8px;border-radius:50%;background:var(--emerald);display:inline-block;"></span><span style="font-size:11px;color:var(--text2);font-weight:600;">ส่งแล้ว</span>
-            <span style="width:8px;height:8px;border-radius:50%;background:var(--blue-bright);display:inline-block;margin-left:8px;"></span><span style="font-size:11px;color:var(--text2);font-weight:600;">ตรวจแล้ว</span>
-            <span style="width:8px;height:8px;border-radius:50%;background:var(--accent-warn);display:inline-block;margin-left:8px;"></span><span style="font-size:11px;color:var(--text2);font-weight:600;">แก้ไข</span>
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--emerald);display:inline-block;"></span><span class="t-meta">ส่งแล้ว</span>
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--blue-bright);display:inline-block;margin-left:8px;"></span><span class="t-meta">ตรวจแล้ว</span>
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--accent-warn);display:inline-block;margin-left:8px;"></span><span class="t-meta">แก้ไข</span>
           </div>
         </div>
         <div id="docList" style="display:flex;flex-direction:column;gap:10px;">
@@ -298,7 +298,7 @@
 
       <!-- Subject Group -->
       <div style="margin-bottom:14px;">
-        <label style="font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:6px;">กลุ่มสาระการเรียนรู้ <span style="color:var(--red-bright);">*</span></label>
+        <label class="t-field-label-md">กลุ่มสาระการเรียนรู้ <span class="c-danger">*</span></label>
         <select id="subjectGroup" style="font-family:'Sarabun',sans-serif;">
           <option value="">-- เลือกกลุ่มสาระ --</option>
           <option value="วิทยาศาสตร์">วิทยาศาสตร์</option>
@@ -317,7 +317,7 @@
       <!-- ── Multi-course section ── -->
       <div style="margin-bottom:14px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <label style="font-size:13px;font-weight:700;color:var(--text);">รายวิชาที่ส่ง <span style="color:var(--red-bright);">*</span></label>
+          <label style="font-size:13px;font-weight:700;color:var(--text);">รายวิชาที่ส่ง <span class="c-danger">*</span></label>
           <button onclick="addCourseRow()" style="padding:5px 12px;background:var(--accent-tint);color:var(--accent);border:1px solid var(--accent-light);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
             <i data-lucide="plus" style="width:13px;height:13px;"></i> เพิ่มรายวิชา
           </button>
@@ -358,7 +358,7 @@
         <!-- TAB: Edit -->
         <div id="memoEditPane" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
           <div>
-            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ที่ (เลขที่บันทึกข้อความ) <span style="color:var(--red-bright);">*</span></label>
+            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ที่ (เลขที่บันทึกข้อความ) <span class="c-danger">*</span></label>
             <input type="text" id="memoRef" placeholder="เช่น นม 02009/..." style="font-size:13px;">
           </div>
           <div>
@@ -366,7 +366,7 @@
             <input type="text" id="memoDate" placeholder="เช่น 11 พฤษภาคม 2568" style="font-size:13px;">
           </div>
           <div>
-            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">เรื่อง <span style="color:var(--red-bright);">*</span></label>
+            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">เรื่อง <span class="c-danger">*</span></label>
             <input type="text" id="memoSubject" placeholder="จะสร้างอัตโนมัติถ้าปล่อยว่าง" style="font-size:13px;">
           </div>
           <div>
@@ -380,7 +380,7 @@
           </div>
           <!-- ลายเซ็นดิจิตอล -->
           <div>
-            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ลายมือชื่อผู้ส่ง <span style="color:var(--red-bright);">*</span> <span style="color:var(--text3);font-weight:600;">(วาดเอง หรือแนบไฟล์รูปลายเซ็น)</span></label>
+            <label style="font-size:12px;font-weight:700;color:var(--text-heading);display:block;margin-bottom:4px;">ลายมือชื่อผู้ส่ง <span class="c-danger">*</span> <span style="color:var(--text3);font-weight:600;">(วาดเอง หรือแนบไฟล์รูปลายเซ็น)</span></label>
 
             <!-- สลับโหมด: วาดเอง / แนบไฟล์ -->
             <div class="sigpad-mode-tabs">
@@ -407,11 +407,11 @@
                 <div id="sigFilePreviewWrap" class="sigpad-file-preview" style="display:none;">
                   <img id="sigFilePreviewImg" src="" alt="ลายเซ็นที่แนบ">
                   <button type="button" class="sigpad-file-remove-btn" onclick="event.stopPropagation();clearSigFile()">
-                    <i data-lucide="trash-2" style="width:12px;height:12px;"></i> ลบไฟล์
+                    <i class="ico-xs" data-lucide="trash-2"></i> ลบไฟล์
                   </button>
                 </div>
                 <div id="sigFilePlaceholder" class="sigpad-file-placeholder">
-                  <i data-lucide="upload" style="width:20px;height:20px;"></i>
+                  <i class="ico-lg" data-lucide="upload"></i>
                   <p>คลิกเพื่อแนบไฟล์รูปลายเซ็น (PNG/JPG)<br>แนะนำ PNG พื้นหลังโปร่งใส</p>
                 </div>
               </div>
@@ -422,7 +422,7 @@
         <!-- TAB: Preview (กระดาษราชการ) -->
         <div id="memoPreviewPane" style="display:none;padding:0;">
           <div style="background:var(--border);padding:8px;text-align:center;">
-            <span style="font-size:11px;color:var(--text2);font-weight:600;">ตัวอย่างบันทึกข้อความ (preview) — แก้ไขได้ที่แท็บ "กรอกข้อมูล"</span>
+            <span class="t-meta">ตัวอย่างบันทึกข้อความ (preview) — แก้ไขได้ที่แท็บ "กรอกข้อมูล"</span>
           </div>
           <div id="inlineMemoPaper" style="background:white;padding:20px 18px 24px 22px;font-family:'TH Sarabun New','Sarabun',sans-serif;font-size:11px;line-height:1.6;color:var(--black);">
 
@@ -476,7 +476,7 @@
 
       <!-- Note -->
       <div style="margin-bottom:20px;">
-        <label style="font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:6px;">หมายเหตุ (ถ้ามี)</label>
+        <label class="t-field-label-md">หมายเหตุ (ถ้ามี)</label>
         <textarea id="submitNote" rows="2" placeholder="หมายเหตุเพิ่มเติม..." style="resize:none;"></textarea>
       </div>
 
@@ -492,7 +492,7 @@
       <div style="display:flex;gap:10px;padding-bottom:24px;">
         <button onclick="closeUploadModal()" class="btn-secondary" style="flex:1;padding:12px;border-radius:12px;font-size:14px;justify-content:center;">ยกเลิก</button>
         <button id="submitBtn" onclick="submitDoc()" class="btn-primary" style="flex:2;padding:12px;border-radius:12px;font-size:14px;justify-content:center;">
-          <i data-lucide="send" style="width:16px;height:16px;"></i> ส่งงาน
+          <i class="ico-md" data-lucide="send"></i> ส่งงาน
         </button>
       </div>
     </div>

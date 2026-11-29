@@ -100,7 +100,7 @@
   --text-heading:  #374151;
 
   /* ── Core Content Palette (2026-07) ──────────────────────────────
-     สีที่ "มีความหมาย" ทั้งเว็บ (ไม่รวมสีธีม --accent/--navbar-*/--blue/--purple
+     สีที่ "มีความหมาย" ทั้งเว็บ (ไม่รวมสีธีม --accent/--navbar-xxx/--blue/--purple
      ซึ่งเปลี่ยนได้จาก settings.html) ถูกจำกัดเหลือ 6 สีเท่านั้น:
      green / red / amber / sky / violet / ink
      ทุกโทนสีเดิมที่ใกล้เคียงกัน (emerald, cyan, orange, yellow, blue-accent)
@@ -2680,3 +2680,28 @@ body::-webkit-scrollbar,
   display: flex; align-items: center; gap: 4px; flex-shrink: 0;
 }
 .sigpad-file-remove-btn:hover { background: #fef2f2; }
+
+/* ── Utility classes (เฟส 3) ── สร้างจาก tools/inline2cls.js ชื่ออ่านออก ไม่ใช้ !important
+   ห้ามเพิ่มคลาสตามอำเภอใจ: ถ้าจะเพิ่มให้ตั้งชื่อตามบทบาท (t-*, ico-*, c-*) */
+.ico-xs { width:var(--ico-xs);height:var(--ico-xs); }
+.ico-sm { width:var(--ico-sm);height:var(--ico-sm); }
+.ico-md { width:var(--ico-md);height:var(--ico-md); }
+.ico-lg { width:var(--ico-lg);height:var(--ico-lg); }
+.flex-1 { flex:1; }
+.flex-fill { flex:1;min-width:0; }
+.t-label { font-size:var(--fs-sm);font-weight:700;color:var(--text); }
+.t-hint { font-size:var(--fs-2xs);color:var(--text2); }
+.t-title { font-size:var(--fs-lg);font-weight:800;color:var(--text); }
+.t-sub { font-size:var(--fs-base);font-weight:700;color:var(--text2); }
+.t-note { font-size:var(--fs-base);color:var(--text2); }
+.t-meta { font-size:var(--fs-xs);font-weight:600;color:var(--text2); }
+.t-caption { font-size:var(--fs-sm);color:var(--text2); }
+.t-heading-sm { font-size:var(--fs-sm);font-weight:800;color:var(--text-heading); }
+.t-field-label { display:block;font-size:var(--fs-sm);font-weight:700;color:var(--text-heading);margin-bottom:5px; }
+.t-field-label-md { display:block;font-size:var(--fs-md);font-weight:700;color:var(--text);margin-bottom:6px; }
+.t-h1 { font-size:var(--fs-xl);font-weight:800;color:var(--text);margin-bottom:8px; }
+.c-danger { color:var(--red-bright); }
+.ta-center { text-align:center; }
+.mb-section { margin-bottom:var(--gap-section); }
+.row-gap-item { display:flex;gap:var(--gap-item); }
+.row-end { display:flex;gap:10px;justify-content:flex-end; }
