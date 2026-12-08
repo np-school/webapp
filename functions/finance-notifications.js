@@ -57,6 +57,11 @@ const LOAN_TYPES = new Set(["loan_trip", "loan_project"]);
 /* ประเภทที่มีขั้นเดียว (s1 อย่างเดียว) */
 const CLEAR_TYPES = new Set(["clear_trip", "clear_project"]);
 
+/* สิทธิ์ฝ่ายที่เป็นเจ้าของขั้นก่อน s3: เอกสารพัสดุ = ฝ่ายพัสดุ, ที่เหลือ = ฝ่ายการเงิน (ขั้น s3/s4 เป็นของฝ่ายการเงินเสมอ) */
+function deptPermOf(type) {
+  return SUPPLY_TYPES.has(type) ? "financeDeptSupply" : "financeDeptFinance";
+}
+
 function docTypeLabel(type) {
   return DOC_TYPE_LABELS[type] || type || "เอกสาร";
 }
@@ -89,7 +94,8 @@ exports.onNewFinanceDoc = onDocumentCreated(
         type:   "finance_new",
         docId:  event.params.docId,
         screen: "finance-admin",
-      }
+      },
+      deptPermOf(data.type)
     );
   }
 );
@@ -131,7 +137,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeCheque",
         "📋 มีเอกสารรอทำใบปะหน้า",
         `${name} — ${desc} ผ่านขั้น 1 แล้ว รอทำใบปะหน้า/เสนอผู้บริหาร`,
-        { type: "finance_s2_pending", docId, screen: "finance-admin" }
+        { type: "finance_s2_pending", docId, screen: "finance-admin" }, deptPermOf(after.type)
       );
       return;
     }
@@ -156,7 +162,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeCheck",
         "🔁 เอกสารส่งกลับมาใหม่",
         `${name} แก้ไขและส่ง ${desc} กลับมาแล้ว`,
-        { type: "finance_resubmit", step: "s1", docId, screen: "finance-admin" }
+        { type: "finance_resubmit", step: "s1", docId, screen: "finance-admin" }, deptPermOf(after.type)
       );
       return;
     }
@@ -181,7 +187,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
           "financeCheque",
           "📤 มีเอกสารรอส่งต่อฝ่ายการเงิน",
           `${name} — ${desc} เสนอผู้บริหารแล้ว รอพัสดุส่งต่อเอกสารเบิกเงินไปยังฝ่ายการเงิน`,
-          { type: "finance_sf_pending", docId, screen: "finance-admin" }
+          { type: "finance_sf_pending", docId, screen: "finance-admin" }, deptPermOf(after.type)
         );
         return;
       }
@@ -190,7 +196,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeLoan",
         "💰 มีเอกสารรออนุมัติขอเบิกเงิน",
         `${name} — ${desc} ผ่านขั้น 2 แล้ว รออนุมัติเอกสารขอเบิกเงิน`,
-        { type: "finance_s3_pending", docId, screen: "finance-admin" }
+        { type: "finance_s3_pending", docId, screen: "finance-admin" }, "financeDeptFinance"
       );
       return;
     }
@@ -211,7 +217,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeLoan",
         "💰 มีเอกสารรออนุมัติขอเบิกเงิน",
         `${name} — ${desc} พัสดุส่งต่อแล้ว รออนุมัติเอกสารขอเบิกเงิน`,
-        { type: "finance_s3_pending", docId, screen: "finance-admin" }
+        { type: "finance_s3_pending", docId, screen: "finance-admin" }, "financeDeptFinance"
       );
       return;
     }
@@ -236,7 +242,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeCheque",
         "🔁 เอกสารส่งกลับมาใหม่",
         `${name} แก้ไขและส่ง ${desc} กลับมาแล้ว (ขั้น 2)`,
-        { type: "finance_resubmit", step: "s2", docId, screen: "finance-admin" }
+        { type: "finance_resubmit", step: "s2", docId, screen: "finance-admin" }, deptPermOf(after.type)
       );
       return;
     }
@@ -261,7 +267,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
           "financeLoan",
           "📑 สัญญายืมเงินรอติดตาม",
           `${name} — ${desc} อนุมัติแล้ว รอผู้ยืมส่งใช้เงิน`,
-          { type: "finance_s4_pending", docId, screen: "finance-admin" }
+          { type: "finance_s4_pending", docId, screen: "finance-admin" }, "financeDeptFinance"
         );
       }
       return;
@@ -287,7 +293,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeLoan",
         "🔁 เอกสารส่งกลับมาใหม่",
         `${name} แก้ไขและส่ง ${desc} กลับมาแล้ว (ขั้น 3)`,
-        { type: "finance_resubmit", step: "s3", docId, screen: "finance-admin" }
+        { type: "finance_resubmit", step: "s3", docId, screen: "finance-admin" }, "financeDeptFinance"
       );
       return;
     }
@@ -327,7 +333,7 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         "financeLoan",
         "🔁 เอกสารสัญญายืมส่งกลับมาใหม่",
         `${name} แก้ไขและส่ง ${desc} กลับมาแล้ว (ขั้น 4)`,
-        { type: "finance_resubmit", step: "s4", docId, screen: "finance-admin" }
+        { type: "finance_resubmit", step: "s4", docId, screen: "finance-admin" }, "financeDeptFinance"
       );
       return;
     }

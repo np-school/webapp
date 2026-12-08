@@ -476,6 +476,38 @@ service cloud.firestore {
       return finStep('s1') || finStep('s2') || finStep('s3');
     }
 
+    /* ── สิทธิ์แยกฝ่าย: financeDeptFinance (ฝ่ายการเงิน) / financeDeptSupply (ฝ่ายพัสดุ) — ใช้ร่วมกับสิทธิ์รายขั้นข้างบน
+       ไม่ติ๊กฝ่ายเลย = ทำได้ทั้งสองฝ่าย (เพื่อให้บัญชีเดิมไม่พัง) · SuperAdmin ทำได้ทุกฝ่าย
+       permOn ใช้ .get(..., false) กัน error เมื่อไม่มี key (ใช้ภายใต้ ! ได้) */
+    function permOn(p) {
+      return isAdmin() && adminData().permissions.get(p, false) == true;
+    }
+    function finBothDepts() {
+      return isSuperAdmin() || (permOn('financeDeptFinance') && permOn('financeDeptSupply')) ||
+             (!permOn('financeDeptFinance') && !permOn('financeDeptSupply'));
+    }
+    function finDeptOn(dept) {
+      return finBothDepts() || permOn(dept == 'supply' ? 'financeDeptSupply' : 'financeDeptFinance');
+    }
+    function isSupplyDoc(data) { return data.type in ['purchase', 'payroll']; }
+    function isFinanceDoc(data) {
+      return data.type in ['loan_trip', 'loan_project', 'claim_trip', 'claim_project', 'clear_trip', 'clear_project'];
+    }
+    /* กดขั้นนี้กับเอกสารใบนี้ได้ไหม: สิทธิ์ขั้น + สิทธิ์ฝ่ายที่เป็นเจ้าของขั้น
+       (เอกสารพัสดุ: s1/s2/sf เป็นของฝ่ายพัสดุ, s3 อนุมัติเบิกเงินเป็นของฝ่ายการเงิน · เอกสารการเงินเป็นของฝ่ายการเงินทุกขั้น) */
+    function stepOn(step, data) {
+      return finStep(step) && finDeptOn((isSupplyDoc(data) && step != 's3') ? 'supply' : 'finance');
+    }
+    /* อ่านเอกสาร: ฝ่ายพัสดุเห็นเอกสารพัสดุทุกใบ · ฝ่ายการเงินเห็นเอกสารการเงิน + เอกสารพัสดุที่พัสดุส่งต่อแล้ว (sf = forwarded)
+       หรือที่เริ่มขั้นอนุมัติเบิกเงินไปแล้ว (เอกสารเก่าที่ยังไม่มีฟิลด์ sf) */
+    function finCanRead(data) {
+      return finAny() && (finBothDepts() ||
+        (finDeptOn('supply') && isSupplyDoc(data)) ||
+        (finDeptOn('finance') && (isFinanceDoc(data) ||
+          (isSupplyDoc(data) && (data.sf == 'forwarded' || data.s3 in ['approved', 'revision'])) ||
+          data.sf == 'forwarded' || data.s3 in ['approved', 'revision'])));
+    }
+
     /* ผู้รับผิดชอบแต่ละขั้น: SuperAdmin เขียนได้เท่านั้น / ทุกคนที่ล็อกอินอ่านได้ */
     match /financeSettings/{id} {
       allow read: if isAuthed();
@@ -484,11 +516,11 @@ service cloud.firestore {
 
     /* ตัวรันเลขที่สัญญา (ใช้ตอนผู้ตรวจเอกสารกดอนุมัติเอกสารยืมเงิน) */
     match /counters/{id} {
-      allow read, write: if id.matches('finloan-.*') && finStep('s1');
+      allow read, write: if id.matches('finloan-.*') && finStep('s1') && finDeptOn('finance');
     }
 
     match /financeDocs/{id} {
-      allow read: if isAuthed() && (resource.data.uid == request.auth.uid || finAny());
+      allow read: if isAuthed() && (resource.data.uid == request.auth.uid || finCanRead(resource.data));
 
       /* ครูสร้างรายการของตัวเอง — สถานะเริ่มต้นบังคับตายตัว */
       allow create: if isAuthed() &&
@@ -525,12 +557,12 @@ service cloud.firestore {
         (finAny() &&
          request.resource.data.diff(resource.data).affectedKeys()
            .hasOnly(['s1', 's2', 'sf', 's3', 's4', 'settle', 'contractNo', 'dueDate', 'history', 'updatedAt']) &&
-         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s1', 'contractNo']) || finStep('s1')) &&
-         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s2', 'sf']) || finStep('s2')) &&
-         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s3', 's4', 'settle', 'dueDate']) || finStep('s3'))) ||
+         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s1', 'contractNo']) || stepOn('s1', resource.data)) &&
+         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s2', 'sf']) || stepOn('s2', resource.data)) &&
+         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s3', 's4', 'settle', 'dueDate']) || stepOn('s3', resource.data))) ||
         /* ผู้ตรวจเอกสาร (ขั้น 1) — ปิด/ย้อนสถานะสัญญายืมเงินอัตโนมัติ ได้เฉพาะเมื่อเอกสารล้างหนี้ที่อ้างสัญญานี้
            (ของเจ้าของคนเดียวกัน) ถูกเขียนใน batch/transaction เดียวกันและอนุมัติขั้น 1 แล้ว (ย้อน = ไม่อนุมัติแล้ว) */
-        (finStep('s1') &&
+        (stepOn('s1', resource.data) &&
          resource.data.s3 == 'approved' &&
          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s4', 'settle', 'history', 'updatedAt']) &&
          (
@@ -545,7 +577,7 @@ service cloud.firestore {
             getAfter(/databases/$(database)/documents/financeDocs/$(resource.data.settle.clearDocId)).data.s1 != 'approved')
          )) ||
         /* ผู้ตรวจเอกสาร (ขั้น 1) / SuperAdmin — แก้ข้อมูลเอกสารของทุกคนได้ แต่แตะสถานะ/เลขที่สัญญาไม่ได้ */
-        (finStep('s1') &&
+        (stepOn('s1', resource.data) &&
          request.resource.data.diff(resource.data).affectedKeys()
            .hasOnly(['name', 'title', 'amount', 'fundType', 'note', 'refContractNo',
                      'loanDate', 'dueDate', 'updatedAt', 'history']) &&
@@ -556,7 +588,7 @@ service cloud.firestore {
 
       /* ลบได้: เจ้าของตอนขั้นตรวจเอกสารยังไม่อนุมัติ (กำลังตรวจ/ถูกส่งกลับขั้น 1) และยังไม่ออกเลขสัญญา / ผู้ตรวจเอกสาร (ขั้น 1) / SuperAdmin */
       allow delete: if isAuthed() && (
-        finStep('s1') ||
+        stepOn('s1', resource.data) ||
         (resource.data.uid == request.auth.uid &&
          resource.data.s1 in ['processing', 'revision'] &&
          resource.data.get('contractNo', '') == '')

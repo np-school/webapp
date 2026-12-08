@@ -75,7 +75,7 @@ var REV_BACK = { s1: 'processing', s2: 'waiting', sf: 'waiting', s3: 'waiting', 
 
 /* ══════════════════════ STATE (ร่วม) ══════════════════════ */
 var currentUser = null;
-var myRoles = { sa: false, s1: false, s2: false, s3: false };
+var myRoles = { sa: false, s1: false, s2: false, s3: false, dFin: false, dSup: false };
 var allDocs = [];
 var detailId = null;
 var unsubDocs = null;
@@ -83,7 +83,17 @@ var unsubDocs = null;
 /* ══════════════════════ HELPERS ══════════════════════ */
 function isStaff() { return myRoles.sa || myRoles.s1 || myRoles.s2 || myRoles.s3; }
 /* ขั้น 4 (สัญญายืมเงิน) ใช้สิทธิ์เดียวกับขั้น 3 (financeLoan) · ขั้นส่งต่อ (sf) ใช้สิทธิ์เดียวกับขั้น 2 (financeCheque — เจ้าหน้าที่พัสดุที่ทำใบปะหน้า) */
-function canStep(sk) { return myRoles.sa || myRoles[sk === 's4' ? 's3' : (sk === 'sf' ? 's2' : sk)]; }
+function canStep(sk, d) {
+  if (myRoles.sa) return true;
+  if (!myRoles[sk === 's4' ? 's3' : (sk === 'sf' ? 's2' : sk)]) return false;
+  /* สิทธิ์ฝ่าย: เอกสารพัสดุ s1/s2/sf = ฝ่ายพัสดุ · s3 (การเงินอนุมัติเบิกเงิน) และเอกสารการเงินทุกขั้น = ฝ่ายการเงิน */
+  return !d || deptAllowed(deptKeyOf(d) === 'supply' && sk !== 's3' ? 'supply' : 'finance');
+}
+/* ฝ่ายที่ผู้ใช้คนนี้ทำงานได้ — ไม่ติ๊กฝ่ายเลย (บัญชีเดิม) = ทุกฝ่าย · ตรงกับ finDeptOn() ใน firestore.rules */
+function deptAllowed(k) {
+  if (myRoles.sa || (!myRoles.dFin && !myRoles.dSup)) return true;
+  return k === 'supply' ? myRoles.dSup : myRoles.dFin;
+}
 function typeOf(key) {
   for (var i = 0; i < DOC_TYPES.length; i++) if (DOC_TYPES[i].key === key) return DOC_TYPES[i];
   return { key: key, label: key || '-' };
@@ -243,14 +253,23 @@ function loadFinRoles(user) {
       myRoles.s1 = !!p.financeCheck;
       myRoles.s2 = !!p.financeCheque;
       myRoles.s3 = !!p.financeLoan;
+      myRoles.dFin = !!p.financeDeptFinance;
+      myRoles.dSup = !!p.financeDeptSupply;
     })
     .catch(function(err) { console.warn('โหลดสิทธิ์เจ้าหน้าที่ไม่สำเร็จ', err); });
 }
 /* ฟัง financeDocs ตาม query ที่ส่งมา (หน้าครู = เฉพาะของตัวเอง, หน้าเจ้าหน้าที่ = ทั้งหมด) */
-function listenDocs(query, onChange) {
+function listenDocs(queries, onChange) {
   if (unsubDocs) unsubDocs();
-  unsubDocs = query.onSnapshot(function(snap) {
-    allDocs = snap.docs.map(function(x) { var d = x.data(); d.id = x.id; return normDoc(d); });
+  /* รับได้หลาย query (เจ้าหน้าที่ที่จำกัดฝ่าย ต้องแยก query ให้ตรงกับ firestore.rules) → รวมผลโดยตัด id ซ้ำ */
+  queries = Array.isArray(queries) ? queries : [queries];
+  var parts = queries.map(function() { return []; }), unsubs = [];
+  unsubDocs = function() { unsubs.forEach(function(u) { u(); }); };
+  queries.forEach(function(q, qi) { unsubs.push(q.onSnapshot(function(snap) {
+    parts[qi] = snap.docs;
+    var seen = {}, merged = [];
+    parts.forEach(function(p) { p.forEach(function(x) { if (!seen[x.id]) { seen[x.id] = 1; merged.push(x); } }); });
+    allDocs = merged.map(function(x) { var d = x.data(); d.id = x.id; return normDoc(d); });
     allDocs.sort(function(a, b) {
       var ta = a.createdAt ? toDate(a.createdAt).getTime() : Date.now();
       var tb = b.createdAt ? toDate(b.createdAt).getTime() : Date.now();
@@ -262,7 +281,7 @@ function listenDocs(query, onChange) {
     console.error(err);
     var el = document.getElementById('fdList');
     if (el) el.innerHTML = emptyHtml('โหลดข้อมูลไม่สำเร็จ (' + esc2(err.code || err.message) + ')');
-  });
+  })); });
 }
 
 /* ══════════════════════ RENDER (ร่วม) ══════════════════════ */

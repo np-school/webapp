@@ -52,13 +52,16 @@ async function sendToUser(userId, title, body, data = {}) {
  * ส่งแจ้งเตือนไปยังเจ้าหน้าที่ทุกคนที่มี permission ที่กำหนด (เช่น "bookings")
  * รวม SuperAdmin ด้วยเสมอ
  */
-async function sendToPermission(permissionKey, title, body, data = {}) {
+async function sendToPermission(permissionKey, title, body, data = {}, deptKey = null) {
   const adminsSnap = await db.collection("admins").get();
 
   const targetEmails = [];
   adminsSnap.forEach((doc) => {
     const perms = doc.data().permissions || {};
-    if (perms[permissionKey]) {
+    // deptKey (ถ้าระบุ) = สิทธิ์ฝ่าย เช่น financeDeptSupply — คนที่ไม่ได้ติ๊กฝ่ายเลยยังได้รับแจ้งเหมือนเดิม
+    const deptOk = !deptKey || perms[deptKey] ||
+      (!perms.financeDeptFinance && !perms.financeDeptSupply);
+    if (perms[permissionKey] && deptOk) {
       targetEmails.push(doc.id); // doc id คือ email (lowercase)
     }
   });

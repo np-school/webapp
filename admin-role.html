@@ -236,6 +236,22 @@
               </div>
               <i data-lucide="receipt" style="width:13px;height:13px;color:var(--role-budget-border);flex-shrink:0;"></i>
             </label>
+            <label class="r-md perm-row" id="wrap-financeDeptFinance">
+              <input type="checkbox" id="perm-financeDeptFinance" style="width:15px;height:15px;accent-color:var(--role-budget-color);flex-shrink:0;" onchange="onPermChange('financeDeptFinance')">
+              <div class="flex-1">
+                <div class="t-label">เอกสารการเงิน/พัสดุ: ฝ่ายการเงิน</div>
+                <div class="t-hint">เห็น/ทำงานเฉพาะเอกสารฝ่ายการเงิน (ใช้คู่กับสิทธิ์รายขั้นด้านบน)</div>
+              </div>
+              <i data-lucide="wallet" style="width:13px;height:13px;color:var(--role-budget-border);flex-shrink:0;"></i>
+            </label>
+            <label class="r-md perm-row" id="wrap-financeDeptSupply">
+              <input type="checkbox" id="perm-financeDeptSupply" style="width:15px;height:15px;accent-color:var(--role-budget-color);flex-shrink:0;" onchange="onPermChange('financeDeptSupply')">
+              <div class="flex-1">
+                <div class="t-label">เอกสารการเงิน/พัสดุ: ฝ่ายพัสดุ</div>
+                <div class="t-hint">เห็น/ทำงานเฉพาะเอกสารฝ่ายพัสดุ (ใช้คู่กับสิทธิ์รายขั้นด้านบน) — ไม่ติ๊กฝ่ายเลย = ทำได้ทุกฝ่าย</div>
+              </div>
+              <i data-lucide="package" style="width:13px;height:13px;color:var(--role-budget-border);flex-shrink:0;"></i>
+            </label>
           </div>
         </div>
 

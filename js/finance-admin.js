@@ -34,7 +34,7 @@ function nextBlocksRevert(d, sk) {
 function actionsFor(d) {
   var out = [];
   stepsOf(d).forEach(function(sk) {
-    if (!canStep(sk) || !prevDone(d, sk)) return;
+    if (!canStep(sk, d) || !prevDone(d, sk)) return;
     var L = BTN_LABEL[sk];
     if (sk === 'sf') {   /* ขั้นส่งต่อ: กดส่งต่อ หรือยกเลิกการส่งต่อ (ก่อนที่การเงินจะเริ่มขั้นอนุมัติ) */
       if (d.sf !== STEP_DONE.sf) out.push({ sk: sk, act: 'approve', label: L.approve, cls: 'ok' });
@@ -69,7 +69,7 @@ function renderPage() {
         '<p class="page-sub">ตรวจและกดยืนยันสถานะเอกสารของครูทีละขั้น แยกเป็นเอกสารฝ่ายการเงินและฝ่ายพัสดุ</p>' +
       '</div>' +
       '<div class="d-flex gap-8 wrap">' +
-        (myRoles.sa || myRoles.s1 ? '<button class="btn-secondary" onclick="syncClearedLoans()" title="ปิดสัญญายืมที่ล้างหนี้อนุมัติแล้วแต่ยังค้างสถานะ">ซิงค์สถานะสัญญายืม</button>' : '') +
+        ((myRoles.sa || myRoles.s1) && deptAllowed('finance') ? '<button class="btn-secondary" onclick="syncClearedLoans()" title="ปิดสัญญายืมที่ล้างหนี้อนุมัติแล้วแต่ยังค้างสถานะ">ซิงค์สถานะสัญญายืม</button>' : '') +
         '<a class="no-underline d-inline-block btn-secondary" href="finance-user.html">ส่งเอกสารของฉัน</a>' +
       '</div>' +
     '</div>' +
@@ -105,12 +105,14 @@ function renderDepts() {
   allDocs.forEach(function(d) {
     var pend = pendingForMe(d);
     DEPT_ORDER.forEach(function(k) {
-      if (!inView(d, k)) return;
+      if (!deptAllowed(k) || !inView(d, k)) return;
       total[k] = (total[k] || 0) + 1;
       if (pend) todo[k] = (todo[k] || 0) + 1;
     });
   });
-  el.innerHTML = DEPT_ORDER.map(function(k) {
+  var depts = DEPT_ORDER.filter(deptAllowed);   /* เห็นเฉพาะฝ่ายที่ได้รับสิทธิ์ */
+  el.className = 'fd-depts' + (depts.length < 2 ? ' fd-depts-one' : '');
+  el.innerHTML = depts.map(function(k) {
     var dp = DEPTS[k], c = DOC_CATS[dp.cats[0]];
     var sub = k === 'finance' ? dp.cats.map(function(ck) { return DOC_CATS[ck].label; }).join(' · ') + ' · รับต่อจากพัสดุ'
                               : dp.cats.map(function(ck) { return DOC_CATS[ck].label; }).join(' · ');
@@ -123,7 +125,7 @@ function renderDepts() {
   lucide.createIcons();
 }
 function setDept(k) {
-  if (!DEPTS[k] || deptFilter === k) return;
+  if (!DEPTS[k] || deptFilter === k || !deptAllowed(k)) return;
   deptFilter = k; catFilter = ''; stageFilter = ''; searchQ = '';
   /* ทะเบียนลูกหนี้มีเฉพาะสัญญายืมเงิน (ฝ่ายการเงิน) */
   if (k !== 'finance' && activeTab === 'ledger') activeTab = 'todo';
@@ -449,9 +451,9 @@ function exportLedger() {
 }
 
 /* แก้ไข/ลบข้อมูลเอกสาร: SuperAdmin และผู้ตรวจเอกสาร (ขั้น 1) — ตรงกับ firestore.rules */
-function canManageDocs() { return myRoles.sa || myRoles.s1; }
+function canManageDocs(d) { return (myRoles.sa || myRoles.s1) && (!d || deptAllowed(deptKeyOf(d))); }
 function manageHtml(d) {
-  if (!canManageDocs()) return '';
+  if (!canManageDocs(d)) return '';
   return '<div class="fd-actions" style="margin-top:16px;">' +
     '<button class="' + FD_BTN.edit + '" onclick="openEditForm(\'' + d.id + '\')">แก้ไขข้อมูล</button>' +
     '<button class="' + FD_BTN.danger + '" onclick="deleteDocStaff(\'' + d.id + '\')">ลบรายการ</button></div>';
@@ -461,7 +463,7 @@ function renderDetail(d) { buildDetailHtml(d, actionsFor(d), manageHtml(d), '', 
 /* ══════════════════════ แก้ไข / ลบ โดยเจ้าหน้าที่ ══════════════════════ */
 var staffEditId = null;
 function openEditForm(id) {
-  var d = findDoc(id); if (!d || !canManageDocs()) return;
+  var d = findDoc(id); if (!d || !canManageDocs(d)) return;
   var t = typeOf(d.type);
   staffEditId = id;
   var typeSel = document.getElementById('fType');
@@ -494,7 +496,7 @@ function openEditForm(id) {
   openModal('formModal');
 }
 function saveStaffEdit() {
-  var d = findDoc(staffEditId); if (!d || !canManageDocs()) return;
+  var d = findDoc(staffEditId); if (!d || !canManageDocs(d)) return;
   var t = typeOf(d.type);
   var name = document.getElementById('fName').value.trim();
   var title = document.getElementById('fTitle').value.trim();
@@ -524,7 +526,7 @@ function saveStaffEdit() {
   }).then(function() { btn.disabled = false; });
 }
 function deleteDocStaff(id) {
-  var d = findDoc(id); if (!d || !canManageDocs()) return;
+  var d = findDoc(id); if (!d || !canManageDocs(d)) return;
   var msg = 'ลบรายการ "' + (d.title || '').slice(0, 40) + '" ของ ' + d.name + ' ใช่หรือไม่?\nการลบแล้วกู้คืนไม่ได้';
   if (d.contractNo) msg += '\n\nเอกสารนี้ออกเลขที่สัญญา ' + d.contractNo + ' แล้ว การลบจะทำให้เลขที่สัญญาในทะเบียนลูกหนี้ขาดหาย';
   if (!confirm(msg)) return;
@@ -635,9 +637,9 @@ function findLoanId(d) {
     }).catch(function(err) { console.error('findLoanId', err); return null; });
 }
 function applyStep(docId, sk, act, note, extra) {
-  if (!canStep(sk)) return Promise.reject(new Error('คุณไม่มีสิทธิ์ในขั้นตอนนี้'));
-  var ref = db.collection('financeDocs').doc(docId), result = {};
   var pre = findDoc(docId);
+  if (!canStep(sk, pre)) return Promise.reject(new Error('คุณไม่มีสิทธิ์ในขั้นตอนนี้'));
+  var ref = db.collection('financeDocs').doc(docId), result = {};
   var preLink = !!pre && sk === 's1' && (act === 'approve' || act === 'revert') && typeOf(pre.type).clear && !!pre.refContractNo;
   return (preLink ? findLoanId(pre) : Promise.resolve(null)).then(function(loanId) {
   return db.runTransaction(function(tx) {
@@ -741,6 +743,20 @@ function syncClearedLoans() {
   }, Promise.resolve()).then(function() { showToast('ปิดสัญญายืมเงินที่ค้างแล้ว ' + done + ' รายการ'); return done; });
 }
 
+/* query ที่เจ้าหน้าที่คนนี้ใช้โหลดเอกสาร — ต้องสอดคล้องกับ finCanRead() ใน firestore.rules (rules ตรวจตาม query ไม่ใช่กรองทีหลัง)
+   ทั้งสองฝ่าย/ยังไม่ได้กำหนดฝ่าย = โหลดทั้งหมดเหมือนเดิม · ฝ่ายพัสดุ = เฉพาะ purchase/payroll
+   ฝ่ายการเงิน = เอกสารการเงิน + เอกสารพัสดุที่ส่งต่อแล้ว (sf) + เอกสารเก่าที่ s3 เริ่มแล้ว */
+function staffQueries() {
+  var c = db.collection('financeDocs'), fin = deptAllowed('finance'), sup = deptAllowed('supply');
+  if (fin && sup) return [c.orderBy('createdAt', 'desc').limit(500)];
+  if (sup) return [c.where('type', 'in', ['purchase', 'payroll']).limit(500)];
+  return [
+    c.where('type', 'in', ['loan_trip', 'loan_project', 'claim_trip', 'claim_project', 'clear_trip', 'clear_project']).limit(500),
+    c.where('sf', '==', 'forwarded').limit(500),
+    c.where('s3', 'in', ['approved', 'revision']).limit(500)
+  ];
+}
+
 /* ══════════════════════ INIT ══════════════════════ */
 buildPage({
   appId:        'myApp',
@@ -757,17 +773,18 @@ buildPage({
     loadFinRoles(user).then(function() {
       if (!isStaff()) { contentEl.innerHTML = renderDenied(); return; }
       activeTab = 'todo';
+      deptFilter = deptAllowed('finance') ? 'finance' : 'supply';
       contentEl.innerHTML = renderPage();
       lucide.createIcons();
       setupScrollTopButton();
       refreshAll();
       var firstLoad = true;
-      listenDocs(db.collection('financeDocs').orderBy('createdAt', 'desc').limit(500), function() {
+      listenDocs(staffQueries(), function() {
         /* โหลดครั้งแรก: ถ้าฝ่ายการเงินไม่มีงานรอแต่ฝ่ายพัสดุมี ให้เปิดฝ่ายพัสดุก่อน */
         if (firstLoad) {
           firstLoad = false;
           var has = {}; allDocs.forEach(function(d) { if (pendingForMe(d)) DEPT_ORDER.forEach(function(k) { if (inView(d, k)) has[k] = true; }); });
-          if (!has.finance && has.supply) deptFilter = 'supply';
+          if (!has.finance && has.supply && deptAllowed('supply') && deptAllowed('finance')) deptFilter = 'supply';
         }
         refreshAll();
       });

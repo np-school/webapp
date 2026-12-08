@@ -61,6 +61,26 @@ var PERM_DEFS = [
     get border() { return cssVar('--role-budget-border'); }
   },
   {
+    key: 'financeDeptFinance',
+    label: 'เอกสารการเงิน/พัสดุ: ฝ่ายการเงิน',
+    desc: 'จำกัดให้ทำงานกับเอกสารฝ่ายการเงิน (ยืมเงิน/เบิกเงิน/ล้างหนี้ + เอกสารพัสดุที่ส่งต่อแล้ว) — ใช้คู่กับสิทธิ์รายขั้น',
+    group: 'กลุ่มบริหารงบประมาณ',
+    icon: 'wallet',
+    get color()  { return cssVar('--role-budget-color');  },
+    get bg()     { return cssVar('--role-budget-bg');     },
+    get border() { return cssVar('--role-budget-border'); }
+  },
+  {
+    key: 'financeDeptSupply',
+    label: 'เอกสารการเงิน/พัสดุ: ฝ่ายพัสดุ',
+    desc: 'จำกัดให้ทำงานกับเอกสารฝ่ายพัสดุ (ชุดเบิกจัดซื้อ/จัดจ้าง, เงินเดือนลูกจ้าง) — ใช้คู่กับสิทธิ์รายขั้น',
+    group: 'กลุ่มบริหารงบประมาณ',
+    icon: 'package',
+    get color()  { return cssVar('--role-budget-color');  },
+    get bg()     { return cssVar('--role-budget-bg');     },
+    get border() { return cssVar('--role-budget-border'); }
+  },
+  {
     key: 'bookings',
     label: 'ระบบจองห้อง',
     desc: 'อนุมัติ/ปฏิเสธคำขอ และจัดการห้อง',
@@ -255,7 +275,7 @@ var GROUP_DEFS = [
     filter: function(a){
       if(a.email.toLowerCase()===SUPER_ADMIN) return false;
       var p=a.data.permissions||{};
-      return !!(p.ipad||p.financeCheck||p.financeCheque||p.financeLoan);
+      return !!(p.ipad||p.financeCheck||p.financeCheque||p.financeLoan||p.financeDeptFinance||p.financeDeptSupply);
     }
   },
   {
@@ -775,7 +795,7 @@ function renderMatrix(){
     var perms=a.data.permissions||{};
     if(isSA) perms={ipad:true,financeCheck:true,financeCheque:true,financeLoan:true,bookings:true,rooms:true,foodcourt:true,repair:true,portfolio:true,staff:true,admins:true,assistantDirectorAcademic:true,assistantDirectorBudget:true,assistantDirectorGeneral:true,assistantDirectorPersonnel:true,assistantDirectorStudent:true,deputyDirectorAcademic:true,deputyDirectorBudget:true,deputyDirectorGeneral:true,deputyDirectorPersonnel:true,director:true};
 
-    var permKeys=['ipad','financeCheck','financeCheque','financeLoan','bookings','foodcourt','repair','portfolio','staff','headOfGroup','assistantDirectorAcademic','assistantDirectorBudget','assistantDirectorGeneral','assistantDirectorPersonnel','assistantDirectorStudent','deputyDirectorAcademic','deputyDirectorBudget','deputyDirectorGeneral','deputyDirectorPersonnel','director','admins'];
+    var permKeys=['ipad','financeCheck','financeCheque','financeLoan','financeDeptFinance','financeDeptSupply','bookings','foodcourt','repair','portfolio','staff','headOfGroup','assistantDirectorAcademic','assistantDirectorBudget','assistantDirectorGeneral','assistantDirectorPersonnel','assistantDirectorStudent','deputyDirectorAcademic','deputyDirectorBudget','deputyDirectorGeneral','deputyDirectorPersonnel','director','admins'];
     var cells=permKeys.map(function(pk){
       var has=!!perms[pk];
       var pd=PERM_DEFS.find(function(x){return x.key===pk;});
@@ -994,7 +1014,7 @@ function openAddModal(){
   resetStaffPicker();
   document.getElementById('headOfGroupPanel').classList.remove('show');
   resetHogPicker();
-  ['ipad','financeCheck','financeCheque','financeLoan','bookings','foodcourt','repair','portfolio','staff','headOfGroup','assistantDirectorAcademic','assistantDirectorBudget','assistantDirectorGeneral','assistantDirectorPersonnel','assistantDirectorStudent','deputyDirectorAcademic','deputyDirectorBudget','deputyDirectorGeneral','deputyDirectorPersonnel','director'].forEach(function(k){
+  ['ipad','financeCheck','financeCheque','financeLoan','financeDeptFinance','financeDeptSupply','bookings','foodcourt','repair','portfolio','staff','headOfGroup','assistantDirectorAcademic','assistantDirectorBudget','assistantDirectorGeneral','assistantDirectorPersonnel','assistantDirectorStudent','deputyDirectorAcademic','deputyDirectorBudget','deputyDirectorGeneral','deputyDirectorPersonnel','director'].forEach(function(k){
     var el=document.getElementById('perm-'+k);
     if(el){el.checked=false; onPermChange(k);}
   });
@@ -1015,7 +1035,7 @@ function openEditModal(email){
   document.getElementById('staffPickerDisplay').value = admin.data.name || '';
   document.getElementById('staffDropdown').classList.remove('open');
   var p=admin.data.permissions||{};
-  ['ipad','financeCheck','financeCheque','financeLoan','bookings','foodcourt','repair','portfolio','staff','headOfGroup','assistantDirectorAcademic','assistantDirectorBudget','assistantDirectorGeneral','assistantDirectorPersonnel','assistantDirectorStudent','deputyDirectorAcademic','deputyDirectorBudget','deputyDirectorGeneral','deputyDirectorPersonnel','director'].forEach(function(k){
+  ['ipad','financeCheck','financeCheque','financeLoan','financeDeptFinance','financeDeptSupply','bookings','foodcourt','repair','portfolio','staff','headOfGroup','assistantDirectorAcademic','assistantDirectorBudget','assistantDirectorGeneral','assistantDirectorPersonnel','assistantDirectorStudent','deputyDirectorAcademic','deputyDirectorBudget','deputyDirectorGeneral','deputyDirectorPersonnel','director'].forEach(function(k){
     var el=document.getElementById('perm-'+k);
     if(el){el.checked=!!p[k]; onPermChange(k);}
   });
@@ -1039,6 +1059,8 @@ function saveAdmin(){
     financeCheck:       document.getElementById('perm-financeCheck').checked,
     financeCheque:      document.getElementById('perm-financeCheque').checked,
     financeLoan:        document.getElementById('perm-financeLoan').checked,
+    financeDeptFinance: document.getElementById('perm-financeDeptFinance').checked,
+    financeDeptSupply:  document.getElementById('perm-financeDeptSupply').checked,
     bookings:           bookings,
     rooms:              bookings,
     foodcourt:          document.getElementById('perm-foodcourt').checked,

@@ -225,6 +225,7 @@
 
 /* ── ตัวสลับฝ่าย (การเงิน / พัสดุ) ในหน้าเจ้าหน้าที่ ── */
 .fd-depts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap-card); margin-bottom:var(--gap-section); }
+.fd-depts.fd-depts-one { grid-template-columns:minmax(0,1fr); }
 .fd-dept { appearance:none; display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:var(--r-xl); border:2px solid var(--border); background:var(--white); color:var(--text); font:inherit; text-align:left; cursor:pointer; transition:all .15s; }
 .fd-dept:hover { border-color:var(--cat); }
 .fd-dept-ico { width:40px; height:40px; border-radius:var(--r-lg); display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--cat-pale); color:var(--cat-deep); }
