@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   finance-admin.js — หน้าเจ้าหน้าที่: กดยืนยันแต่ละขั้น + ทะเบียนลูกหนี้
+   finance-admin.js — หน้าเจ้าหน้าที่: กดยืนยันแต่ละขั้น + ทะเบียนลูกหนี้ (แยกมุมมองฝ่ายการเงิน / ฝ่ายพัสดุ — เอกสารพัสดุไปโผล่ฝั่งการเงินเมื่อพัสดุกด "ส่งต่อ" แล้ว)
    (ต้องโหลด finance-common.js ก่อน) สิทธิ์ตาม admins/{email}.permissions (financeCheck = ขั้น 1, financeCheque = ขั้น 2, financeLoan = ขั้น 3-4)
    ══════════════════════════════════════════════════════════════ */
 var activeTab = 'todo';
@@ -12,11 +12,17 @@ var catFilter = '';     /* '' | loan | claim | clear | purchase | payroll       
 
 /* การ์ดสรุปด้านบน: แยกสีตามสถานะ — ข้อมูลสี/ชื่อมาจาก STAGE_META ใน finance-common.js (fdStage ก็อยู่ที่นั่น) */
 var FD_STATS = STAGE_ORDER.map(function(k) { var m = STAGE_META[k]; return { k: k, label: m.label, color: m.color, icon: m.icon }; });
+/* การ์ดสรุปที่เกี่ยวกับมุมมองนี้: ฝ่ายการเงินไม่มีเอกสารที่ "รอพัสดุส่งต่อ" (เห็นเฉพาะที่ส่งต่อแล้ว) · ฝ่ายพัสดุไม่มีสัญญายืมเงิน */
+function viewStats() {
+  var hide = deptFilter === 'finance' ? ['forward'] : ['loan', 'late'];
+  return FD_STATS.filter(function(s) { return hide.indexOf(s.k) < 0; });
+}
 
 /* ปุ่มที่ผู้ใช้คนนี้กดได้กับเอกสารนี้ — ทุกขั้น (1-4) กด "ส่งกลับแก้ไข" ได้ตอนที่เอกสารอยู่ในขั้นนั้น */
 var BTN_LABEL = {
   s1: { approve: 'อนุมัติเอกสาร',            resume: 'แก้ไขแล้ว → กำลังดำเนินการ' },
   s2: { approve: 'เสนอผู้บริหารแล้ว',         resume: 'แก้ไขแล้ว → รอทำใบปะหน้า/เสนอผู้บริหาร' },
+  sf: { approve: 'ส่งต่อฝ่ายการเงินแล้ว',        revert: 'ยกเลิกการส่งต่อ' },   /* ไม่มี revision/resume — ส่งกลับแก้ไขทำที่ขั้นอื่น */
   s3: { approve: 'อนุมัติเอกสารขอเบิกเงิน',   resume: 'แก้ไขแล้ว → รออนุมัติขอเบิกเงิน' },
   s4: { approve: 'ยืนยันชำระแล้ว',           resume: 'แก้ไขแล้ว → ค้างส่งใช้เงินยืม', revert: 'ยกเลิกสถานะชำระแล้ว' }
 };
@@ -30,6 +36,11 @@ function actionsFor(d) {
   stepsOf(d).forEach(function(sk) {
     if (!canStep(sk) || !prevDone(d, sk)) return;
     var L = BTN_LABEL[sk];
+    if (sk === 'sf') {   /* ขั้นส่งต่อ: กดส่งต่อ หรือยกเลิกการส่งต่อ (ก่อนที่การเงินจะเริ่มขั้นอนุมัติ) */
+      if (d.sf !== STEP_DONE.sf) out.push({ sk: sk, act: 'approve', label: L.approve, cls: 'ok' });
+      else if (!nextBlocksRevert(d, sk)) out.push({ sk: sk, act: 'revert', label: L.revert, cls: 'plain', revert: true });
+      return;
+    }
     if (d[sk] === 'revision') {
       out.push({ sk: sk, act: 'resume', label: L.resume, cls: 'ok' });
     } else if (isOpen(d, sk)) {
@@ -42,7 +53,7 @@ function actionsFor(d) {
   return out;
 }
 /* เอกสารเฉพาะฝ่ายที่เลือกอยู่ — ทุกส่วนของหน้า (แท็บ/การ์ดสรุป/หมวด/ทะเบียน) ใช้ชุดนี้ */
-function deptDocs() { return allDocs.filter(function(d) { return deptKeyOf(d) === deptFilter; }); }
+function deptDocs() { return allDocs.filter(function(d) { return inView(d, deptFilter); }); }
 function pendingForMe(d) {
   return actionsFor(d).some(function(a) { return !a.revert && a.act !== 'revision'; });
 }
@@ -92,13 +103,17 @@ function renderDepts() {
   var el = document.getElementById('fdDepts'); if (!el) return;
   var todo = {}, total = {};
   allDocs.forEach(function(d) {
-    var k = deptKeyOf(d);
-    total[k] = (total[k] || 0) + 1;
-    if (pendingForMe(d)) todo[k] = (todo[k] || 0) + 1;
+    var pend = pendingForMe(d);
+    DEPT_ORDER.forEach(function(k) {
+      if (!inView(d, k)) return;
+      total[k] = (total[k] || 0) + 1;
+      if (pend) todo[k] = (todo[k] || 0) + 1;
+    });
   });
   el.innerHTML = DEPT_ORDER.map(function(k) {
     var dp = DEPTS[k], c = DOC_CATS[dp.cats[0]];
-    var sub = dp.cats.map(function(ck) { return DOC_CATS[ck].label; }).join(' · ');
+    var sub = k === 'finance' ? dp.cats.map(function(ck) { return DOC_CATS[ck].label; }).join(' · ') + ' · รับต่อจากพัสดุ'
+                              : dp.cats.map(function(ck) { return DOC_CATS[ck].label; }).join(' · ');
     return '<button type=\"button\" class=\"fd-dept fd-cat-' + (k === 'supply' ? 'amber' : 'sky') + (deptFilter === k ? ' active' : '') + '\" aria-pressed=\"' + (deptFilter === k) + '\" onclick=\"setDept(\'' + k + '\')\">' +
       '<span class=\"fd-dept-ico\"><i data-lucide=\"' + dp.icon + '\"></i></span>' +
       '<span><span class=\"fd-dept-t\">เอกสาร' + dp.label + '</span><span class=\"fd-dept-s\">' + esc2(sub) + ' · ทั้งหมด ' + (total[k] || 0) + ' รายการ</span></span>' +
@@ -136,7 +151,7 @@ function renderStats() {
   el.style.display = activeTab === 'ledger' ? 'none' : '';
   var n = {}, total = 0;
   deptDocs().forEach(function(d) { var s = fdStage(d); n[s] = (n[s] || 0) + 1; total++; });
-  el.innerHTML = FD_STATS.map(function(s) {
+  el.innerHTML = viewStats().map(function(s) {
     var on = activeTab !== 'todo' && stageFilter === s.k, c = n[s.k] || 0;
     var pct = total ? Math.round(c / total * 100) : 0;
     return '<button type="button" class="stat-card fd-stat fd-cat-' + s.color + (on ? ' active' : '') + (c ? '' : ' is-zero') + '" aria-pressed="' + on + '" onclick="setStageFilter(\'' + s.k + '\')">' +
@@ -151,7 +166,7 @@ function renderStats() {
 }
 
 /* ══════════════════════ กราฟสรุป (SVG ล้วน ไม่พึ่งไลบรารี) ══════════════════════ */
-var STAGE_COLOR = { amber: 'var(--c-amber)', violet: 'var(--c-violet)', sky: 'var(--c-sky)', teal: '#0d9488', ink: 'var(--c-ink-mid)', red: 'var(--c-red)', green: 'var(--c-green)' };
+var STAGE_COLOR = { amber: 'var(--c-amber)', violet: 'var(--c-violet)', sky: 'var(--c-sky)', indigo: 'var(--fd-indigo)', teal: 'var(--fd-teal)', ink: 'var(--c-ink-mid)', red: 'var(--c-red)', green: 'var(--c-green)' };
 var TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 function fmtShort(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1) + ' ล้าน' : n >= 1e4 ? (n / 1e3).toFixed(0) + 'k' : fmtMoney(n).replace(/\.00$/, ''); }
 function chartCard(title, sub, body) {
@@ -160,7 +175,7 @@ function chartCard(title, sub, body) {
 /* 1) โดนัท: สัดส่วนเอกสารตามขั้นตอน (กดที่รายการเพื่อกรอง) */
 function chartDonut(n, total) {
   var R = 54, C = 2 * Math.PI * R, acc = 0, segs = '';
-  var items = FD_STATS.filter(function(s) { return n[s.k]; });
+  var items = viewStats().filter(function(s) { return n[s.k]; });
   items.forEach(function(s) {
     var len = n[s.k] / total * C, gap = items.length > 1 ? 2.5 : 0;
     segs += '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke-width="16" stroke-linecap="butt" style="stroke:' + STAGE_COLOR[s.color] + '" ' +
@@ -172,7 +187,7 @@ function chartDonut(n, total) {
     '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke-width="16" style="stroke:var(--bg-alt)"/>' + segs +
     '<text x="70" y="68" text-anchor="middle" class="fd-donut-n">' + total + '</text>' +
     '<text x="70" y="86" text-anchor="middle" class="fd-donut-l">เอกสาร</text></svg>';
-  var legend = FD_STATS.map(function(s) {
+  var legend = viewStats().map(function(s) {
     var c = n[s.k] || 0;
     return '<button type="button" class="fd-leg' + (c ? '' : ' is-zero') + '" onclick="setStageFilter(\'' + s.k + '\')">' +
       '<i style="background:' + STAGE_COLOR[s.color] + '"></i><span>' + s.label + '</span><b>' + c + '</b></button>';
@@ -231,7 +246,7 @@ function renderCharts(n, total) {
   el.innerHTML =
     chartCard('สัดส่วนตามขั้นตอน', 'กดเพื่อกรอง', total ? '<div class="fd-donut-wrap">' + chartDonut(n, total) + '</div>' : '<div class="fd-chart-empty">ยังไม่มีเอกสาร</div>') +
     chartCard('เอกสารรายเดือน', '6 เดือนล่าสุด', chartMonthly(docs)) +
-    chartCard('ยอดเงินยืม', 'สัญญาที่เบิกเงินแล้ว', chartLoans(docs));
+    (deptFilter === 'finance' ? chartCard('ยอดเงินยืม', 'สัญญาที่เบิกเงินแล้ว', chartLoans(docs)) : '');   /* พัสดุไม่มีสัญญายืมเงิน */
 }
 /* แถบเลือกหมวดหมู่ (แต่ละหมวดมีสีของตัวเอง) พร้อมจำนวนรายการ */
 function renderCats() {
@@ -245,7 +260,7 @@ function renderCats() {
       '<i data-lucide="' + icon + '"></i>' + label + '<span class="n">' + count + '</span></button>';
   }
   el.innerHTML = pill('', 'all', 'layout-grid', 'ทุกหมวดหมู่ของ' + DEPTS[deptFilter].label, rows.length) +
-    DOC_CAT_ORDER.filter(function(k) { return DEPTS[deptFilter].cats.indexOf(k) > -1; }).map(function(k) { var c = DOC_CATS[k]; return pill(k, c.color, c.icon, c.label, n[k] || 0); }).join('') +
+    DOC_CAT_ORDER.filter(function(k) { return DEPTS[deptFilter].viewCats.indexOf(k) > -1; }).map(function(k) { var c = DOC_CATS[k]; return pill(k, c.color, c.icon, c.label, n[k] || 0); }).join('') +
     ((stageFilter || catFilter) ? '<button type="button" class="fd-clear" onclick="clearFilters()"><i data-lucide="x"></i>ล้างตัวกรอง</button>' : '');
   lucide.createIcons();
 }
@@ -584,6 +599,7 @@ function computeUpdate(d, sk, act, extra) {
   var u = {}, FV = firebase.firestore.FieldValue;
   if (stepsOf(d).indexOf(sk) < 0 || !prevDone(d, sk)) return null;
   var cur = d[sk];
+  if (sk === 'sf' && (act === 'revision' || act === 'resume')) return null;   /* ขั้นส่งต่อไม่มีส่งกลับแก้ไข */
   if (act === 'approve' && isOpen(d, sk)) {
     u[sk] = STEP_DONE[sk];
     if (sk === 's4') u.settle = extra || {};
@@ -627,7 +643,7 @@ function applyStep(docId, sk, act, note, extra) {
   return db.runTransaction(function(tx) {
     return tx.get(ref).then(function(snap) {
       if (!snap.exists) throw new Error('ไม่พบเอกสาร');
-      var d = snap.data();
+      var d = normDoc(snap.data());
       var u = computeUpdate(d, sk, act, extra);
       if (!u) throw new Error('สถานะของรายการเปลี่ยนไปแล้ว กรุณาปิดแล้วเปิดใหม่');
       var needNo = sk === 's1' && act === 'approve' && typeOf(d.type).loan && !d.contractNo;
@@ -750,7 +766,7 @@ buildPage({
         /* โหลดครั้งแรก: ถ้าฝ่ายการเงินไม่มีงานรอแต่ฝ่ายพัสดุมี ให้เปิดฝ่ายพัสดุก่อน */
         if (firstLoad) {
           firstLoad = false;
-          var has = {}; allDocs.forEach(function(d) { if (pendingForMe(d)) has[deptKeyOf(d)] = true; });
+          var has = {}; allDocs.forEach(function(d) { if (pendingForMe(d)) DEPT_ORDER.forEach(function(k) { if (inView(d, k)) has[k] = true; }); });
           if (!has.finance && has.supply) deptFilter = 'supply';
         }
         refreshAll();

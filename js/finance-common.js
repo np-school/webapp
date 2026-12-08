@@ -3,6 +3,8 @@
    ใช้โดย finance-user.html (ครู) และ finance-admin.html (เจ้าหน้าที่)
    ต้อง <script> ไฟล์นี้ก่อน finance-user.js / finance-admin.js
    Collections: financeDocs, counters (finloan-<ปีงบ>)
+   ขั้นตอนเอกสารฝ่ายพัสดุ (ชุดเบิกจัดซื้อ/จัดจ้าง, เงินเดือนลูกจ้าง): s1 ตรวจเอกสาร → s2 ใบปะหน้า/เสนอผู้บริหาร → sf พัสดุส่งต่อฝ่ายการเงิน → s3 การเงินอนุมัติขอเบิกเงิน
+   (sf ใช้สิทธิ์เดียวกับ s2 = financeCheque / เอกสารฝ่ายการเงินไม่มีขั้น sf / เอกสารเก่าที่ไม่มีฟิลด์ sf → normDoc() เติมให้ตอนอ่าน)
    สิทธิ์เจ้าหน้าที่: admins/{email}.permissions → financeCheck (ขั้น 1 ตรวจเอกสาร), financeCheque (ขั้น 2 ใบปะหน้า/เสนอผู้บริหาร), financeLoan (ขั้น 3 อนุมัติขอเบิกเงิน + ขั้น 4 สัญญายืมเงิน)
    ตั้งค่าได้ที่หน้า admin-role (กลุ่มบริหารงบประมาณ)
    ══════════════════════════════════════════════════════════════ */
@@ -30,8 +32,9 @@ var DOC_CAT_ORDER = ['loan', 'claim', 'clear', 'purchase', 'payroll'];
 /* ฝ่ายที่รับผิดชอบเอกสาร: พัสดุ = ชุดเบิกจัดซื้อ/จัดจ้าง + ชุดเบิกเงินเดือนลูกจ้าง, ที่เหลือเป็นของการเงิน
    (ครูยังเลือกประเภทเอกสารจาก dropdown เดิม — ฝ่ายถูกกำหนดจากประเภทอัตโนมัติ ใช้แยกการแสดงผลในหน้าเจ้าหน้าที่) */
 var DEPTS = {
-  finance: { label: 'การเงิน', short: 'ฝ่ายการเงิน', icon: 'wallet',  cats: ['loan', 'claim', 'clear'] },
-  supply:  { label: 'พัสดุ',    short: 'ฝ่ายพัสดุ',   icon: 'package', cats: ['purchase', 'payroll'] }
+  /* viewCats = หมวดที่แสดงในหน้าเจ้าหน้าที่ของฝ่ายนั้น: ฝ่ายการเงินเห็นเอกสารพัสดุด้วย แต่เฉพาะที่พัสดุ "ส่งต่อแล้ว" (ดู inView) */
+  finance: { label: 'การเงิน', short: 'ฝ่ายการเงิน', icon: 'wallet',  cats: ['loan', 'claim', 'clear'], viewCats: ['loan', 'claim', 'clear', 'purchase', 'payroll'] },
+  supply:  { label: 'พัสดุ',    short: 'ฝ่ายพัสดุ',   icon: 'package', cats: ['purchase', 'payroll'], viewCats: ['purchase', 'payroll'] }
 };
 var DEPT_ORDER = ['finance', 'supply'];
 var DOC_CAT_OTHER = { label: 'อื่นๆ', color: 'ink', icon: 'file-text' };
@@ -39,12 +42,13 @@ var FUNDS = ['เงินอุดหนุนค่าจัดการเร
 var STEP_META = {
   s1: { name: 'ตรวจเอกสาร',                 short: 'ตรวจเอกสาร' },
   s2: { name: 'ทำใบปะหน้า/เสนอผู้บริหาร',    short: 'เสนอผู้บริหาร' },
+  sf: { name: 'พัสดุส่งต่อเอกสารเบิกเงินให้ฝ่ายการเงิน', short: 'ส่งต่อการเงิน' },   /* เฉพาะเอกสารฝ่ายพัสดุ — คั่นระหว่าง s2 กับ s3 */
   s3: { name: 'อนุมัติเอกสารขอเบิกเงิน',      short: 'อนุมัติเบิกเงิน' },
   s4: { name: 'ติดตามสัญญายืมเงิน',           short: 'สัญญายืมเงิน' }   /* เฉพาะเอกสารยืมเงิน */
 };
 /* สถานะเริ่มต้น / สถานะเสร็จของแต่ละขั้น (ทุกขั้นมี 'revision' = ส่งกลับแก้ไข เพิ่มจากนี้) */
-var STEP_INIT = { s1: 'processing', s2: 'waiting', s3: 'waiting', s4: 'unpaid' };
-var STEP_DONE = { s1: 'approved',   s2: 'approved', s3: 'approved', s4: 'paid' };
+var STEP_INIT = { s1: 'processing', s2: 'waiting', sf: 'waiting', s3: 'waiting', s4: 'unpaid' };
+var STEP_DONE = { s1: 'approved',   s2: 'approved', sf: 'forwarded', s3: 'approved', s4: 'paid' };
 var ACTIONS = {
   's1:approve':  { title: 'อนุมัติเอกสาร',                    btn: 'ยืนยันอนุมัติ' },
   's1:revision': { title: 'ส่งกลับแก้ไข',                     btn: 'ส่งกลับแก้ไข', noteRequired: true },
@@ -54,6 +58,8 @@ var ACTIONS = {
   's2:revision': { title: 'ส่งกลับแก้ไข (ใบปะหน้า/เสนอผู้บริหาร)', btn: 'ส่งกลับแก้ไข', noteRequired: true },
   's2:resume':   { title: 'แก้ไขเรียบร้อย กลับไปรอทำใบปะหน้า/เสนอผู้บริหาร', btn: 'ยืนยัน' },
   's2:revert':   { title: 'ยกเลิกการอนุมัติ (ใบปะหน้า/เสนอผู้บริหาร)', btn: 'ยกเลิกการอนุมัติ' },
+  'sf:approve':  { title: 'ส่งต่อเอกสารเบิกเงินให้ฝ่ายการเงิน',   btn: 'ยืนยันส่งต่อ' },
+  'sf:revert':   { title: 'ยกเลิกการส่งต่อฝ่ายการเงิน',          btn: 'ยกเลิกการส่งต่อ' },
   's3:approve':  { title: 'อนุมัติเอกสารขอเบิกเงิน',            btn: 'ยืนยันอนุมัติ' },
   's3:revision': { title: 'ส่งกลับแก้ไข (ขอเบิกเงิน)',          btn: 'ส่งกลับแก้ไข', noteRequired: true },
   's3:resume':   { title: 'แก้ไขเรียบร้อย กลับไปรออนุมัติขอเบิกเงิน', btn: 'ยืนยัน' },
@@ -65,7 +71,7 @@ var ACTIONS = {
 };
 var DEFAULT_DUE_DAYS = 15;
 /* ถูกส่งกลับที่ขั้นไหน → ผู้ส่งกด "ส่งใหม่อีกครั้ง" แล้วกลับไปสถานะรอตรวจของ "ขั้นเดิม" (ไม่ต้องเริ่มขั้น 1 ใหม่) */
-var REV_BACK = { s1: 'processing', s2: 'waiting', s3: 'waiting', s4: 'unpaid' };
+var REV_BACK = { s1: 'processing', s2: 'waiting', sf: 'waiting', s3: 'waiting', s4: 'unpaid' };
 
 /* ══════════════════════ STATE (ร่วม) ══════════════════════ */
 var currentUser = null;
@@ -76,8 +82,8 @@ var unsubDocs = null;
 
 /* ══════════════════════ HELPERS ══════════════════════ */
 function isStaff() { return myRoles.sa || myRoles.s1 || myRoles.s2 || myRoles.s3; }
-/* ขั้น 4 (สัญญายืมเงิน) ใช้สิทธิ์เดียวกับขั้น 3 (financeLoan) */
-function canStep(sk) { return myRoles.sa || myRoles[sk === 's4' ? 's3' : sk]; }
+/* ขั้น 4 (สัญญายืมเงิน) ใช้สิทธิ์เดียวกับขั้น 3 (financeLoan) · ขั้นส่งต่อ (sf) ใช้สิทธิ์เดียวกับขั้น 2 (financeCheque — เจ้าหน้าที่พัสดุที่ทำใบปะหน้า) */
+function canStep(sk) { return myRoles.sa || myRoles[sk === 's4' ? 's3' : (sk === 'sf' ? 's2' : sk)]; }
 function typeOf(key) {
   for (var i = 0; i < DOC_TYPES.length; i++) if (DOC_TYPES[i].key === key) return DOC_TYPES[i];
   return { key: key, label: key || '-' };
@@ -93,11 +99,23 @@ function deptKeyOf(d) {
   return DEPTS.supply.cats.indexOf(c) > -1 ? 'supply' : 'finance';
 }
 function deptOf(d) { return DEPTS[deptKeyOf(d)]; }
-/* ทุกประเภท: ตรวจเอกสาร → ใบปะหน้า/เสนอผู้บริหาร → อนุมัติขอเบิกเงิน | ล้างหนี้ = ตรวจเอกสารขั้นเดียว | ยืมเงิน = + ติดตามสัญญา (s4) */
+/* ฝ่ายการเงิน: ตรวจเอกสาร → ใบปะหน้า/เสนอผู้บริหาร → อนุมัติขอเบิกเงิน | ล้างหนี้ = ตรวจเอกสารขั้นเดียว | ยืมเงิน = + ติดตามสัญญา (s4)
+   ฝ่ายพัสดุ: ตรวจเอกสาร → ใบปะหน้า/เสนอผู้บริหาร → พัสดุส่งต่อฝ่ายการเงิน (sf) → การเงินอนุมัติขอเบิกเงิน */
 function stepsOf(d) {
   var t = typeOf(d.type);
   if (t.clear) return ['s1'];
-  return t.loan ? ['s1', 's2', 's3', 's4'] : ['s1', 's2', 's3'];
+  if (t.loan) return ['s1', 's2', 's3', 's4'];
+  return deptKeyOf(d) === 'supply' ? ['s1', 's2', 'sf', 's3'] : ['s1', 's2', 's3'];
+}
+/* เอกสารพัสดุที่ยังไม่มีฟิลด์ sf (สร้างก่อนมีขั้นส่งต่อ) → เติมให้ตอนอ่าน: ถ้าการเงินเริ่มดำเนินการ s3 แล้ว ถือว่าส่งต่อแล้ว ไม่งั้นรอพัสดุส่งต่อ */
+function normDoc(d) {
+  if (d && deptKeyOf(d) === 'supply' && !d.sf) d.sf = (d.s3 === 'approved' || d.s3 === 'revision') ? 'forwarded' : 'waiting';
+  return d;
+}
+/* เอกสารนี้แสดงในมุมมองของฝ่ายไหน: ฝ่ายพัสดุเห็นเอกสารพัสดุทุกขั้น · ฝ่ายการเงินเห็นเอกสารการเงิน + เอกสารพัสดุที่พัสดุ "ส่งต่อแล้ว" */
+function inView(d, view) {
+  var own = deptKeyOf(d);
+  return own === view || (view === 'finance' && own === 'supply' && d.sf === STEP_DONE.sf);
 }
 /* ขั้นนี้ "เปิดให้ทำ" = ยังไม่เสร็จและไม่ได้ถูกส่งกลับ (รองรับเอกสารเก่าที่ค่าสถานะต่างจากปัจจุบัน เช่น s3 = 'unpaid') */
 function isOpen(d, sk) { return d[sk] !== STEP_DONE[sk] && d[sk] !== 'revision'; }
@@ -135,9 +153,12 @@ var STAGE_META = {
   cover:    { label: 'รอเสนอผู้บริหาร',   color: 'sky',    icon: 'file-text',      title: 'ผ่านการตรวจเอกสารแล้ว รอทำใบปะหน้าและเสนอผู้บริหาร',
               user: 'ไม่ต้องทำอะไรเพิ่ม รอ{DEPT}ทำใบปะหน้าและเสนอผู้บริหาร',
               staff: 'ทำใบปะหน้าและเสนอผู้บริหารแล้วกด \"เสนอผู้บริหารแล้ว\" ที่ขั้นที่ 2' },
+  forward:  { label: 'รอพัสดุส่งต่อการเงิน', color: 'indigo', icon: 'send',          title: 'เสนอผู้บริหารแล้ว รอพัสดุส่งต่อเอกสารเบิกเงินไปยังฝ่ายการเงิน',
+              user: 'ไม่ต้องทำอะไรเพิ่ม รอ{DEPT}ส่งต่อเอกสารเบิกเงินไปยังฝ่ายการเงิน',
+              staff: 'ส่งเอกสารเบิกเงินให้ฝ่ายการเงินแล้วกด \"ส่งต่อฝ่ายการเงินแล้ว\" ที่ขั้นที่ 3' },
   approve:  { label: 'รออนุมัติเบิก',      color: 'teal',   icon: 'banknote',       title: 'เสนอผู้บริหารแล้ว รออนุมัติเอกสารขอเบิกเงิน',
               user: 'ไม่ต้องทำอะไรเพิ่ม รอผู้บริหารอนุมัติและ{DEPT}ดำเนินการเบิกเงิน',
-              staff: 'เมื่อผู้บริหารอนุมัติแล้วกด \"อนุมัติเอกสารขอเบิกเงิน\" ที่ขั้นที่ 3' },
+              staff: 'เมื่อผู้บริหารอนุมัติแล้วกด \"อนุมัติเอกสารขอเบิกเงิน\" ที่ขั้นที่ {N3}' },
   loan:     { label: 'ค้างส่งใช้เงินยืม',  color: 'ink',    icon: 'wallet',         title: 'ค้างส่งใช้เงินยืม',
               user: 'นำหลักฐานมาส่งใช้เงินยืมภายในวันครบกำหนด',
               staff: 'เมื่อผู้ยืมส่งใช้แล้วกด "ยืนยันชำระแล้ว" ที่ขั้นสุดท้าย' },
@@ -147,8 +168,8 @@ var STAGE_META = {
   done:     { label: 'เสร็จสิ้น',          color: 'green',  icon: 'check-check',    title: 'ดำเนินการเสร็จสิ้น',
               user: 'เอกสารนี้ผ่านทุกขั้นตอนแล้ว', staff: 'เอกสารนี้ผ่านทุกขั้นตอนแล้ว' }
 };
-var STAGE_ORDER = ['review', 'revision', 'cover', 'approve', 'loan', 'late', 'done'];
-var STAGE_OF_STEP = { s1: 'review', s2: 'cover', s3: 'approve' };
+var STAGE_ORDER = ['review', 'revision', 'cover', 'forward', 'approve', 'loan', 'late', 'done'];
+var STAGE_OF_STEP = { s1: 'review', s2: 'cover', sf: 'forward', s3: 'approve' };
 function fdStage(d) {
   var st = stepsOf(d);
   for (var i = 0; i < st.length; i++) {
@@ -178,10 +199,11 @@ function isOverdue(d) {
   return toDate(d.dueDate) < t;
 }
 function stepInfo(d, sk) {
-  if (d[sk] === STEP_DONE[sk])  return { tone: 'done', label: sk === 's4' ? 'ชำระแล้ว' : 'อนุมัติ' };
+  if (d[sk] === STEP_DONE[sk])  return { tone: 'done', label: sk === 's4' ? 'ชำระแล้ว' : (sk === 'sf' ? 'ส่งต่อแล้ว' : 'อนุมัติ') };
   if (!prevDone(d, sk))         return { tone: 'wait', label: 'รอขั้นก่อนหน้า' };
   if (d[sk] === 'revision')     return { tone: 'warn', label: 'รอผู้ส่งแก้ไข' };
   if (sk === 's4') return isOverdue(d) ? { tone: 'late', label: 'ค้างชำระ (เกินกำหนด)' } : { tone: 'active', label: 'ค้างชำระ' };
+  if (sk === 'sf') return { tone: 'active', label: 'รอพัสดุส่งต่อ' };
   return { tone: 'active', label: 'กำลังดำเนินการ' };
 }
 function overallInfo(d) {
@@ -228,7 +250,7 @@ function loadFinRoles(user) {
 function listenDocs(query, onChange) {
   if (unsubDocs) unsubDocs();
   unsubDocs = query.onSnapshot(function(snap) {
-    allDocs = snap.docs.map(function(x) { var d = x.data(); d.id = x.id; return d; });
+    allDocs = snap.docs.map(function(x) { var d = x.data(); d.id = x.id; return normDoc(d); });
     allDocs.sort(function(a, b) {
       var ta = a.createdAt ? toDate(a.createdAt).getTime() : Date.now();
       var tb = b.createdAt ? toDate(b.createdAt).getTime() : Date.now();
@@ -308,7 +330,7 @@ function buildDetailHtml(d, acts, extraHtml, bannerActs, staffView) {
   var banner = '<div class="fd-banner fd-cat-' + sm.color + '">' +
     '<div class="fd-banner-ico"><i data-lucide="' + sm.icon + '"></i></div>' +
     '<div class="fd-banner-body"><div class="fd-banner-t">' + esc2(bannerTitle) + '</div>' +
-    '<div class="fd-banner-d">' + (staffView ? sm.staff : sm.user).replace(/\{DEPT\}/g, deptOf(d).short) + '</div>' + reason +
+    '<div class="fd-banner-d">' + (staffView ? sm.staff : sm.user).replace(/\{DEPT\}/g, (stage === 'approve' ? DEPTS.finance : deptOf(d)).short).replace(/\{N3\}/g, stepsOf(d).indexOf('s3') + 1) + '</div>' + reason +
     (bannerActs ? '<div class="fd-banner-act">' + bannerActs + '</div>' : '') + '</div></div>';
 
   /* ยอดเงิน + ข้อมูลอื่น */
@@ -339,7 +361,7 @@ function buildDetailHtml(d, acts, extraHtml, bannerActs, staffView) {
   function kind(txt) {
     if (/ส่งกลับ/.test(txt)) return 'warn';
     if (/ยกเลิก/.test(txt)) return 'late';
-    if (/อนุมัติ|ชำระ/.test(txt)) return 'done';
+    if (/อนุมัติ|ชำระ|ส่งต่อ/.test(txt)) return 'done';
     return 'active';
   }
   var hs = (d.history || []).slice().reverse();

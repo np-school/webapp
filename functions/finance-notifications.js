@@ -10,6 +10,7 @@
 //     - fundType, fiscalYear, contractNo, refContractNo
 //     - s1: 'processing' | 'approved' | 'revision'
 //     - s2: 'waiting'    | 'approved' | 'revision'
+//     - sf: 'waiting'    | 'forwarded'              (เฉพาะเอกสารพัสดุ purchase/payroll — พัสดุส่งต่อฝ่ายการเงิน คั่นระหว่าง s2 กับ s3)
 //     - s3: 'waiting'    | 'approved' | 'revision'
 //     - s4: 'unpaid'     | 'paid'     | 'revision'    (เฉพาะเอกสารยืมเงิน)
 //     - history: [{ step, text, note, by, email, at }]
@@ -23,7 +24,7 @@
 //
 // สิทธิ์เจ้าหน้าที่ที่เกี่ยวข้อง:
 //   financeCheck   → ขั้น 1 ตรวจเอกสาร
-//   financeCheque  → ขั้น 2 ทำใบปะหน้า/เสนอผู้บริหาร
+//   financeCheque  → ขั้น 2 ทำใบปะหน้า/เสนอผู้บริหาร + ขั้น sf พัสดุส่งต่อฝ่ายการเงิน
 //   financeLoan    → ขั้น 3 อนุมัติขอเบิกเงิน + ขั้น 4 ติดตามสัญญายืมเงิน
 //
 // ใช้ sendToUser / sendToEmail / sendToPermission จาก notifications.js
@@ -49,6 +50,8 @@ const DOC_TYPE_LABELS = {
   purchase:       "ชุดเบิกจัดซื้อ/จัดจ้าง",
   payroll:        "ชุดเบิกเงินเดือนลูกจ้าง",
 };
+/* ประเภทของฝ่ายพัสดุ (มีขั้น sf ส่งต่อฝ่ายการเงินก่อน s3) */
+const SUPPLY_TYPES = new Set(["purchase", "payroll"]);
 /* ประเภทที่เป็นเอกสารยืมเงิน (มีขั้น s4) */
 const LOAN_TYPES = new Set(["loan_trip", "loan_project"]);
 /* ประเภทที่มีขั้นเดียว (s1 อย่างเดียว) */
@@ -167,15 +170,47 @@ exports.onFinanceDocStatusChanged = onDocumentUpdated(
         await sendToUser(
           uid,
           "✅ เสนอผู้บริหารแล้ว",
-          `เอกสาร "${desc}" เสนอผู้บริหารแล้ว (ขั้น 2) รออนุมัติขอเบิกเงิน`,
+          `เอกสาร "${desc}" เสนอผู้บริหารแล้ว (ขั้น 2) ` +
+            (SUPPLY_TYPES.has(after.type) ? "รอพัสดุส่งต่อฝ่ายการเงิน" : "รออนุมัติขอเบิกเงิน"),
           { type: "finance_s2_approved", docId, screen: "finance-user" }
         );
+      }
+      // เอกสารพัสดุ → แจ้งเจ้าหน้าที่พัสดุให้ส่งต่อฝ่ายการเงินก่อน (ยังไม่แจ้งการเงิน)
+      if (SUPPLY_TYPES.has(after.type)) {
+        await sendToPermission(
+          "financeCheque",
+          "📤 มีเอกสารรอส่งต่อฝ่ายการเงิน",
+          `${name} — ${desc} เสนอผู้บริหารแล้ว รอพัสดุส่งต่อเอกสารเบิกเงินไปยังฝ่ายการเงิน`,
+          { type: "finance_sf_pending", docId, screen: "finance-admin" }
+        );
+        return;
       }
       // แจ้งเจ้าหน้าที่ขั้น 3 (financeLoan)
       await sendToPermission(
         "financeLoan",
         "💰 มีเอกสารรออนุมัติขอเบิกเงิน",
         `${name} — ${desc} ผ่านขั้น 2 แล้ว รออนุมัติเอกสารขอเบิกเงิน`,
+        { type: "finance_s3_pending", docId, screen: "finance-admin" }
+      );
+      return;
+    }
+
+    // ── ขั้น sf (พัสดุส่งต่อฝ่ายการเงิน — เฉพาะ purchase/payroll) ─────
+
+    // sf: → forwarded  (พัสดุส่งต่อให้การเงินแล้ว)
+    if (before.sf !== "forwarded" && after.sf === "forwarded") {
+      if (uid) {
+        await sendToUser(
+          uid,
+          "📤 ส่งต่อฝ่ายการเงินแล้ว",
+          `เอกสาร "${desc}" พัสดุส่งต่อฝ่ายการเงินแล้ว รออนุมัติขอเบิกเงิน`,
+          { type: "finance_sf_forwarded", docId, screen: "finance-user" }
+        );
+      }
+      await sendToPermission(
+        "financeLoan",
+        "💰 มีเอกสารรออนุมัติขอเบิกเงิน",
+        `${name} — ${desc} พัสดุส่งต่อแล้ว รออนุมัติเอกสารขอเบิกเงิน`,
         { type: "finance_s3_pending", docId, screen: "finance-admin" }
       );
       return;

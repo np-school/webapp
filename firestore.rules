@@ -466,9 +466,9 @@ service cloud.firestore {
       allow delete: if hasPerm('ipad');
     }
 
-    /* ── ระบบส่งเอกสารการเงินและพัสดุ (finance-user.html / finance-admin.html) — ขั้นตอน: s1 ตรวจเอกสาร → s2 ใบปะหน้า/เสนอผู้บริหาร → s3 อนุมัติขอเบิกเงิน (→ s4 ติดตามสัญญา เฉพาะยืมเงิน, ล้างหนี้มีแค่ s1) ── */
+    /* ── ระบบส่งเอกสารการเงินและพัสดุ (finance-user.html / finance-admin.html) — ขั้นตอน: s1 ตรวจเอกสาร → s2 ใบปะหน้า/เสนอผู้บริหาร → (sf พัสดุส่งต่อฝ่ายการเงิน เฉพาะ purchase/payroll) → s3 อนุมัติขอเบิกเงิน (→ s4 ติดตามสัญญา เฉพาะยืมเงิน, ล้างหนี้มีแค่ s1) ── */
     /* สิทธิ์เจ้าหน้าที่ดึงจาก admins/{email}.permissions (ตั้งที่หน้าจัดการสิทธิ์) — ตรงกับ finance-common.js → loadFinRoles()
-       s1 = financeCheck (ตรวจเอกสาร) | s2 = financeCheque (ใบปะหน้า/เสนอผู้บริหาร) | s3 = financeLoan (อนุมัติขอเบิกเงิน + สัญญายืมเงิน s4) */
+       s1 = financeCheck (ตรวจเอกสาร) | s2 = financeCheque (ใบปะหน้า/เสนอผู้บริหาร + sf ส่งต่อฝ่ายการเงิน) | s3 = financeLoan (อนุมัติขอเบิกเงิน + สัญญายืมเงิน s4) */
     function finStep(step) {
       return hasPerm(step == 's1' ? 'financeCheck' : (step == 's2' ? 'financeCheque' : 'financeLoan'));
     }
@@ -524,9 +524,9 @@ service cloud.firestore {
         /* เจ้าหน้าที่ — แก้ฟิลด์สถานะของ "ขั้นที่ตัวเองรับผิดชอบ" เท่านั้น */
         (finAny() &&
          request.resource.data.diff(resource.data).affectedKeys()
-           .hasOnly(['s1', 's2', 's3', 's4', 'settle', 'contractNo', 'dueDate', 'history', 'updatedAt']) &&
+           .hasOnly(['s1', 's2', 'sf', 's3', 's4', 'settle', 'contractNo', 'dueDate', 'history', 'updatedAt']) &&
          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s1', 'contractNo']) || finStep('s1')) &&
-         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s2']) || finStep('s2')) &&
+         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s2', 'sf']) || finStep('s2')) &&
          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['s3', 's4', 'settle', 'dueDate']) || finStep('s3'))) ||
         /* ผู้ตรวจเอกสาร (ขั้น 1) — ปิด/ย้อนสถานะสัญญายืมเงินอัตโนมัติ ได้เฉพาะเมื่อเอกสารล้างหนี้ที่อ้างสัญญานี้
            (ของเจ้าของคนเดียวกัน) ถูกเขียนใน batch/transaction เดียวกันและอนุมัติขั้น 1 แล้ว (ย้อน = ไม่อนุมัติแล้ว) */

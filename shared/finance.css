@@ -12,6 +12,10 @@
   --fd-teal-pale: #ccfbf1;
   --fd-teal-tint: #99f6e4;
   --fd-teal-deep: #115e59;
+  --fd-indigo:      #4f46e5;
+  --fd-indigo-pale: #e0e7ff;
+  --fd-indigo-tint: #c7d2fe;
+  --fd-indigo-deep: #3730a3;
 }
 
 /* จำนวนรายการรอดำเนินการ บนแท็บ */
@@ -92,6 +96,7 @@
 .fd-cat-violet { --cat:var(--c-violet); --cat-pale:var(--c-violet-pale); --cat-tint:var(--c-violet-tint); --cat-deep:var(--c-violet-deep); }
 .fd-cat-amber  { --cat:var(--c-amber);  --cat-pale:var(--c-amber-pale);  --cat-tint:var(--c-amber-tint);  --cat-deep:var(--c-amber-deep); }
 .fd-cat-teal   { --cat:var(--fd-teal); --cat-pale:var(--fd-teal-pale); --cat-tint:var(--fd-teal-tint); --cat-deep:var(--fd-teal-deep); }
+.fd-cat-indigo { --cat:var(--fd-indigo); --cat-pale:var(--fd-indigo-pale); --cat-tint:var(--fd-indigo-tint); --cat-deep:var(--fd-indigo-deep); }
 .fd-cat-red    { --cat:var(--c-red);    --cat-pale:var(--c-red-pale);    --cat-tint:var(--c-red-tint);    --cat-deep:var(--c-red-deep); }
 .fd-cat-ink    { --cat:var(--c-ink-mid); --cat-pale:var(--c-ink-pale);   --cat-tint:var(--c-ink-tint);    --cat-deep:var(--c-ink); }
 .fd-cat-all    { --cat:var(--accent);   --cat-pale:var(--white);         --cat-tint:var(--border);        --cat-deep:var(--text2); }
